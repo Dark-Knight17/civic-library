@@ -209,9 +209,65 @@ export class Library {
     this.source = constitution.source;
     this.sections = constitution.sections;
     this.schedules = constitution.schedules;
-    this.changes = changes.changes || [];
+    this.changes = (changes.changes || []).map((c) => ({ ...c, short: Library.shortName(c) }));
     this.byNumber = new Map(this.sections.map((s) => [s.number, s]));
+    this.newSections = this.collectNewSections();
     this.buildIndex();
+  }
+
+  /**
+   * The sections that later changes substitute or insert, as section objects the reader
+   * and search can use. Each has a "version" naming the change and clause it comes from.
+   *
+   * :return: A Map of section number to section.
+   */
+  collectNewSections() {
+    const found = new Map();
+    for (const change of this.changes) {
+      for (const clause of change.clauses || []) {
+        const ns = clause.new_section;
+        if (!ns) {
+          continue;
+        }
+        const old = this.byNumber.get(ns.number);
+        // An inserted section sits in the same chapter and part as the section before it.
+        const neighbour = old || this.byNumber.get(String(parseInt(ns.number, 10)));
+        found.set(ns.number, {
+          number: ns.number,
+          title: ns.title,
+          chapter: neighbour?.chapter || null,
+          part: neighbour?.part || null,
+          subsections: ns.subsections,
+          text: ns.subsections.map((p) => `${p.label} ${p.text}`.trim()).join(" "),
+          alterations: [],
+          version: { change: change.short, title: change.title, clause: clause.clause, kind: ns.kind,
+            assented: change.assented, text_status_note: change.text_status_note, source: Library.textSource(change) },
+        });
+      }
+    }
+    return found;
+  }
+
+  /**
+   * A short name for a change, such as "Sixth Alteration (2026)".
+   *
+   * :param change: A change-log entry.
+   * :return: The short name.
+   */
+  static shortName(change) {
+    const m = String(change.title).match(/\((\w+ Alteration)\)\s+(?:Act|Bill),\s+(\d{4})/);
+    return m ? `${m[1]} (${m[2]})` : change.title;
+  }
+
+  /**
+   * The address of the document a change's wording comes from.
+   *
+   * :param change: A change-log entry.
+   * :return: The URL, or "".
+   */
+  static textSource(change) {
+    const src = (change.sources || []).find((x) => x.role === "text") || (change.sources || [])[0];
+    return src ? src.url : "";
   }
 
   /**
@@ -220,7 +276,7 @@ export class Library {
   buildIndex() {
     this.docs = [];
     this.df = new Map();
-    for (const section of this.sections) {
+    for (const section of [...this.sections, ...this.newSections.values()]) {
       const titleTokens = tokens(section.title);
       const parts = section.subsections.length
         ? section.subsections
@@ -344,16 +400,24 @@ export class Library {
         continue;
       }
       seen.add(key);
-      results.push({
+      const result = {
         section: doc.section.number,
         title: doc.section.title,
         subsection: doc.label,
         cite: Library.cite(doc.section.number, doc.label),
         chapter: Library.chapterName(doc.section),
+        version: doc.section.version
+          ? `${doc.section.version.kind === "inserted" ? "Inserted" : "Substituted"} by the ${doc.section.version.change}, clause ${doc.section.version.clause}`
+          : "Text as altered to 2023",
         snippet: Library.snippet(doc.text, terms),
         link: `#s${doc.section.number}`,
         score: Math.round(score * 100) / 100,
-      });
+      };
+      const replaced = !doc.section.version && this.newSections.get(doc.section.number);
+      if (replaced) {
+        result.note = `This is the old wording. The ${replaced.version.change} replaced the whole section; read the new wording with website_get_section.`;
+      }
+      results.push(result);
       if (results.length >= Math.min(Math.max(limit, 1), 15)) {
         break;
       }
@@ -372,22 +436,31 @@ export class Library {
   getSection(number, subsection = "") {
     const key = sectionNumber(number);
     const section = this.byNumber.get(key);
+    const inserted = !section && this.newSections.get(key);
+    if (inserted) {
+      return this.insertedSection(inserted, subsection);
+    }
+    const substitute = section && this.newSections.get(key);
+    if (substitute) {
+      return this.substitutedSection(section, substitute, subsection);
+    }
     if (!section) {
       return { ok: false, reason: `There is no section ${number || "(blank)"} in the 1999 Constitution. Sections run from 1 to 320; some have a letter, such as 16A. Use website_search_constitution to find the right one.` };
     }
+    const label = subsection ? `(${String(subsection).replace(/[()\s]/g, "").toUpperCase()})` : "";
     const result = {
       ok: true,
       section: section.number,
       title: section.title,
       chapter: Library.chapterName(section),
       part: section.part ? `Part ${section.part.number}: ${section.part.title}` : "",
+      version: "Text as altered to 2023",
       link: `#s${section.number}`,
       source_page: this.pageUrl(section.pdf_page),
       alterations: section.alterations.map((a) => a.note),
-      later_changes: this.laterChanges(`s${section.number}`),
+      later_changes: this.laterChanges(`s${section.number}`, label),
     };
-    if (subsection) {
-      const label = `(${String(subsection).replace(/[()\s]/g, "").toUpperCase()})`;
+    if (label) {
       const part = section.subsections.find((p) => p.label.toUpperCase() === label);
       if (!part) {
         const labels = section.subsections.map((p) => p.label).filter(Boolean);
@@ -407,6 +480,87 @@ export class Library {
     } else {
       result.text = section.text;
     }
+    return result;
+  }
+
+  /**
+   * Give a section that a later change replaced, such as section 214: the new wording
+   * first, as the current text, with the replaced 2023 wording for comparison.
+   *
+   * :param oldSection: The section as altered to 2023.
+   * :param s: The new section, from collectNewSections().
+   * :param subsection: Optional subsection label.
+   * :return: The section, or {ok: false, reason}.
+   */
+  substitutedSection(oldSection, s, subsection) {
+    const label = subsection ? `(${String(subsection).replace(/[()\s]/g, "").toUpperCase()})` : "";
+    const result = {
+      ok: true,
+      section: s.number,
+      title: s.title,
+      chapter: Library.chapterName(s),
+      version: `Substituted by the ${s.version.change}, clause ${s.version.clause}`,
+      link: `#s${s.number}`,
+      source: s.version.source,
+      text_status_note: s.version.text_status_note,
+      old_wording: {
+        version: "Text as altered to 2023, replaced by the new wording",
+        title: oldSection.title,
+        source_page: this.pageUrl(oldSection.pdf_page),
+        alterations: oldSection.alterations.map((a) => a.note),
+      },
+      // Other clauses of the same change that touch this section, such as a new subheading.
+      later_changes: this.laterChanges(`s${s.number}`)
+        .map(({ replaced_by: _, ...rest }) => rest)
+        .filter((c) => c.clauses || c.renamed_terms),
+    };
+    if (label) {
+      const part = s.subsections.find((p) => p.label.toUpperCase() === label);
+      if (!part) {
+        return { ok: false, reason: `Section ${s.number}, as substituted by the ${s.version.change}, has subsections ${s.subsections.map((p) => p.label).join(", ")}, not ${label}.` };
+      }
+      result.cite = Library.cite(s.number, part.label);
+      result.text = part.text;
+      const oldPart = oldSection.subsections.find((p) => p.label.toUpperCase() === label);
+      result.old_wording.text = oldPart ? oldPart.text : `The 2023 wording had no subsection ${label}.`;
+      return result;
+    }
+    result.cite = Library.cite(s.number, "");
+    result.subsections = s.subsections;
+    result.old_wording.text = oldSection.text;
+    return result;
+  }
+
+  /**
+   * Give a section that a later change inserted, such as section 317A.
+   *
+   * :param s: The inserted section, from collectNewSections().
+   * :param subsection: Optional subsection label.
+   * :return: The section, or {ok: false, reason}.
+   */
+  insertedSection(s, subsection) {
+    const result = {
+      ok: true,
+      section: s.number,
+      title: s.title,
+      chapter: Library.chapterName(s),
+      version: `Inserted by the ${s.version.change}, clause ${s.version.clause}`,
+      link: `#s${s.number}`,
+      source: s.version.source,
+      text_status_note: s.version.text_status_note,
+    };
+    if (subsection) {
+      const label = `(${String(subsection).replace(/[()\s]/g, "").toUpperCase()})`;
+      const part = s.subsections.find((p) => p.label.toUpperCase() === label);
+      if (!part) {
+        return { ok: false, reason: `Section ${s.number} has subsections ${s.subsections.map((p) => p.label).join(", ")}, not ${label}.` };
+      }
+      result.cite = Library.cite(s.number, part.label);
+      result.text = part.text;
+      return result;
+    }
+    result.cite = Library.cite(s.number, "");
+    result.subsections = s.subsections;
     return result;
   }
 
@@ -481,8 +635,15 @@ export class Library {
       });
       return base;
     }
-    if (alteration === "later") {
-      base.later_changes = this.changes;
+    if (alteration === "later" || this.changes.some((c) => c.short.startsWith(alteration))) {
+      base.later_changes = this.changes
+        .filter((c) => alteration === "later" || c.short.startsWith(alteration))
+        .map((c) => ({
+          ...Library.changeSummary(c),
+          explanatory_memorandum: c.explanatory_memorandum || [],
+          clauses: (c.clauses || []).map((cl) => ({ clause: cl.clause, heading: cl.heading, changes: cl.targets.map(Library.refName) })),
+          how_to_read: "For the exact wording a clause gives a provision, read that section with website_get_section (or the Schedule with website_get_schedule); its later_changes hold the clause text.",
+        }));
       return base;
     }
     const notes = [];
@@ -509,7 +670,7 @@ export class Library {
       holds: "The full text of the Constitution of the Federal Republic of Nigeria, 1999: 320 sections in eight chapters and seven schedules, with notes on which Alteration Act changed each provision.",
       edition: this.source.edition,
       publisher: this.source.publisher,
-      text_current_to: "The Fifth Alteration (2023). Later changes are listed separately, with how sure the library is of their wording.",
+      text_current_to: "The main text is current to the Fifth Alteration (2023). Later changes are included clause by clause, next to each provision they change, with how sure the library is of their wording.",
       later_changes: this.changes.map(Library.changeSummary),
       source_copy: this.source.copy_url,
       does_not_hold: [
@@ -523,32 +684,91 @@ export class Library {
   }
 
   /**
-   * The later changes from the change log that name a section or schedule.
+   * The later changes to one section or schedule, with the exact wording each clause gives it.
    *
    * :param ref: "s214" for a section, or a schedule's name such as "Second Schedule".
-   * :return: A short summary of each later change that may affect it.
+   * :param label: For a section, an optional subsection label such as "(2)", to give only
+   *   that subsection of a substituted section.
+   * :return: For each change that touches it: the change, its status and source, and either
+   *   replaced_by (the new wording of a substituted section) or clauses (the text of each
+   *   clause that alters it), and renamed_terms when the change renames words it uses.
    */
-  laterChanges(ref) {
-    return this.changes
-      .filter((c) => c.affects.some((a) => a.ref === ref))
-      .map((c) => ({ ...Library.changeSummary(c), certainty: c.affects.find((a) => a.ref === ref).certainty }));
+  laterChanges(ref, label = "") {
+    const out = [];
+    const oldText = ref.startsWith("s")
+      ? this.byNumber.get(ref.slice(1))?.text || ""
+      : this.schedules.find((x) => x.name === ref)?.text || "";
+    for (const change of this.changes) {
+      const clauses = (change.clauses || []).filter((c) => c.targets.includes(ref));
+      const renames = change.renamed_terms && change.renamed_terms.terms.some((t) => oldText.includes(t));
+      if (!clauses.length && !renames) {
+        continue;
+      }
+      const entry = {
+        change: change.short,
+        title: change.title,
+        assented: change.assented,
+        text_status: change.text_status,
+        text_status_note: change.text_status_note,
+        source: Library.textSource(change),
+      };
+      const other = [];
+      for (const c of clauses) {
+        const ns = c.new_section;
+        if (ns && ns.kind === "substituted") {
+          const subs = label ? ns.subsections.filter((p) => p.label.toUpperCase() === label) : ns.subsections;
+          entry.replaced_by = {
+            clause: c.clause,
+            cite: `${change.short}, clause ${c.clause}`,
+            title: ns.title,
+            subsections: subs,
+          };
+          if (label && !subs.length) {
+            entry.replaced_by.note = `The new section ${ns.number} has subsections ${ns.subsections.map((p) => p.label).join(", ")}; none is ${label}.`;
+          }
+        } else {
+          other.push({ clause: c.clause, cite: `${change.short}, clause ${c.clause}`, heading: c.heading, text: c.text.join("\n") });
+        }
+      }
+      if (other.length) {
+        entry.clauses = other;
+      }
+      if (renames && !entry.replaced_by) {
+        entry.renamed_terms = change.renamed_terms.note;
+      }
+      out.push(entry);
+    }
+    return out;
   }
 
   /**
    * A short form of one change-log entry, for tool results.
    *
    * :param change: The change-log entry.
-   * :return: Its title, date, summary, how sure the wording is, and its sources.
+   * :return: Its name, date, summary, how sure the wording is, what it changes, and its sources.
    */
   static changeSummary(change) {
     return {
+      change: change.short || Library.shortName(change),
       title: change.title,
       assented: change.assented,
       summary: change.summary,
       text_status: change.text_status,
       text_status_note: change.text_status_note,
-      sources: change.sources.map((s) => s.url),
+      changes: (change.affects || []).map((a) => Library.refName(a.ref)),
+      renamed_terms: change.renamed_terms ? change.renamed_terms.note : "",
+      sources: (change.sources || []).map((x) => ({ role: x.role || "", url: x.url })),
     };
+  }
+
+  /**
+   * A readable name for a reference, such as "Section 214" for "s214".
+   *
+   * :param ref: "s<number>" or a schedule's name.
+   * :return: The name.
+   */
+  static refName(ref) {
+    return /^s\d/.test(ref) ? `Section ${ref.slice(1)}` : ref;
   }
 
   /**
