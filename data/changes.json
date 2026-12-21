@@ -1,0 +1,23 @@
+{
+  "about": "Changes to the Constitution made after the base text (PLAC edition, current to the Fifth Alteration, 2023). Each entry says how sure we are of its wording.",
+  "changes": [
+    {
+      "id": "sixth-alteration-2026",
+      "title": "Constitution of the Federal Republic of Nigeria, 1999 (Sixth Alteration) Act, 2026",
+      "subject": "State police",
+      "assented": "2026-12-08",
+      "summary": "Allows states to set up State Police Services alongside the Federal Police Service, by moving policing from the Exclusive Legislative List to the Concurrent Legislative List.",
+      "affects": [
+        {"ref": "Second Schedule", "certainty": "reported"},
+        {"ref": "s214", "certainty": "to_verify"}
+      ],
+      "text_status": "news_reports_only",
+      "text_status_note": "The official text of the Act has not been obtained yet. Until it is, answers must say this change is summarised from news reports and quote no wording from it.",
+      "sources": [
+        {"title": "Tinubu signs state police bill into law (BellaNaija)", "url": "https://www.bellanaija.com/2026/12/tinubu-signs-state-police-bill-into-law-nigeria/"},
+        {"title": "Tinubu signs state police bill into law (The Nigeria Lawyer)", "url": "https://thenigerialawyer.com/we-made-a-promise-today-we-kept-it-tinubu-signs-state-police-bill-into-law-gives-agf-14-days-to-draft-policing-bill/"},
+        {"title": "Tinubu signs constitutional amendment establishing state police (ICIR)", "url": "https://www.icirnigeria.org/tinubu-signs-constitutional-amendment-establishing-state-police/"}
+      ]
+    }
+  ]
+}
