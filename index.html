@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Civic Library · Nigeria's Constitution, in plain reach</title>
+    <meta name="description" content="Search and read Nigeria's 1999 Constitution with every alteration, see what changed and when, and ask an assistant that answers from the text with section numbers.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the library</a>
+    <header class="masthead">
+      <div class="wrap">
+        <p class="brand"><span class="brand-mark" aria-hidden="true">§</span> Civic Library</p>
+        <h1>Know what Nigeria's Constitution says, and what has changed.</h1>
+        <p class="lede">The full text of the 1999 Constitution with every alteration, searchable in plain words. Ask the assistant and it answers from the text, with the section to check.</p>
+        <p id="currency-note" class="badge">Loading the Constitution…</p>
+        <p id="load-error" class="error" hidden>The Constitution's text could not load. Check your connection and reload the page.</p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the library</h2>
+        <p>Ask about your rights or how government works, in your own words. Answers quote the Constitution and name the section, so you can check it yourself.</p>
+        <p class="assistant-note">Your messages and the text the assistant reads go to the AI provider set in the settings below. The assistant explains what the Constitution says. It is not a lawyer and gives no legal advice for your own case.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still search and read the Constitution below.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="lookup" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">Look it up yourself</h2>
+        <form id="search-form" class="search" role="search">
+          <label for="search-input">Search the Constitution</label>
+          <div class="search-row">
+            <input id="search-input" name="q" type="search" placeholder="e.g. arrest, freedom of expression, dual citizenship" autocomplete="off" required maxlength="200">
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <div id="search-results" class="results" aria-live="polite"></div>
+
+        <div class="browse-layout">
+          <nav id="chapter-list" class="chapters" aria-label="Chapters and sections"></nav>
+          <article id="reader" class="reader" aria-labelledby="reader-heading" hidden></article>
+          <div class="reader-empty" id="reader-empty">
+            <p>Pick a section from the list, or search above, to read it here.</p>
+            <p>A <span class="altered-dot" aria-hidden="true"></span> marks sections an Alteration Act has changed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="changes" aria-labelledby="changes-heading">
+        <h2 id="changes-heading">What changed, and when</h2>
+        <p>The base text includes the First to Fifth Alterations (2010 to 2023). Changes signed after that are listed first, with how sure we are of their wording.</p>
+        <ol id="change-list" class="changes"></ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p id="source-note">Text: <cite>The Constitution of the Federal Republic of Nigeria 1999</cite>, updated with the 1st, 2nd and 3rd Alterations (2010), 4th Alteration (2017) and 5th Alteration (2023), compiled by the Policy and Legal Advocacy Centre (PLAC), revised April 2023. <a href="https://faolex.fao.org/docs/pdf/nig164561.pdf" target="_blank" rel="noopener noreferrer">Source PDF ↗</a></p>
+        <p id="advice-note">This library explains what the Constitution says. It is not legal advice. For your own case, speak to a lawyer or a legal aid provider.</p>
+        <p>Holds the Constitution only: not other Acts such as the Police Act, not state laws, not court judgments.</p>
+      </div>
+    </footer>
+  </body>
+</html>
