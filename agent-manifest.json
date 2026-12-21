@@ -1,0 +1,84 @@
+{
+  "brand": "Civic Library",
+  "networks": [
+    {
+      "name": "civic_library",
+      "front_man": "civic_librarian",
+      "hocon": "./civic_library.network.json",
+      "description": "Ask what Nigeria's 1999 Constitution says about your rights, how government works and what has changed. Answers quote the text and name the section.",
+      "tags": [
+        "agentified-website",
+        "civic",
+        "nigeria",
+        "constitution",
+        "rights"
+      ],
+      "sample_queries": [
+        "Can the police detain me for days without taking me to court?",
+        "Do I have to answer police questions without a lawyer?",
+        "Can a state now have its own police?",
+        "What did the Fifth Alteration in 2023 change?",
+        "What does the Police Act say about stop and search?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Partner sites will be added here."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "civic_library",
+    "front_man": "civic_librarian",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d33"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "civic_library",
+        "front_man": "civic_librarian",
+        "aliases": [
+          "civic_library",
+          "civic_librarian"
+        ],
+        "url": "civic_library"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_constitution",
+      "get_section",
+      "get_schedule",
+      "list_changes",
+      "get_library_info"
+    ]
+  }
+}
