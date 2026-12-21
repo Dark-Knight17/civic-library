@@ -12,6 +12,9 @@ CHANGE_WORDS = re.compile(r"alter|insert|substitut|delet|amend|repeal", re.I)
 ACT_RE = re.compile(
     r"\(?\s*(First|Second|Third|Fourth|Fifth)\s+Alteration[^)]*\)?.*?(\d{4})", re.I | re.S)
 NOTE_REF_RE = re.compile(r"Sections?\s+(\d+[A-Z]?)", re.I)
+# Lettered sub-headings inside a Part, such as "A - The President of the Federation" or "CC- The
+# National Industrial Court". They head the sections that follow, until the next one.
+SUBHEADING_RE = re.compile(r"^([A-Z]{1,2})\s?[-–]\s?([A-Z].*)$")
 
 
 def norm(s):
@@ -126,6 +129,7 @@ def main(txt_path, layout_path, out_path):
     for pos, note in notes:
         note_by_line.setdefault(pos, []).append(note)
     pending_heading = None
+    subheading, in_heading = None, False
 
     def finish(sec):
         if sec is None:
@@ -164,15 +168,18 @@ def main(txt_path, layout_path, out_path):
             title = body[i + 1][1] if i + 1 < len(body) else ""
             chapter = {"number": s.split()[1], "title": title}
             part = None
+            subheading, in_heading = None, False
             i += 2
             continue
         if re.fullmatch(rf"PART\s+{ROMAN}", s):
             title = body[i + 1][1] if i + 1 < len(body) else ""
             part = {"number": s.split()[1], "title": title}
+            subheading, in_heading = None, False
             i += 2
             continue
         if expected and re.match(rf"^{re.escape(expected[0])}\.\s*", s):
             finish(cur)
+            in_heading = False
             num, title = expected
             rest = re.sub(rf"^{re.escape(num)}\.\s*", "", s)
             got = rest
@@ -189,12 +196,23 @@ def main(txt_path, layout_path, out_path):
                 "title": title,
                 "chapter": chapter,
                 "part": part,
+                "subheading": dict(subheading) if subheading else None,
                 "pdf_page": pg,
                 "_lines": [leftover] if leftover else [],
                 "alterations": [],
             }
             expected = next(toc_iter, None)
             i = j + 1
+            continue
+        heading = SUBHEADING_RE.match(s)
+        if heading:
+            subheading, in_heading = {"letter": heading.group(1), "title": norm(heading.group(2))}, True
+            i += 1
+            continue
+        if in_heading:
+            # A heading that wraps onto the next line, before its first section.
+            subheading["title"] = norm(subheading["title"] + " " + s)
+            i += 1
             continue
         if cur is not None:
             cur["_lines"].append(s)
