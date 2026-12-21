@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "civic_library"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

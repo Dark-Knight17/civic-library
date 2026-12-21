@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "civic_library",
+      "front_man": "civic_librarian",
+      "aliases": [
+        "civic_library",
+        "civic_librarian"
+      ],
+      "url": "civic_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
