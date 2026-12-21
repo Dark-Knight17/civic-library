@@ -72,14 +72,14 @@ class SiteActions {
   static sectionAction() {
     return {
       name: "get_section",
-      description: "Read the exact text of one section of the Constitution, or one of its subsections, with its chapter, the Alteration Acts that changed it, any later change that may affect it (later_changes), and a link to its page in the source PDF. Quote only from this text. If later_changes is not empty, tell the visitor, using its text_status_note.",
+      description: "Read the exact current text of one section of the Constitution, or one of its subsections, with its chapter, version, history and source link. For a section the Sixth Alteration (2026) replaced (214, 215, 216) or inserted (317A), the text is the new wording, and old_wording holds the replaced 2023 wording. For a section it amended, later_changes holds the exact text of each clause that changes it, and renamed_terms when it renames words the section uses. Quote only from this result, and cite new wording with its clause, using text_status_note.",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["section"],
         properties: {
-          section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '35' or '16A'." },
+          section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '35', '16A' or '317A'." },
           subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '4' or '1A'. Leave out for the whole section." },
         },
       },
@@ -106,7 +106,7 @@ class SiteActions {
   static scheduleAction() {
     return {
       name: "get_schedule",
-      description: "Read one of the Constitution's seven Schedules. First: states and local government areas. Second: the Exclusive and Concurrent Legislative Lists (what the National Assembly and state Houses may make laws on). Third: federal and state bodies such as INEC and the Police Service Commission. Fourth: functions of local government councils. Fifth: Code of Conduct for public officers. Sixth: election tribunals. Seventh: oaths. Give a query to get only the matching items, which is best for the long Second and Third Schedules.",
+      description: "Read one of the Constitution's seven Schedules. First: states and local government areas. Second: the Exclusive and Concurrent Legislative Lists (what the National Assembly and state Houses may make laws on). Third: federal and state bodies such as INEC and the Police Service Commission. Fourth: functions of local government councils. Fifth: Code of Conduct for public officers. Sixth: election tribunals. Seventh: oaths. Give a query to get only the matching items, which is best for the long Second and Third Schedules. later_changes holds the exact text of any later clause that changes the Schedule, such as the Sixth Alteration's new items on police.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -140,13 +140,13 @@ class SiteActions {
   static changesAction() {
     return {
       name: "list_changes",
-      description: "List how the Constitution has changed. With no alteration: a summary of the First to Fifth Alterations (2010 to 2023) with the sections each changed, plus later changes signed after the library's base text. With an alteration name: the note for every provision it changed. With 'later': the full entries for changes after 2023, including how sure the library is of their wording (text_status) and their sources.",
+      description: "List how the Constitution has changed. With no alteration: a summary of the First to Fifth Alterations (2010 to 2023) with the sections each changed, plus later changes. With 'First Alteration' to 'Fifth Alteration': the note for every provision it changed. With 'Sixth Alteration' or 'later': the change's summary, its Bill's explanatory memorandum, every clause with the provisions it changes, how sure the library is of its wording (text_status_note) and its sources. For a clause's exact wording, read the provision with website_get_section or website_get_schedule.",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         properties: {
-          alteration: { type: "string", enum: [...ALTERATIONS, "later"], description: "Optional: one Alteration, or 'later'." },
+          alteration: { type: "string", enum: [...ALTERATIONS, "Sixth Alteration", "later"], description: "Optional: one Alteration, or 'later' for every change after 2023." },
         },
       },
       execute: SiteActions.changes,
