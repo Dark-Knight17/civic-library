@@ -1,0 +1,195 @@
+// Registers the civic library's operations with the agent runtime.
+// agent-manifest.json loads this module through "actions.module". Only the names in
+// "actions.agentTools" become model tools, called website_<name>.
+//
+// Every action here only reads. Each wraps a method of the shared Library in
+// js/library.js, which the page's own search and reader use too, so the assistant
+// and the page give the same answers.
+import { Library, ALTERATIONS } from "./js/library.js";
+
+/**
+ * The seven Schedules, by name.
+ */
+const SCHEDULES = ["First Schedule", "Second Schedule", "Third Schedule", "Fourth Schedule", "Fifth Schedule", "Sixth Schedule", "Seventh Schedule"];
+
+/**
+ * Describes the library's operations as actions the agents can call.
+ */
+class SiteActions {
+  /**
+   * Register every site action with the runtime.
+   *
+   * :param actions: The runtime registry facade with a register(definition) method.
+   */
+  static registerActions(actions) {
+    actions.register(SiteActions.searchAction());
+    actions.register(SiteActions.sectionAction());
+    actions.register(SiteActions.scheduleAction());
+    actions.register(SiteActions.changesAction());
+    actions.register(SiteActions.infoAction());
+  }
+
+  /**
+   * Describe the search over the Constitution's text.
+   *
+   * :return: The action definition.
+   */
+  static searchAction() {
+    return {
+      name: "search_constitution",
+      description: "Search the full text of Nigeria's 1999 Constitution (as altered to 2023) for the sections and subsections that match a question. Returns citations such as 'Section 35(4)', titles, chapters and short snippets, best match first. Snippets are cut: before quoting or explaining a provision, read it with website_get_section. Search again with other words if the results do not fit, for example the Constitution's own terms ('personal liberty', 'expression', 'assembly', 'compulsory acquisition').",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["query"],
+        properties: {
+          query: { type: "string", minLength: 2, maxLength: 200, description: "Plain words for what to find, such as 'police detention without charge' or 'freedom of religion'." },
+          limit: { type: "integer", minimum: 1, maximum: 12, description: "How many results to return. Default 6." },
+          chapter: { type: "string", enum: ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"], description: "Search only one chapter. Chapter IV is Fundamental Rights; II is Fundamental Objectives; III is Citizenship." },
+        },
+      },
+      execute: SiteActions.search,
+    };
+  }
+
+  /**
+   * Search through the shared library.
+   *
+   * :param args: The validated arguments.
+   * :return: A promise of the search result.
+   */
+  static async search(args) {
+    const library = await Library.load();
+    return library.search(args.query, args.limit || 6, args.chapter || "");
+  }
+
+  /**
+   * Describe reading one section.
+   *
+   * :return: The action definition.
+   */
+  static sectionAction() {
+    return {
+      name: "get_section",
+      description: "Read the exact text of one section of the Constitution, or one of its subsections, with its chapter, the Alteration Acts that changed it, any later change that may affect it (later_changes), and a link to its page in the source PDF. Quote only from this text. If later_changes is not empty, tell the visitor, using its text_status_note.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["section"],
+        properties: {
+          section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '35' or '16A'." },
+          subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '4' or '1A'. Leave out for the whole section." },
+        },
+      },
+      execute: SiteActions.section,
+    };
+  }
+
+  /**
+   * Read a section through the shared library.
+   *
+   * :param args: The validated arguments.
+   * :return: A promise of the section, or {ok: false, reason}.
+   */
+  static async section(args) {
+    const library = await Library.load();
+    return library.getSection(args.section, args.subsection || "");
+  }
+
+  /**
+   * Describe reading one Schedule.
+   *
+   * :return: The action definition.
+   */
+  static scheduleAction() {
+    return {
+      name: "get_schedule",
+      description: "Read one of the Constitution's seven Schedules. First: states and local government areas. Second: the Exclusive and Concurrent Legislative Lists (what the National Assembly and state Houses may make laws on). Third: federal and state bodies such as INEC and the Police Service Commission. Fourth: functions of local government councils. Fifth: Code of Conduct for public officers. Sixth: election tribunals. Seventh: oaths. Give a query to get only the matching items, which is best for the long Second and Third Schedules.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["schedule"],
+        properties: {
+          schedule: { type: "string", enum: SCHEDULES, description: "Which Schedule." },
+          query: { type: "string", maxLength: 120, description: "Optional words to find, such as 'police' or 'railways'." },
+        },
+      },
+      execute: SiteActions.schedule,
+    };
+  }
+
+  /**
+   * Read a schedule through the shared library.
+   *
+   * :param args: The validated arguments.
+   * :return: A promise of the schedule, or {ok: false, reason}.
+   */
+  static async schedule(args) {
+    const library = await Library.load();
+    return library.getSchedule(args.schedule, args.query || "");
+  }
+
+  /**
+   * Describe listing the changes to the Constitution.
+   *
+   * :return: The action definition.
+   */
+  static changesAction() {
+    return {
+      name: "list_changes",
+      description: "List how the Constitution has changed. With no alteration: a summary of the First to Fifth Alterations (2010 to 2023) with the sections each changed, plus later changes signed after the library's base text. With an alteration name: the note for every provision it changed. With 'later': the full entries for changes after 2023, including how sure the library is of their wording (text_status) and their sources.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          alteration: { type: "string", enum: [...ALTERATIONS, "later"], description: "Optional: one Alteration, or 'later'." },
+        },
+      },
+      execute: SiteActions.changes,
+    };
+  }
+
+  /**
+   * List changes through the shared library.
+   *
+   * :param args: The validated arguments.
+   * :return: A promise of the change list.
+   */
+  static async changes(args) {
+    const library = await Library.load();
+    return library.listChanges(args.alteration || "");
+  }
+
+  /**
+   * Describe reading the library's own facts.
+   *
+   * :return: The action definition.
+   */
+  static infoAction() {
+    return {
+      name: "get_library_info",
+      description: "Read what this library holds and does not hold, which edition its text is, how current it is, and its note that it gives no legal advice. Call it when the visitor asks about anything outside the Constitution's text, such as another Act, a state law, a court case or a bill, or asks how current the text is.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: SiteActions.info,
+    };
+  }
+
+  /**
+   * Read the library's facts.
+   *
+   * :return: A promise of the facts.
+   */
+  static async info() {
+    const library = await Library.load();
+    return library.info();
+  }
+}
+
+// The runtime calls the module's registerActions export.
+export const registerActions = SiteActions.registerActions;
+export { SiteActions };
