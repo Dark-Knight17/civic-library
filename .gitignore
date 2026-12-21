@@ -1,0 +1,12 @@
+# JetBrains (WebStorm) settings
+.idea/
+
+# Local scratch and leftovers
+_to_delete/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Raw source documents stay out of the repo (the PLAC PDF is ~8 MB)
+*.pdf
