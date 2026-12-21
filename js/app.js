@@ -62,9 +62,9 @@ export class App {
    * Say how current the text is, and flag later changes.
    */
   drawCurrency() {
-    const later = this.library.changes.length;
-    this.currency.textContent = later
-      ? `Text current to the Fifth Alteration (2023). ${later} later change${later > 1 ? "s" : ""} tracked below.`
+    const later = this.library.changes.map((c) => c.short);
+    this.currency.textContent = later.length
+      ? `Text current to the Fifth Alteration (2023), with the ${later.join(" and ")} shown on each provision it changes.`
       : "Text current to the Fifth Alteration (2023).";
   }
 
@@ -73,7 +73,15 @@ export class App {
    */
   drawChapters() {
     const groups = new Map();
-    for (const s of this.library.sections) {
+    const all = [...this.library.sections];
+    for (const added of this.library.newSections.values()) {
+      if (!this.library.byNumber.has(added.number)) {
+        // An inserted section, such as 317A, goes right after the section it follows.
+        const at = all.findIndex((x) => x.number === String(parseInt(added.number, 10)));
+        all.splice(at + 1, 0, added);
+      }
+    }
+    for (const s of all) {
       const key = s.chapter ? s.chapter.number : "";
       if (!groups.has(key)) {
         groups.set(key, { chapter: s.chapter, sections: [] });
@@ -132,11 +140,17 @@ export class App {
     n.className = "sec-num";
     n.textContent = s.number;
     a.append(n, document.createTextNode(s.title));
-    if (s.alterations.length) {
+    if (s.version || this.library.laterChanges(`s${s.number}`).some((c) => c.clauses || c.replaced_by)) {
+      const mark = document.createElement("span");
+      mark.className = "altered-dot later";
+      mark.title = "Changed by the Sixth Alteration (2026)";
+      mark.setAttribute("aria-label", "changed by the Sixth Alteration, 2026");
+      a.append(mark);
+    } else if (s.alterations.length) {
       const mark = document.createElement("span");
       mark.className = "altered-dot";
-      mark.title = "Changed by an Alteration Act";
-      mark.setAttribute("aria-label", "changed by an Alteration Act");
+      mark.title = "Changed by an Alteration Act, 2010 to 2023";
+      mark.setAttribute("aria-label", "changed by an Alteration Act, 2010 to 2023");
       a.append(mark);
     }
     item.append(a);
@@ -149,38 +163,7 @@ export class App {
   drawChanges() {
     const summary = this.library.listChanges();
     for (const change of this.library.changes) {
-      const li = document.createElement("li");
-      li.className = "change later";
-      const head = document.createElement("p");
-      head.className = "change-head";
-      head.innerHTML = "";
-      const date = document.createElement("time");
-      date.dateTime = change.assented;
-      date.textContent = new Date(change.assented + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-      const name = document.createElement("strong");
-      name.textContent = change.title;
-      head.append(date, name);
-      const text = document.createElement("p");
-      text.textContent = change.summary;
-      const status = document.createElement("p");
-      status.className = "status-note";
-      status.textContent = change.text_status_note;
-      const sources = document.createElement("p");
-      sources.className = "sources";
-      sources.append("Sources: ");
-      change.sources.forEach((src, i) => {
-        const a = document.createElement("a");
-        a.href = src.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = src.title;
-        sources.append(a);
-        if (i < change.sources.length - 1) {
-          sources.append(" · ");
-        }
-      });
-      li.append(head, text, status, sources);
-      this.changes.append(li);
+      this.changes.append(this.laterChangeCard(change));
     }
     for (const alt of [...summary.alterations].reverse()) {
       const li = document.createElement("li");
@@ -204,6 +187,110 @@ export class App {
       li.append(details);
       this.changes.append(li);
     }
+  }
+
+  /**
+   * A timeline card for a change made after the base text: what it does, which provisions
+   * it changes, how sure the wording is, and its sources.
+   *
+   * :param change: The change-log entry.
+   * :return: The list item.
+   */
+  laterChangeCard(change) {
+    const li = document.createElement("li");
+    li.className = "change later";
+    const head = document.createElement("p");
+    head.className = "change-head";
+    const date = document.createElement("time");
+    date.dateTime = change.assented;
+    date.textContent = `Signed ${new Date(change.assented + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`;
+    const name = document.createElement("strong");
+    name.textContent = change.title;
+    head.append(date, name);
+    const text = document.createElement("p");
+    text.textContent = change.summary;
+    li.append(head, text);
+
+    if (change.explanatory_memorandum?.length) {
+      const memo = document.createElement("details");
+      const sum = document.createElement("summary");
+      sum.textContent = "The Bill's explanatory memorandum";
+      memo.append(sum);
+      for (const para of change.explanatory_memorandum) {
+        const p = document.createElement("p");
+        p.className = "memo";
+        p.textContent = para;
+        memo.append(p);
+      }
+      li.append(memo);
+    }
+
+    const label = document.createElement("p");
+    label.className = "list-label";
+    label.textContent = `Provisions it changes (${change.affects.length}):`;
+    const list = document.createElement("ul");
+    list.className = "inline-list";
+    for (const a of change.affects) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      if (a.ref.startsWith("s")) {
+        link.href = `#${a.ref}`;
+        link.textContent = `s. ${a.ref.slice(1)}`;
+      } else {
+        link.href = `#sch-${a.ref.split(" ")[0].toLowerCase()}`;
+        link.textContent = a.ref;
+      }
+      link.title = `Clause ${a.clauses.join(", ")}`;
+      item.append(link);
+      list.append(item);
+    }
+    li.append(label, list);
+
+    if (change.renamed_terms) {
+      const renamed = document.createElement("p");
+      renamed.className = "memo";
+      renamed.textContent = change.renamed_terms.note;
+      li.append(renamed);
+    }
+    const status = document.createElement("p");
+    status.className = "status-note";
+    status.textContent = change.text_status_note;
+    li.append(status, this.sourceLine(change.sources));
+    return li;
+  }
+
+  /**
+   * A line of source links, each labelled with what it is a source for.
+   *
+   * :param sources: The change's sources, each with role, title and url.
+   * :return: The paragraph.
+   */
+  sourceLine(sources) {
+    const roles = { text: "Wording", assent: "Signing reported by" };
+    const line = document.createElement("p");
+    line.className = "sources";
+    for (const role of ["text", "assent"]) {
+      const group = sources.filter((x) => (x.role || "text") === role);
+      if (!group.length) {
+        continue;
+      }
+      const span = document.createElement("span");
+      span.className = "source-group";
+      span.append(`${roles[role]}: `);
+      group.forEach((src, i) => {
+        const a = document.createElement("a");
+        a.href = src.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = src.title;
+        span.append(a);
+        if (i < group.length - 1) {
+          span.append(" · ");
+        }
+      });
+      line.append(span);
+    }
+    return line;
   }
 
   /**
@@ -272,17 +359,19 @@ export class App {
   }
 
   /**
-   * Show one section in the reader, with its history and any later change.
+   * Show one section in the reader. A section the Sixth Alteration replaced shows the new
+   * wording beside the 2023 wording; one it amended shows the 2023 text beside the
+   * clauses that change it; an inserted one shows its new text.
    *
    * :param number: The section number.
    * :return: True when the section exists.
    */
   showSection(number) {
-    const s = this.library.byNumber.get(sectionNumber(number));
-    if (!s) {
+    const facts = this.library.getSection(number);
+    if (!facts.ok) {
       return false;
     }
-    const facts = this.library.getSection(s.number);
+    const old = this.library.byNumber.get(facts.section);
     this.reader.replaceChildren();
     const where = document.createElement("p");
     where.className = "eyebrow";
@@ -290,43 +379,53 @@ export class App {
     const h = document.createElement("h2");
     h.id = "reader-heading";
     h.tabIndex = -1;
-    h.textContent = `Section ${s.number}. ${s.title}`;
+    h.textContent = `Section ${facts.section}. ${facts.title}`;
     this.reader.append(where, h);
-    for (const change of facts.later_changes) {
-      const warn = document.createElement("p");
-      warn.className = "later-warning";
-      warn.textContent = `May be affected by ${change.title} (signed ${change.assented}). ${change.summary} Its official text is not in this library yet.`;
-      this.reader.append(warn);
-    }
-    if (s.subsections.length) {
-      for (const p of s.subsections) {
-        const para = document.createElement("p");
-        para.className = "provision";
-        para.id = `s${s.number}-${p.label.replace(/[()]/g, "")}`;
-        if (p.label) {
-          const label = document.createElement("span");
-          label.className = "sub-label";
-          label.textContent = p.label;
-          para.append(label);
-        }
-        para.append(p.text);
-        this.reader.append(para);
+
+    if (facts.old_wording || !old) {
+      // Replaced or inserted: the new wording is the current text.
+      const badge = document.createElement("p");
+      badge.className = "version-badge";
+      badge.textContent = facts.version;
+      this.reader.append(badge);
+      const newCol = this.column("New wording", facts.subsections);
+      if (facts.old_wording) {
+        const oldCol = this.column("2023 wording (replaced)", old.subsections.length ? old.subsections : [{ label: "", text: old.text }], true);
+        this.reader.append(this.compare(newCol, oldCol));
+      } else {
+        this.reader.append(newCol);
+      }
+      for (const change of facts.later_changes || []) {
+        this.reader.append(this.clausePanel(change));
+      }
+      this.appendStatus(facts.text_status_note, facts.source);
+      if (old) {
+        this.appendHistory(old.alterations, facts.old_wording.source_page, "History of the 2023 wording");
       }
     } else {
-      const para = document.createElement("p");
-      para.className = "provision";
-      para.textContent = s.text;
-      this.reader.append(para);
+      const text = this.column(facts.later_changes.some((c) => c.clauses) ? "2023 wording" : "", old.subsections.length ? old.subsections : [{ label: "", text: old.text }]);
+      const changed = facts.later_changes.filter((c) => c.clauses);
+      if (changed.length) {
+        const side = document.createElement("div");
+        changed.forEach((c) => side.append(this.clausePanel(c)));
+        this.reader.append(this.compare(text, side));
+      } else {
+        this.reader.append(text);
+      }
+      for (const c of facts.later_changes.filter((x) => x.renamed_terms && !x.clauses)) {
+        this.reader.append(this.renamePanel(c));
+      }
+      if (changed.length) {
+        this.appendStatus(changed[0].text_status_note, changed[0].source);
+      }
+      this.appendHistory(old.alterations, facts.source_page);
     }
-    this.appendHistory(s.alterations, facts.source_page);
-    this.reader.hidden = false;
-    this.reader.scrollIntoView({ behavior: "smooth", block: "start" });
-    h.focus({ preventScroll: true });
+    this.reveal(h);
     return true;
   }
 
   /**
-   * Show a schedule in the reader.
+   * Show a schedule in the reader, beside the clauses of any later change to it.
    *
    * :param id: The schedule's id, such as "sch-second".
    */
@@ -337,23 +436,154 @@ export class App {
     }
     this.reader.replaceChildren();
     const h = document.createElement("h2");
+    h.id = "reader-heading";
     h.tabIndex = -1;
     h.textContent = sch.name;
     this.reader.append(h);
-    for (const change of this.library.laterChanges(sch.name)) {
-      const warn = document.createElement("p");
-      warn.className = "later-warning";
-      warn.textContent = `Changed by ${change.title} (signed ${change.assented}). ${change.summary} Its official text is not in this library yet.`;
-      this.reader.append(warn);
+    const text = document.createElement("div");
+    text.className = "schedule-text";
+    text.textContent = sch.text;
+    const later = this.library.laterChanges(sch.name).filter((c) => c.clauses);
+    if (later.length) {
+      const col = document.createElement("div");
+      const label = document.createElement("h3");
+      label.className = "col-label";
+      label.textContent = "2023 wording";
+      col.append(label, text);
+      const side = document.createElement("div");
+      later.forEach((c) => side.append(this.clausePanel(c)));
+      this.reader.append(this.compare(col, side));
+      this.appendStatus(later[0].text_status_note, later[0].source);
+    } else {
+      this.reader.append(text);
     }
-    const pre = document.createElement("div");
-    pre.className = "schedule-text";
-    pre.textContent = sch.text;
-    this.reader.append(pre);
     this.appendHistory(sch.alterations, this.library.pageUrl(sch.pdf_page));
+    this.reveal(h);
+  }
+
+  /**
+   * A column of provisions with an optional label.
+   *
+   * :param label: The column's label, or "".
+   * :param parts: The subsections, each with label and text.
+   * :param faded: True to show it as replaced wording.
+   * :return: The column element.
+   */
+  column(label, parts, faded = false) {
+    const col = document.createElement("div");
+    col.className = faded ? "col replaced" : "col";
+    if (label) {
+      const h = document.createElement("h3");
+      h.className = "col-label";
+      h.textContent = label;
+      col.append(h);
+    }
+    for (const p of parts) {
+      const para = document.createElement("p");
+      para.className = "provision";
+      if (p.label) {
+        const span = document.createElement("span");
+        span.className = "sub-label";
+        span.textContent = p.label;
+        para.append(span);
+      }
+      para.append(p.text);
+      col.append(para);
+    }
+    return col;
+  }
+
+  /**
+   * Put two columns side by side (stacked on narrow screens).
+   *
+   * :param left: The first column.
+   * :param right: The second column.
+   * :return: The grid element.
+   */
+  compare(left, right) {
+    const grid = document.createElement("div");
+    grid.className = "compare";
+    grid.append(left, right);
+    return grid;
+  }
+
+  /**
+   * A panel quoting the clauses of a later change that alter this provision.
+   *
+   * :param change: One entry of later_changes, with clauses.
+   * :return: The panel.
+   */
+  clausePanel(change) {
+    const panel = document.createElement("aside");
+    panel.className = "clause-panel";
+    const h = document.createElement("h3");
+    h.className = "col-label";
+    h.textContent = `Changed by the ${change.change}`;
+    panel.append(h);
+    for (const c of change.clauses || []) {
+      const label = document.createElement("p");
+      label.className = "clause-label";
+      label.textContent = `Clause ${c.clause}: ${c.heading}`;
+      panel.append(label);
+      for (const para of c.text.split("\n")) {
+        const p = document.createElement("p");
+        p.className = "clause-text";
+        p.textContent = para;
+        panel.append(p);
+      }
+    }
+    if (change.renamed_terms) {
+      const p = document.createElement("p");
+      p.className = "memo";
+      p.textContent = change.renamed_terms;
+      panel.append(p);
+    }
+    return panel;
+  }
+
+  /**
+   * A note that a later change renames terms this provision uses.
+   *
+   * :param change: One entry of later_changes, with renamed_terms.
+   * :return: The note.
+   */
+  renamePanel(change) {
+    const p = document.createElement("p");
+    p.className = "later-warning";
+    p.textContent = `${change.change}: ${change.renamed_terms}`;
+    return p;
+  }
+
+  /**
+   * Add how sure the new wording is, and a link to where it comes from.
+   *
+   * :param note: The change's text_status_note.
+   * :param url: The address of the document its wording comes from.
+   */
+  appendStatus(note, url) {
+    const p = document.createElement("p");
+    p.className = "status-note";
+    p.append(note + " ");
+    if (url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Read the Bill ↗";
+      p.append(a);
+    }
+    this.reader.append(p);
+  }
+
+  /**
+   * Show the reader and move focus to its heading.
+   *
+   * :param heading: The reader's heading.
+   */
+  reveal(heading) {
     this.reader.hidden = false;
     this.reader.scrollIntoView({ behavior: "smooth", block: "start" });
-    h.focus({ preventScroll: true });
+    heading.focus({ preventScroll: true });
   }
 
   /**
@@ -361,11 +591,12 @@ export class App {
    *
    * :param alterations: The provision's alteration notes.
    * :param sourceUrl: The link to its page in the source PDF.
+   * :param heading: The heading over the notes.
    */
-  appendHistory(alterations, sourceUrl) {
+  appendHistory(alterations, sourceUrl, heading = "History") {
     if (alterations.length) {
       const h = document.createElement("h3");
-      h.textContent = "History";
+      h.textContent = heading;
       const list = document.createElement("ul");
       list.className = "history";
       for (const a of alterations) {
