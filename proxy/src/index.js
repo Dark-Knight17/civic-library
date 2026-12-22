@@ -95,7 +95,7 @@ export class GeminiProxy {
   /**
    * Fallback output token cap when MAX_TOKENS is unset or invalid.
    */
-  static DEFAULT_MAX_TOKENS = 2048;
+  static DEFAULT_MAX_TOKENS = 4096;
 
   /**
    * Fallback request body size cap in bytes (128 KiB) when MAX_BODY_BYTES is unset or invalid.
@@ -108,7 +108,17 @@ export class GeminiProxy {
   static DEFAULT_DAILY_LIMIT = 450;
 
   /**
-   * Message shown to visitors when the site's free allowance is used up.
+   * The message when Gemini stays overloaded after every retry.
+   */
+  static BUSY_MESSAGE = "The free AI model is very busy right now. Please ask again in a minute, or add your own key in ⚙ AI model settings.";
+
+  /**
+   * How long to wait before each retry when Gemini answers 503, "high demand", in milliseconds.
+   */
+  static RETRY_DELAYS_MS = [400, 1200];
+
+  /**
+   * The message when the site's or Google's allowance is used up.
    */
   static LIMIT_MESSAGE = "Today's free allowance on this site is used up. To keep going, add your own key in ⚙ AI model settings.";
 
@@ -351,6 +361,30 @@ export class GeminiProxy {
   }
 
   /**
+   * Call Gemini, trying again when it is briefly overloaded. Without this, one 503 makes the
+   * assistant start a step over. Nothing has been streamed yet when the status arrives, so a
+   * retry never repeats part of an answer.
+   *
+   * :param url: The upstream URL.
+   * :param init: The fetch options.
+   * :param fetchImpl: The fetch function, replaced in tests.
+   * :param delays: The wait before each retry, in milliseconds.
+   * :return: The first response that is not a 503, or the last 503.
+   */
+  static async fetchWithRetry(url, init, fetchImpl = fetch, delays = GeminiProxy.RETRY_DELAYS_MS) {
+    let response = await fetchImpl(url, init);
+    for (const delay of delays) {
+      if (response.status !== 503) {
+        break;
+      }
+      await response.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      response = await fetchImpl(url, init);
+    }
+    return response;
+  }
+
+  /**
    * Build the sanitized upstream payload: pin the model, enforce max_tokens, and keep only
    * the chat-completion fields the browser runtime sends.
    *
@@ -414,7 +448,7 @@ export class GeminiProxy {
     // Build a fresh header set so no browser Authorization or Cookie header is ever forwarded.
     let upstream;
     try {
-      upstream = await fetch(GeminiProxy.UPSTREAM_URL, {
+      upstream = await GeminiProxy.fetchWithRetry(GeminiProxy.UPSTREAM_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -424,6 +458,11 @@ export class GeminiProxy {
       });
     } catch {
       return GeminiProxy.textError(502, "Could not reach the AI provider. Please try again in a moment.", corsOrigin);
+    }
+
+    if (upstream.status === 503) {
+      await upstream.body?.cancel();
+      return GeminiProxy.textError(503, GeminiProxy.BUSY_MESSAGE, corsOrigin);
     }
 
     if (upstream.status === 429) {
