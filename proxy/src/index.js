@@ -1,8 +1,11 @@
-// Cloudflare Worker proxy that pays for Civic Library's default Gemini model calls.
+// Cloudflare Worker proxy that pays for Civic Library's default Gemini model calls
+// and serves the library's five read-only tools over stateless MCP (/mcp).
 // Accepts OpenAI-compatible POST /v1/chat/completions from allowed origins without a
 // visitor key, adds the site's GEMINI_API_KEY secret, pins the model to GEMINI_MODEL,
 // enforces per-visitor IP and whole-site daily limits, caps request size and output
 // tokens, and streams Gemini's reply back unchanged.
+
+import { CivicMcpServer } from "./mcp.js";
 
 /**
  * SQLite-backed Durable Object that counts site-wide requests per UTC day so the free
@@ -117,10 +120,14 @@ export class GeminiProxy {
    * :return: A Fetch Response with CORS headers when the origin is allowed.
    */
   static async handle(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === CivicMcpServer.PATH || url.pathname === `${CivicMcpServer.PATH}/`) {
+      return CivicMcpServer.handle(request, env);
+    }
+
     const allowedOrigins = GeminiProxy.parseAllowedOrigins(env.ALLOWED_ORIGINS);
     const origin = request.headers.get("Origin") || "";
     const corsOrigin = origin && allowedOrigins.has(origin) ? origin : null;
-    const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
       return GeminiProxy.preflightResponse(corsOrigin);

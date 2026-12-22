@@ -9,6 +9,7 @@ ALLOWED_ORIGINS = "https://civic-library.pages.dev,http://localhost:8090"
 MAX_TOKENS = "2048"
 MAX_BODY_BYTES = "131072"
 DAILY_LIMIT = "200"
+SITE_ORIGIN = "https://civic-library.pages.dev"
 
 [[ratelimits]]
 name = "VISITOR_LIMITER"
@@ -16,6 +17,14 @@ namespace_id = "1001"
 
 [ratelimits.simple]
 limit = 20
+period = 60
+
+[[ratelimits]]
+name = "MCP_LIMITER"
+namespace_id = "1002"
+
+[ratelimits.simple]
+limit = 60
 period = 60
 
 [durable_objects]
