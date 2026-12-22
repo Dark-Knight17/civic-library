@@ -17,3 +17,4 @@ dist/
 
 # Raw source documents stay out of the repo (the PLAC PDF is ~8 MB)
 *.pdf
+raw/
