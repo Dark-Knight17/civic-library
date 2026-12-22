@@ -742,9 +742,14 @@ export class Library {
     const oldText = ref.startsWith("s")
       ? this.byNumber.get(ref.slice(1))?.text || ""
       : this.schedules.find((x) => x.name === ref)?.text || "";
+    // For one subsection, a rename matters only when that subsection uses the renamed words.
+    const part = label && ref.startsWith("s")
+      ? this.byNumber.get(ref.slice(1))?.subsections.find((p) => p.label.toUpperCase() === label.toUpperCase())
+      : null;
+    const read = part ? part.text : oldText;
     for (const change of this.changes) {
       const clauses = (change.clauses || []).filter((c) => c.targets.includes(ref));
-      const renames = change.renamed_terms && change.renamed_terms.terms.some((t) => oldText.includes(t));
+      const renames = change.renamed_terms && change.renamed_terms.terms.some((t) => read.includes(t));
       if (!clauses.length && !renames) {
         continue;
       }
