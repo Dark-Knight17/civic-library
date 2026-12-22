@@ -47,6 +47,9 @@ node skills/agentify-website/scripts/serve_site.mjs ../civic-library --port 8090
 node conformance/check_site.mjs http://localhost:8090/ --local-site
 ```
 
+From this folder, `node --test "tests/*.test.mjs"` checks search, limits, citation links and the
+proxy's retries.
+
 To rebuild the Constitution's text, put the PLAC PDF in `raw/` (git-ignored) and run, from this folder
 (needs Python with `pdfplumber`, and `pdftotext` from Poppler):
 
