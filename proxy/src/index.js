@@ -1,7 +1,78 @@
 // Cloudflare Worker proxy that pays for Civic Library's default Gemini model calls.
 // Accepts OpenAI-compatible POST /v1/chat/completions from allowed origins without a
 // visitor key, adds the site's GEMINI_API_KEY secret, pins the model to GEMINI_MODEL,
-// enforces request size and output token caps, and streams Gemini's reply back unchanged.
+// enforces per-visitor IP and whole-site daily limits, caps request size and output
+// tokens, and streams Gemini's reply back unchanged.
+
+/**
+ * SQLite-backed Durable Object that counts site-wide requests per UTC day so the free
+ * allowance cannot be exceeded across concurrent visitors or edge locations.
+ */
+export class DailyQuota {
+  /**
+   * Store the Durable Object state and initialise its counter table on first use.
+   *
+   * :param state: Cloudflare DurableObjectState providing storage.sql.
+   */
+  constructor(state) {
+    this.state = state;
+    this.ready = false;
+  }
+
+  /**
+   * Ensure the daily_counts SQLite table exists.
+   */
+  ensureTable() {
+    if (this.ready) {
+      return;
+    }
+    this.state.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS daily_counts (day TEXT PRIMARY KEY, count INTEGER NOT NULL)",
+    );
+    this.ready = true;
+  }
+
+  /**
+   * Consume one request from the given UTC day's allowance if under the limit.
+   *
+   * :param day: UTC date key in YYYY-MM-DD format.
+   * :param limit: Maximum allowed requests for the day.
+   * :return: Object with allowed (boolean), count (number), and limit (number).
+   */
+  consume(day, limit) {
+    this.ensureTable();
+    const rows = this.state.storage.sql
+      .exec("SELECT count FROM daily_counts WHERE day = ?", day)
+      .toArray();
+    const current = rows.length ? Number(rows[0].count) : 0;
+    if (current >= limit) {
+      return { allowed: false, count: current, limit };
+    }
+    const next = current + 1;
+    this.state.storage.sql.exec(
+      "INSERT INTO daily_counts (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1",
+      day,
+    );
+    // Drop previous days so storage stays tiny.
+    this.state.storage.sql.exec("DELETE FROM daily_counts WHERE day < ?", day);
+    return { allowed: true, count: next, limit };
+  }
+
+  /**
+   * Handle internal requests from the proxy Worker to consume daily quota.
+   *
+   * :param request: Internal Fetch Request with JSON { day, limit }.
+   * :return: JSON Response with { allowed, count, limit }.
+   */
+  async fetch(request) {
+    if (request.method !== "POST") {
+      return new Response("Method not allowed", { status: 405 });
+    }
+    const { day, limit } = await request.json();
+    const result = this.consume(String(day), Number(limit));
+    return Response.json(result);
+  }
+}
 
 /**
  * Proxies chat completion requests from the browser runtime to Gemini's OpenAI-compatible
@@ -27,6 +98,11 @@ export class GeminiProxy {
    * Fallback request body size cap in bytes (128 KiB) when MAX_BODY_BYTES is unset or invalid.
    */
   static DEFAULT_MAX_BODY_BYTES = 131072;
+
+  /**
+   * Fallback whole-site daily request cap when DAILY_LIMIT is unset or invalid.
+   */
+  static DEFAULT_DAILY_LIMIT = 200;
 
   /**
    * Message shown to visitors when the site's free allowance is used up.
@@ -68,7 +144,74 @@ export class GeminiProxy {
       return GeminiProxy.textError(503, "The site's free AI proxy is not configured yet.", corsOrigin);
     }
 
+    const visitorAllowed = await GeminiProxy.checkVisitorLimit(request, env);
+    if (!visitorAllowed) {
+      return GeminiProxy.textError(429, GeminiProxy.LIMIT_MESSAGE, corsOrigin);
+    }
+
     return GeminiProxy.forwardChat(request, env, corsOrigin);
+  }
+
+  /**
+   * Extract the visitor's IP address for per-visitor rate limiting.
+   *
+   * :param request: The incoming Fetch Request.
+   * :return: An IP string, or "unknown" when no IP header is present.
+   */
+  static clientIp(request) {
+    const cfIp = request.headers.get("CF-Connecting-IP");
+    if (cfIp && cfIp.trim()) {
+      return cfIp.trim();
+    }
+    const forwarded = request.headers.get("X-Forwarded-For");
+    if (forwarded) {
+      const first = forwarded.split(",")[0].trim();
+      if (first) {
+        return first;
+      }
+    }
+    return "unknown";
+  }
+
+  /**
+   * Enforce the per-visitor IP rate limit via Cloudflare's Workers rate-limiting binding.
+   *
+   * :param request: The incoming Fetch Request.
+   * :param env: The Worker's environment bindings.
+   * :return: True when the visitor is within the rate limit.
+   */
+  static async checkVisitorLimit(request, env) {
+    if (!env.VISITOR_LIMITER || typeof env.VISITOR_LIMITER.limit !== "function") {
+      return true;
+    }
+    const { success } = await env.VISITOR_LIMITER.limit({ key: GeminiProxy.clientIp(request) });
+    return Boolean(success);
+  }
+
+  /**
+   * Enforce the whole-site UTC daily request cap via the DailyQuota Durable Object.
+   *
+   * :param env: The Worker's environment bindings and variables.
+   * :return: True when the daily allowance has not been exhausted.
+   */
+  static async checkDailyLimit(env) {
+    if (!env.DAILY_QUOTA) {
+      return true;
+    }
+    const limit = GeminiProxy.positiveInt(env.DAILY_LIMIT, GeminiProxy.DEFAULT_DAILY_LIMIT);
+    const day = new Date().toISOString().slice(0, 10);
+    const id = env.DAILY_QUOTA.idFromName("global");
+    const stub = env.DAILY_QUOTA.get(id);
+    const response = await stub.fetch("https://daily-quota/consume", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ day, limit }),
+    });
+    if (!response.ok) {
+      return false;
+    }
+    const result = await response.json();
+    return Boolean(result.allowed);
   }
 
   /**
@@ -226,8 +369,9 @@ export class GeminiProxy {
   }
 
   /**
-   * Validate the request, forward it to Gemini with the site's secret key, and stream the
-   * reply back unchanged. Never forwards any Authorization header from the browser.
+   * Validate the request, check the whole-site daily cap, forward to Gemini with the site's
+   * secret key, and stream the reply back unchanged. Never forwards any Authorization header
+   * from the browser.
    *
    * :param request: The incoming Fetch Request.
    * :param env: The Worker's environment bindings and variables.
@@ -250,6 +394,11 @@ export class GeminiProxy {
 
     if (!incoming || typeof incoming !== "object" || !Array.isArray(incoming.messages) || incoming.messages.length === 0) {
       return GeminiProxy.textError(400, "Request must include a non-empty messages list.", corsOrigin);
+    }
+
+    const dailyAllowed = await GeminiProxy.checkDailyLimit(env);
+    if (!dailyAllowed) {
+      return GeminiProxy.textError(429, GeminiProxy.LIMIT_MESSAGE, corsOrigin);
     }
 
     const maxTokens = GeminiProxy.positiveInt(env.MAX_TOKENS, GeminiProxy.DEFAULT_MAX_TOKENS);
