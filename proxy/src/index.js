@@ -105,7 +105,7 @@ export class GeminiProxy {
   /**
    * Fallback whole-site daily request cap when DAILY_LIMIT is unset or invalid.
    */
-  static DEFAULT_DAILY_LIMIT = 200;
+  static DEFAULT_DAILY_LIMIT = 450;
 
   /**
    * Message shown to visitors when the site's free allowance is used up.
