@@ -50,7 +50,10 @@ export class AssistantMount {
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
+        StarterQuestions.show(booted.engine);
       }
+      CutAnswerNotice.watch(booted.engine);
+      AssistantMount.renameUnsaved();
       CitationLinks.watch(document.querySelector("#agent-app"));
       return booted.engine;
     } catch (error) {
@@ -83,6 +86,25 @@ export class AssistantMount {
     if (first) {
       first.textContent = AssistantMount.GREETING;
     }
+  }
+
+  /**
+   * Call the settings' empty entry "Not saved" instead of "Custom / unsaved". The runtime
+   * redraws the list when a setup is saved or deleted, so this renames it each time.
+   */
+  static renameUnsaved() {
+    const list = document.querySelector("#ns-profile");
+    if (!list) {
+      return;
+    }
+    const rename = () => {
+      const blank = list.querySelector('option[value=""]');
+      if (blank && blank.textContent !== "Not saved") {
+        blank.textContent = "Not saved";
+      }
+    };
+    rename();
+    new MutationObserver(rename).observe(list, { childList: true });
   }
 
   /**
@@ -289,6 +311,119 @@ export class AssistantMount {
 }
 
 /**
+ * Offers the network's sample questions as buttons under the greeting. styles.css hides them
+ * once the visitor has sent a message, and New chat brings them back.
+ */
+export class StarterQuestions {
+  /**
+   * How many of the manifest's sample_queries to offer.
+   */
+  static COUNT = 4;
+
+  /**
+   * Add the buttons above the message box.
+   *
+   * :param engine: The runtime's engine, whose manifest lists the sample questions.
+   */
+  static show(engine) {
+    const questions = engine.top?.manifest?.networks?.[0]?.sample_queries || [];
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    if (!bar || !questions.length) {
+      return;
+    }
+    const group = document.createElement("div");
+    group.className = "starters";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Questions to start with");
+    for (const question of questions.slice(0, StarterQuestions.COUNT)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = question;
+      button.addEventListener("click", StarterQuestions.ask.bind(null, question));
+      group.append(button);
+    }
+    bar.before(group);
+  }
+
+  /**
+   * Send a question as if the visitor had typed it.
+   *
+   * :param question: The question.
+   */
+  static ask(question) {
+    const input = document.querySelector("#ns-input");
+    input.value = question;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    document.querySelector("#ns-send").click();
+    input.focus();
+  }
+}
+
+/**
+ * Tells the visitor when an answer stopped early, because half a rule can mislead. A model can
+ * stop at its length limit, at a provider's filter on long quotes, or when the connection drops.
+ */
+export class CutAnswerNotice {
+  /**
+   * The finish reasons of a model reply that ended by itself.
+   */
+  static COMPLETE = new Set(["stop", "tool_calls"]);
+  static TEXT = "This answer stopped early, so part of it is missing. Open the sections it names to read them in full, or ask again.";
+
+  /**
+   * Check each answer when its turn ends.
+   *
+   * :param engine: The runtime's engine, whose trace reports each model reply.
+   */
+  static watch(engine) {
+    const bar = document.querySelector("#agent-app .ns-inputbar");
+    if (!bar || !engine.trace?.addEventListener) {
+      return;
+    }
+    let last;
+    engine.trace.addEventListener("event", (event) => {
+      if (event.detail.kind === "model_call" && event.detail.phase === "end") {
+        last = event.detail;
+      }
+    });
+    new MutationObserver(() => {
+      const answer = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].pop();
+      if (bar.dataset.turnActive === "false" && last && answer) {
+        if (last.status !== "error" && CutAnswerNotice.isCut(last.finishReason, answer.textContent)) {
+          CutAnswerNotice.add(answer);
+        }
+        last = undefined;
+      }
+    }).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
+  }
+
+  /**
+   * Tell whether an answer stopped early: the model said so, or the text ends inside a quote.
+   *
+   * :param finishReason: The finish reason of the last model reply.
+   * :param text: The answer's text.
+   * :return: True when part of it is missing.
+   */
+  static isCut(finishReason, text) {
+    const quotes = (text.match(/["“”]/g) || []).length;
+    return !CutAnswerNotice.COMPLETE.has(finishReason) || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text));
+  }
+
+  /**
+   * Put the notice under an answer.
+   *
+   * :param answer: The answer's chat bubble.
+   */
+  static add(answer) {
+    const note = document.createElement("p");
+    note.className = "cut-notice";
+    note.setAttribute("role", "status");
+    note.textContent = CutAnswerNotice.TEXT;
+    answer.after(note);
+  }
+}
+
+/**
  * Turns the citations the assistant writes, such as "Section 35(4)" or "s. 40", into
  * links that open that section in the page's reader. The runtime only links full web
  * addresses, in a new tab, so this runs on the rendered messages instead.
@@ -298,6 +433,19 @@ export class CitationLinks {
    * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
    */
   static PATTERN = /\b(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
+
+  /**
+   * The page address a citation opens. "Section 35(7)(a)" opens subsection (7), because
+   * paragraphs have no address of their own.
+   *
+   * :param section: The section number, such as "35".
+   * :param rest: What follows it, such as "(7)(a)", or "".
+   * :return: The address, such as "#s35-7".
+   */
+  static target(section, rest) {
+    const subsection = (rest || "").match(/^\((\d+[A-Z]?)\)/);
+    return `#s${section}${subsection ? `-${subsection[1]}` : ""}`;
+  }
 
   /**
    * Link citations in bot messages now and whenever the chat changes.
@@ -345,9 +493,9 @@ export class CitationLinks {
         fragment.append(node.nodeValue.slice(end, match.index));
         const a = document.createElement("a");
         a.className = "cite-link";
-        a.href = `#s${match[1]}`;
+        a.href = CitationLinks.target(match[1], match[2]);
         a.textContent = match[0];
-        a.title = `Open section ${match[1]} in the reader`;
+        a.title = `Open ${match[0]} in the reader`;
         fragment.append(a);
         end = match.index + match[0].length;
       }
