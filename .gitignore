@@ -8,5 +8,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Wrangler local state and secrets
+.dev.vars
+.wrangler/
+
 # Raw source documents stay out of the repo (the PLAC PDF is ~8 MB)
 *.pdf
