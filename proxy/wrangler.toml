@@ -5,6 +5,8 @@ compatibility_date = "2026-12-01"
 [vars]
 # Keep in sync with llm_config.model_name in civic_library.hocon (checked by scripts/build-dist.mjs).
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Answers when GEMINI_MODEL is overloaded, slow or out of quota. It has its own free quota.
+GEMINI_BACKUP_MODEL = "gemini-3.1-flash-lite"
 ALLOWED_ORIGINS = "https://civic-library.pages.dev,http://localhost:8090"
 MAX_TOKENS = "4096"
 MAX_BODY_BYTES = "131072"

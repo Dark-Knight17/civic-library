@@ -1,7 +1,8 @@
 // Cloudflare Worker proxy that pays for Civic Library's default Gemini model calls
 // and serves the library's five read-only tools over stateless MCP (/mcp).
 // Accepts OpenAI-compatible POST /v1/chat/completions from allowed origins without a
-// visitor key, adds the site's GEMINI_API_KEY secret, pins the model to GEMINI_MODEL,
+// visitor key, adds the site's GEMINI_API_KEY secret, pins the model to GEMINI_MODEL (or
+// GEMINI_BACKUP_MODEL when that one is busy),
 // enforces per-visitor IP and whole-site daily limits, caps request size and output
 // tokens, and streams Gemini's reply back unchanged.
 
@@ -113,9 +114,21 @@ export class GeminiProxy {
   static BUSY_MESSAGE = "The free AI model is very busy right now. Please ask again in a minute, or add your own key in ⚙ AI model settings.";
 
   /**
-   * How long to wait before each retry when Gemini answers 503, "high demand", in milliseconds.
+   * How long the main model may send nothing before the backup is asked too, and the wait before
+   * one last try when neither could answer, in milliseconds.
    */
-  static RETRY_DELAYS_MS = [400, 1200];
+  static SLOW_MS = 7000;
+  static LAST_TRY_DELAY_MS = 1200;
+
+  /**
+   * Statuses another model may not have: out of quota, a server error, or overloaded.
+   */
+  static TRY_ANOTHER = new Set([429, 500, 502, 503, 504]);
+
+  /**
+   * The value Gemini accepts in place of a tool call's own thought signature.
+   */
+  static NEUTRAL_SIGNATURE = "skip_thought_signature_validator";
 
   /**
    * The message when the site's or Google's allowance is used up.
@@ -361,27 +374,87 @@ export class GeminiProxy {
   }
 
   /**
-   * Call Gemini, trying again when it is briefly overloaded. Without this, one 503 makes the
-   * assistant start a step over. Nothing has been streamed yet when the status arrives, so a
-   * retry never repeats part of an answer.
+   * Get a reply from the first model that has one. The main model answers normally. When it is
+   * overloaded, out of quota, or has sent nothing after a while, the backup model is asked too,
+   * and the first usable reply wins. Nothing reaches the visitor before then, so an answer never
+   * mixes two models' text.
    *
-   * :param url: The upstream URL.
-   * :param init: The fetch options.
-   * :param fetchImpl: The fetch function, replaced in tests.
-   * :param delays: The wait before each retry, in milliseconds.
-   * :return: The first response that is not a 503, or the last 503.
+   * :param models: The main model, then the backup model if there is one.
+   * :param ask: A function (model, signal, neutral) that sends the request and gives a promise of
+   *   the response. With neutral true, it replaces the tool calls' thought signatures.
+   * :param slowMs: How long to wait for the main model before asking the backup as well.
+   * :return: The response to pass on. When no model could answer, the main model's last reply.
    */
-  static async fetchWithRetry(url, init, fetchImpl = fetch, delays = GeminiProxy.RETRY_DELAYS_MS) {
-    let response = await fetchImpl(url, init);
-    for (const delay of delays) {
-      if (response.status !== 503) {
-        break;
+  static async firstReply(models, ask, slowMs = GeminiProxy.SLOW_MS) {
+    const [main, backup] = models;
+    const stops = [];
+    const attempt = async (model, neutral) => {
+      const stop = new AbortController();
+      stops.push(stop);
+      let response = await ask(model, stop.signal, neutral);
+      if (response.status === 400 && !neutral) {
+        // A signature the other model made is refused. Ask again with neutral ones; any other
+        // bad request fails the same way again, and its error is passed on.
+        await response.body?.cancel();
+        response = await ask(model, stop.signal, true);
       }
-      await response.body?.cancel();
-      await new Promise((resolve) => setTimeout(resolve, delay));
-      response = await fetchImpl(url, init);
+      return { response, stop };
+    };
+    const quiet = (promise) => promise.catch((error) => ({ error }));
+    const usable = (result) => !!result?.response && !GeminiProxy.TRY_ANOTHER.has(result.response.status);
+
+    const first = quiet(attempt(main, false));
+    let timer;
+    const early = await Promise.race([first, new Promise((resolve) => {
+      timer = setTimeout(resolve, slowMs);
+    })]);
+    clearTimeout(timer);
+    let winner = usable(early) ? early : null;
+    let last = early;
+    if (!winner && backup) {
+      const second = quiet(attempt(backup, true));
+      const next = await Promise.race([first, second].map((p) => p.then((r) => (usable(r) ? r : new Promise(() => {}))))
+        .concat(Promise.all([first, second]).then(() => null)));
+      winner = next;
     }
-    return response;
+    if (!winner) {
+      last = await first;
+      if (last.response?.status === 503) {
+        await last.response.body?.cancel();
+        await new Promise((resolve) => setTimeout(resolve, GeminiProxy.LAST_TRY_DELAY_MS));
+        last = await quiet(attempt(main, false));
+      }
+      if (last.error) {
+        throw last.error;
+      }
+      winner = last;
+    }
+    // Stop a model that is still working on a reply nobody will read.
+    for (const stop of stops) {
+      if (stop !== winner.stop) {
+        stop.abort();
+      }
+    }
+    return winner.response;
+  }
+
+  /**
+   * Copy the chat's messages with a neutral thought signature on every tool call. Gemini signs
+   * its tool calls and refuses a missing signature or another model's, but accepts this value.
+   *
+   * :param messages: The chat's messages.
+   * :return: The copied messages.
+   */
+  static neutralSignatures(messages) {
+    return messages.map((message) => (Array.isArray(message?.tool_calls)
+      ? {
+        ...message,
+        tool_calls: message.tool_calls.map((call) => ({
+          ...call,
+          extra_content: { google: { thought_signature: GeminiProxy.NEUTRAL_SIGNATURE } },
+        })),
+      }
+      : message));
   }
 
   /**
@@ -443,19 +516,24 @@ export class GeminiProxy {
     }
 
     const maxTokens = GeminiProxy.positiveInt(env.MAX_TOKENS, GeminiProxy.DEFAULT_MAX_TOKENS);
-    const upstreamBody = GeminiProxy.buildUpstreamBody(incoming, env.GEMINI_MODEL, maxTokens);
+    const models = [env.GEMINI_MODEL, env.GEMINI_BACKUP_MODEL].filter(Boolean);
 
     // Build a fresh header set so no browser Authorization or Cookie header is ever forwarded.
-    let upstream;
-    try {
-      upstream = await GeminiProxy.fetchWithRetry(GeminiProxy.UPSTREAM_URL, {
+    const ask = (model, signal, neutral) => {
+      const messages = neutral ? GeminiProxy.neutralSignatures(incoming.messages) : incoming.messages;
+      return fetch(GeminiProxy.UPSTREAM_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${env.GEMINI_API_KEY}`,
         },
-        body: JSON.stringify(upstreamBody),
+        body: JSON.stringify(GeminiProxy.buildUpstreamBody({ ...incoming, messages }, model, maxTokens)),
+        signal,
       });
+    };
+    let upstream;
+    try {
+      upstream = await GeminiProxy.firstReply(models, ask);
     } catch {
       return GeminiProxy.textError(502, "Could not reach the AI provider. Please try again in a moment.", corsOrigin);
     }
