@@ -37,7 +37,7 @@ class SiteActions {
   static searchAction() {
     return {
       name: "search_constitution",
-      description: "Search the full text of Nigeria's 1999 Constitution (as altered to 2023) for the sections and subsections that match a question. Returns citations such as 'Section 35(4)', titles, chapters and short snippets, best match first. Snippets are cut: before quoting or explaining a provision, read it with website_get_section. Search again with other words if the results do not fit, for example the Constitution's own terms ('personal liberty', 'expression', 'assembly', 'compulsory acquisition').",
+      description: "Search the full text of Nigeria's 1999 Constitution (as altered to 2023) for the sections and subsections that match a question. Returns citations such as 'Section 35(4)', titles, chapters and short snippets, best match first. The first three results also have the provision's full text, which you may quote without reading it again, its later_changes, and limits: the other subsections that limit it, define its words or set a condition for it. Always read limits before you answer: they can reverse the answer. A result with related was found only through a related word. For any other result, read the provision with website_get_section before quoting it. Search again with other words if the results do not fit, for example the Constitution's own terms ('personal liberty', 'expression', 'assembly', 'compulsory acquisition').",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -72,7 +72,7 @@ class SiteActions {
   static sectionAction() {
     return {
       name: "get_section",
-      description: "Read the exact current text of one section of the Constitution, or one of its subsections, with its chapter, version, history and source link. For a section the Sixth Alteration (2026) replaced (214, 215, 216) or inserted (317A), the text is the new wording, and old_wording holds the replaced 2023 wording. For a section it amended, later_changes holds the exact text of each clause that changes it, and renamed_terms when it renames words the section uses. Quote only from this result, and cite new wording with its clause, using text_status_note.",
+      description: "Read the exact current text of one section of the Constitution, or one of its subsections, with its chapter, version, history and source link. For a section the Sixth Alteration (2026) replaced (214, 215, 216) or inserted (317A), the text is the new wording, and old_wording holds the replaced 2023 wording. For a section it amended, later_changes holds the exact text of each clause that changes it, and renamed_terms when it renames words the section uses. When you ask for one subsection, limits holds the other subsections that limit it, define its words or set a condition for it: always read them, because they can reverse the answer. Quote only from this result, and cite new wording with its clause, using text_status_note.",
       effect: "read",
       inputSchema: {
         type: "object",

@@ -9,7 +9,7 @@
 const STOPWORDS = new Set((
   "a an and are as at be been by can could do does for from had has have he her his how i if in into is it its " +
   "me my no not of on or our shall should so than that the their them then there these they this those to was " +
-  "we were what when where which who whom why will with would you your any all such other may person persons " +
+  "we were now own what when where which who whom why will with would you your any all such other may person persons " +
   "section sections subsection constitution nigeria nigerian federal republic government"
 ).split(" "));
 
@@ -23,7 +23,6 @@ const PLAIN_WORDS = {
   detain: ["detain", "detention", "arrest", "custody"],
   jail: ["detention", "imprisonment", "custody", "prison"],
   prison: ["imprisonment", "detention", "prison"],
-  bail: ["bail", "custody", "release"],
   phone: ["telephone", "correspondence", "communication", "privacy"],
   privacy: ["privacy", "private", "correspondence", "home", "telephone"],
   house: ["home", "property", "premise"],
@@ -47,7 +46,7 @@ const PLAIN_WORDS = {
   land: ["immovable", "property", "acquisition", "land"],
   property: ["property", "immovable", "acquisition"],
   compensation: ["compensation", "acquisition", "apology"],
-  lawyer: ["legal", "practitioner", "counsel"],
+  lawyer: ["practitioner", "counsel"],
   trial: ["trial", "hearing", "court", "tribunal"],
   torture: ["torture", "inhuman", "degrading", "dignity"],
   slavery: ["slavery", "servitude", "forced", "labour"],
@@ -103,6 +102,13 @@ const ALTERATIONS = ["First Alteration", "Second Alteration", "Third Alteration"
  * to ask for one subsection.
  */
 const MAX_TEXT = 6000;
+
+/**
+ * How many search results carry their full text and limits, so an agent need not read them
+ * again, and the longest text one of them, or one limit, may carry.
+ */
+const FULL_TEXT_RESULTS = 3;
+const MAX_RESULT_TEXT = 2000;
 
 /**
  * Cut a word down to a simple stem, so "arrested", "arrests" and "arrest" match.
@@ -351,8 +357,9 @@ export class Library {
    * :param query: The question or keywords, in plain words.
    * :param limit: How many results to return, 1 to 15.
    * :param chapter: Optional chapter number in Roman numerals, such as "IV", to search only in it.
-   * :return: {ok, query, results}, each result with section, title, subsection, chapter, snippet and link;
-   *   or {ok: false, reason} when the query has no searchable words.
+   * :return: {ok, query, results}, each result with section, title, subsection, chapter, snippet and link.
+   *   The first few also have their full text and limits. A result found only through a related word
+   *   says so in related. Or {ok: false, reason} when the query has no searchable words.
    */
   search(query, limit = 6, chapter = "") {
     const groups = this.queryGroups(query);
@@ -370,12 +377,19 @@ export class Library {
       }
       let score = 0;
       let matched = 0;
+      let own = 0;
+      const related = [];
       for (const group of groups) {
         let best = 0;
         for (const [term, weight] of group) {
           const tf = doc.counts.get(term);
           if (!tf) {
             continue;
+          }
+          if (weight === 1) {
+            own += 1;
+          } else {
+            related.push(term);
           }
           const df = this.df.get(term) || 0;
           const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
@@ -387,14 +401,19 @@ export class Library {
         }
       }
       if (score > 0) {
-        // Parts that match more of the visitor's words rank higher.
-        scored.push({ doc, score: score * (1 + matched / groups.length) });
+        // Parts that match more of the visitor's words rank higher, and wording that a later
+        // change replaced ranks lower.
+        const replaced = !doc.section.version && this.newSections.has(doc.section.number);
+        scored.push({ doc, own, related, score: score * (1 + matched / groups.length) * (replaced ? 0.5 : 1) });
       }
     }
-    scored.sort((a, b2) => b2.score - a.score);
+    // For one word, every part that uses it comes before parts with only a related word. With
+    // more words, the score decides, because the related word can be the one that matters.
+    const ownFirst = groups.length === 1;
+    scored.sort((a, b2) => (ownFirst ? Math.sign(b2.own) - Math.sign(a.own) : 0) || b2.score - a.score);
     const results = [];
     const seen = new Set();
-    for (const { doc, score } of scored) {
+    for (const { doc, score, own, related } of scored) {
       const key = doc.section.number + doc.label;
       if (seen.has(key)) {
         continue;
@@ -410,12 +429,30 @@ export class Library {
           ? `${doc.section.version.kind === "inserted" ? "Inserted" : "Substituted"} by the ${doc.section.version.change}, clause ${doc.section.version.clause}`
           : "Text as altered to 2023",
         snippet: Library.snippet(doc.text, terms),
-        link: `#s${doc.section.number}`,
+        link: Library.link(doc.section.number, doc.label),
         score: Math.round(score * 100) / 100,
       };
+      if (!own) {
+        result.related = Library.wordsFor(`${doc.section.title} ${doc.text}`, new Set(related));
+      }
       const replaced = !doc.section.version && this.newSections.get(doc.section.number);
       if (replaced) {
         result.note = `This is the old wording. The ${replaced.version.change} replaced the whole section; read the new wording with website_get_section.`;
+        result.link = `#s${doc.section.number}`;
+      } else if (results.length < FULL_TEXT_RESULTS) {
+        result.text = Library.cut(doc.text);
+        const limits = Library.limitsFor(doc.section, doc.label);
+        if (limits.length) {
+          result.limits = limits;
+        }
+        if (doc.section.version) {
+          result.text_status_note = doc.section.version.text_status_note;
+        } else {
+          const later = this.laterChanges(`s${doc.section.number}`, doc.label);
+          if (later.length) {
+            result.later_changes = later;
+          }
+        }
       }
       results.push(result);
       if (results.length >= Math.min(Math.max(limit, 1), 15)) {
@@ -469,7 +506,9 @@ export class Library {
           : `Section ${section.number} has no numbered subsections. Ask for the whole section.` };
       }
       result.cite = Library.cite(section.number, part.label);
+      result.link = Library.link(section.number, part.label);
       result.text = part.text;
+      result.limits = Library.limitsFor(section, part.label);
       return result;
     }
     result.cite = Library.cite(section.number, "");
@@ -477,6 +516,7 @@ export class Library {
     if (section.text.length > MAX_TEXT) {
       result.text = section.text.slice(0, MAX_TEXT);
       result.note = `The section is long, so its text is cut after ${MAX_TEXT} characters. Ask for one subsection: ${result.subsections.join(", ")}.`;
+      result.limits = Library.limitsFor(section, "");
     } else {
       result.text = section.text;
     }
@@ -520,7 +560,9 @@ export class Library {
         return { ok: false, reason: `Section ${s.number}, as substituted by the ${s.version.change}, has subsections ${s.subsections.map((p) => p.label).join(", ")}, not ${label}.` };
       }
       result.cite = Library.cite(s.number, part.label);
+      result.link = Library.link(s.number, part.label);
       result.text = part.text;
+      result.limits = Library.limitsFor(s, part.label);
       const oldPart = oldSection.subsections.find((p) => p.label.toUpperCase() === label);
       result.old_wording.text = oldPart ? oldPart.text : `The 2023 wording had no subsection ${label}.`;
       return result;
@@ -556,7 +598,9 @@ export class Library {
         return { ok: false, reason: `Section ${s.number} has subsections ${s.subsections.map((p) => p.label).join(", ")}, not ${label}.` };
       }
       result.cite = Library.cite(s.number, part.label);
+      result.link = Library.link(s.number, part.label);
       result.text = part.text;
+      result.limits = Library.limitsFor(s, part.label);
       return result;
     }
     result.cite = Library.cite(s.number, "");
@@ -793,6 +837,111 @@ export class Library {
   }
 
   /**
+   * The page address of a section, or of one of its subsections, such as "#s35-4".
+   *
+   * :param number: The section number.
+   * :param label: The subsection label, such as "(4)", or "".
+   * :return: The address's hash.
+   */
+  static link(number, label) {
+    return `#s${number}${label ? `-${label.replace(/[()]/g, "")}` : ""}`;
+  }
+
+  /**
+   * The subsections that must be read together with one subsection, because they limit it,
+   * define its words or set a condition for it. For section 35(4), that is 35(5), which says
+   * what "a reasonable time" is, and 35(7), which leaves out capital offences.
+   *
+   * A subsection counts when it names the one asked for ("subsection (4)"), or when it opens
+   * with words that limit the section as a whole.
+   *
+   * :param section: The section, with its subsections.
+   * :param label: The subsection asked for, such as "(4)", or "" for the section as a whole.
+   * :return: The list of {cite, text}, empty when there are none.
+   */
+  static limitsFor(section, label) {
+    const found = [];
+    for (const p of section.subsections) {
+      if (!p.label || p.label === label) {
+        continue;
+      }
+      const general = /^(?:Nothing in this section|Notwithstanding|Unless and until)\b/.test(p.text)
+        || (/^No\b/.test(p.text) && /\b(?:unless|until)\b/.test(p.text));
+      if (general || (label && Library.namesSubsection(p.text, label))) {
+        found.push({ cite: Library.cite(section.number, p.label), text: Library.cut(p.text) });
+      }
+    }
+    return found;
+  }
+
+  /**
+   * Tell whether a provision names one of its own section's subsections, as in "subsection (4)
+   * of this section" or "subsections (1) and (4)". "Subsection (4) of section 36" is another
+   * section's, so it does not count.
+   *
+   * :param text: The provision.
+   * :param label: The subsection label, such as "(4)".
+   * :return: True when it does.
+   */
+  static namesSubsection(text, label) {
+    const list = /\bsubsections?\s+((?:\(\w+\)|\s|,|and|or|to)+)(of\s+section\s+\d)?/gi;
+    for (const match of text.matchAll(list)) {
+      if (!match[2] && match[1].toUpperCase().includes(label.toUpperCase())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Cut a long text for a search result, saying so.
+   *
+   * :param text: The text.
+   * :return: The text, or its start and a note to read the rest.
+   */
+  static cut(text) {
+    return text.length > MAX_RESULT_TEXT
+      ? `${text.slice(0, MAX_RESULT_TEXT)} … [cut: read the rest with website_get_section]`
+      : text;
+  }
+
+  /**
+   * The words of a text that match search stems, as the text writes them.
+   *
+   * :param text: The text.
+   * :param stems: The set of stems.
+   * :return: Up to three different words, in lower case.
+   */
+  static wordsFor(text, stems) {
+    const found = new Set();
+    for (const word of text.toLowerCase().match(/[a-z][a-z'-]*/g) || []) {
+      const t = tokens(word)[0];
+      if (t && stems.has(t)) {
+        found.add(word);
+      }
+      if (found.size === 3) {
+        break;
+      }
+    }
+    return [...found];
+  }
+
+  /**
+   * Split a text into pieces, marking the words that match a query, for highlighting.
+   *
+   * :param text: The text.
+   * :param query: The visitor's query.
+   * :return: The list of {text, hit}, in order.
+   */
+  highlight(text, query) {
+    const terms = this.queryTerms(query);
+    return text.split(/([A-Za-z][A-Za-z'’-]*)/).filter(Boolean).map((piece) => {
+      const t = tokens(piece)[0];
+      return { text: piece, hit: !!t && terms.has(t) };
+    });
+  }
+
+  /**
    * The chapter a section is in, such as "Chapter IV: Fundamental Rights".
    *
    * :param section: The section.
@@ -803,21 +952,19 @@ export class Library {
   }
 
   /**
-   * A short piece of text around the first words that match.
+   * A short piece of text around the first of the visitor's own words, or else around the
+   * first related word.
    *
    * :param text: The text.
-   * :param terms: The search stems.
+   * :param terms: A Map of search stem to weight, 1 for the visitor's own words.
    * :return: About 320 characters of the text.
    */
   static snippet(text, terms) {
     const words = text.split(/\s+/);
-    let first = 0;
-    for (let i = 0; i < words.length; i += 1) {
-      const t = tokens(words[i])[0];
-      if (t && terms.has(t)) {
-        first = i;
-        break;
-      }
+    const weights = words.map((w) => terms.get(tokens(w)[0]) || 0);
+    let first = weights.indexOf(1);
+    if (first < 0) {
+      first = Math.max(0, weights.findIndex((w) => w > 0));
     }
     const start = Math.max(0, first - 12);
     let out = words.slice(start, start + 55).join(" ");
