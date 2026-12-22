@@ -27,7 +27,7 @@
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the library</h2>
         <p>Ask about your rights or how government works, in your own words. Answers quote the Constitution and name the section, so you can check it yourself.</p>
-        <p class="assistant-note">Your messages and the text the assistant reads go to the AI provider set in the settings below. The assistant explains what the Constitution says. It is not a lawyer and gives no legal advice for your own case.</p>
+        <p class="assistant-note">Your messages and the text the assistant reads go to the AI provider set in the settings below. The free default runs on Google's Gemini free tier, so Google may use those chats to improve its products. If you would rather it did not, add your own key in the settings. The assistant explains what the Constitution says. It is not a lawyer and gives no legal advice for your own case.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still search and read the Constitution below.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -62,7 +62,7 @@
           <article id="reader" class="reader" aria-labelledby="reader-heading" hidden></article>
           <div class="reader-empty" id="reader-empty">
             <p>Pick a section from the list, or search above, to read it here.</p>
-            <p>A <span class="altered-dot" aria-hidden="true"></span> marks sections changed by an Alteration Act from 2010 to 2023. A <span class="altered-dot later" aria-hidden="true"></span> marks sections the Sixth Alteration (2026) changes; those show the new wording beside the old.</p>
+            <p>A <span class="altered-dot" aria-hidden="true"></span> <span class="sr-only">green dot</span> marks sections changed by an Alteration Act from 2010 to 2023. An <span class="altered-dot later" aria-hidden="true"></span> <span class="sr-only">amber diamond</span> marks sections the Sixth Alteration (2026) changes; those show the new wording beside the old.</p>
           </div>
         </div>
       </section>
@@ -79,6 +79,7 @@
         <p id="source-note">Text: <cite>The Constitution of the Federal Republic of Nigeria 1999</cite>, updated with the 1st, 2nd and 3rd Alterations (2010), 4th Alteration (2017) and 5th Alteration (2023), compiled by the Policy and Legal Advocacy Centre (PLAC), revised April 2023. <a href="https://faolex.fao.org/docs/pdf/nig164561.pdf" target="_blank" rel="noopener noreferrer">Source PDF ↗</a></p>
         <p id="advice-note">This library explains what the Constitution says. It is not legal advice. For your own case, speak to a lawyer or a legal aid provider.</p>
         <p>Holds the Constitution only: not other Acts such as the Police Act, not state laws, not court judgments.</p>
+        <p><a href="?dev=1#assistant">See how the agents work</a>: shows each step the assistant takes.</p>
       </div>
     </footer>
   </body>

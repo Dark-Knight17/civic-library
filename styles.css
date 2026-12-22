@@ -37,12 +37,14 @@ main > section:first-child { margin-top: 40px; }
 
 .search label { display: block; font-weight: 600; margin-bottom: 6px; }
 .search-row { display: flex; gap: 8px; }
-.search input { flex: 1; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.search input { flex: 1; min-width: 0; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 button { font: 600 1rem var(--sans); background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 20px; cursor: pointer; }
 button:hover { background: var(--green-dark); }
 .results ol { padding-left: 1.2em; }
 .results li { margin: 12px 0; }
 .results li a { font-weight: 600; }
+.results mark { background: #fdeebd; color: inherit; border-radius: 2px; }
+.related-tag { display: inline-block; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; background: #fff; }
 .results li p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
 
 .browse-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; margin-top: 24px; align-items: start; }
@@ -56,7 +58,8 @@ button:hover { background: var(--green-dark); }
 .section-list a:hover, .section-list a:focus { background: var(--green-soft); }
 .sec-num { min-width: 2.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .altered-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #8fae9c; flex: none; }
-.altered-dot.later { background: var(--warn-line); }
+.altered-dot.later { background: var(--warn-line); border-radius: 1px; transform: rotate(45deg); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 .reader { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 32px; }
 .reader:not([hidden]) + .reader-empty { display: none; }
@@ -64,7 +67,9 @@ button:hover { background: var(--green-dark); }
 .reader h2:focus { outline: none; }
 .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px; }
 .provision { font-family: var(--serif); font-size: 1.08rem; margin: 0 0 14px; }
-.provision:target { background: var(--green-soft); }
+.provision { scroll-margin-top: 16px; }
+.provision.cited { background: var(--green-soft); box-shadow: -6px 0 0 var(--green-soft), -10px 0 0 var(--green), 6px 0 0 var(--green-soft); }
+.provision:focus { outline: none; }
 .sub-label { font-family: var(--sans); font-weight: 700; color: var(--green); margin-right: 8px; }
 .schedule-text { white-space: pre-line; font-family: var(--serif); max-height: 70vh; overflow: auto; }
 .history { color: var(--muted); font-size: 0.92rem; }
@@ -122,7 +127,22 @@ button:hover { background: var(--green-dark); }
   --ns-msgbg: #f1f5f2;
   --ns-muted: #56605a;
 }
-.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+
+/* A clean first look. The technical parts come back with ?dev=1 (the footer link). A badge that
+   asks for a key, or reports an error, always shows. */
+#agent-app:not([data-dev="true"]) .ns-devtoggle,
+#agent-app:not([data-dev="true"]) .ns-header:not(:has(.ns-llmbadge.error)) { display: none; }
+/* The agents show while they work, in a strip under the chat. */
+#agent-app:not([data-dev="true"]) .assistant-panels:not(:has(.ns-inputbar[data-turn-active="true"])) [data-ns-slot="agents"] { display: none; }
+#agent-app .ns-agents { max-height: 220px; overflow: auto; }
+#agent-app[data-dev="true"] [data-ns-slot="agents"] { max-height: 640px; overflow: auto; }
+
+#agent-app .starters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; }
+#agent-app .starters button { background: #fff; color: var(--green-dark); border: 1px solid var(--green); border-radius: 999px; padding: 8px 14px; font-size: 0.92rem; font-weight: 600; text-align: left; white-space: normal; max-width: 100%; }
+#agent-app .starters button:hover { background: var(--green-soft); }
+#agent-app .ns-chat:has(.ns-msg.user) .starters { display: none; }
+#agent-app .cut-notice { background: var(--warn-bg); border-left: 4px solid var(--warn-line); border-radius: 4px; padding: 8px 12px; margin: 0; font-size: 0.92rem; }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
 #agent-app .ns-chat { background: var(--ns-bg); }
 #agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
@@ -154,7 +174,6 @@ body > dialog button { margin-right: 8px; }
 @media (max-width: 860px) {
   .browse-layout { grid-template-columns: 1fr; }
   .chapters { position: static; max-height: 50vh; }
-  .assistant-panels { grid-template-columns: 1fr; }
   .reader { padding: 20px; }
   .compare { grid-template-columns: 1fr; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }

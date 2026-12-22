@@ -55,6 +55,7 @@ export class App {
     this.drawChanges();
     this.searchForm.addEventListener("submit", this.onSearch.bind(this));
     window.addEventListener("hashchange", this.followHash.bind(this));
+    document.addEventListener("click", this.onLinkClick.bind(this));
     this.followHash();
   }
 
@@ -143,12 +144,14 @@ export class App {
     if (s.version || this.library.laterChanges(`s${s.number}`).some((c) => c.clauses || c.replaced_by)) {
       const mark = document.createElement("span");
       mark.className = "altered-dot later";
+      mark.setAttribute("role", "img");
       mark.title = "Changed by the Sixth Alteration (2026)";
       mark.setAttribute("aria-label", "changed by the Sixth Alteration, 2026");
       a.append(mark);
     } else if (s.alterations.length) {
       const mark = document.createElement("span");
       mark.className = "altered-dot";
+      mark.setAttribute("role", "img");
       mark.title = "Changed by an Alteration Act, 2010 to 2023";
       mark.setAttribute("aria-label", "changed by an Alteration Act, 2010 to 2023");
       a.append(mark);
@@ -300,7 +303,7 @@ export class App {
    */
   onSearch(event) {
     event.preventDefault();
-    this.showResults(this.search(this.searchInput.value));
+    this.showResults(this.search(this.searchInput.value), this.searchInput.value);
   }
 
   /**
@@ -317,8 +320,9 @@ export class App {
    * Show search results under the search box.
    *
    * :param found: A Library search result.
+   * :param query: The words searched for, to mark them in the results.
    */
-  showResults(found) {
+  showResults(found, query) {
     this.results.replaceChildren();
     if (!found.ok) {
       const p = document.createElement("p");
@@ -328,7 +332,7 @@ export class App {
     }
     if (!found.results.length) {
       const p = document.createElement("p");
-      p.textContent = "Nothing in the Constitution matches those words. Try other words, or ask the assistant below.";
+      p.textContent = "Nothing in the Constitution matches those words. Try other words, or ask the assistant above.";
       this.results.append(p);
       return;
     }
@@ -337,22 +341,62 @@ export class App {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = r.link;
-      a.textContent = `${r.cite}: ${r.title}`;
+      a.append(`${r.cite}: `, ...this.marked(r.title, query));
       const snip = document.createElement("p");
-      snip.textContent = r.snippet;
-      li.append(a, snip);
+      snip.append(...this.marked(r.snippet, query));
+      li.append(a);
+      if (r.related) {
+        const why = document.createElement("span");
+        why.className = "related-tag";
+        why.textContent = `Related: ${r.related.join(", ")}`;
+        li.append(" ", why);
+      }
+      li.append(snip);
       list.append(li);
     }
     this.results.append(list);
   }
 
   /**
-   * Open the section or schedule the address names, such as #s35 or #sch-second.
+   * Text with the words that match a query marked.
+   *
+   * :param text: The text.
+   * :param query: The words searched for.
+   * :return: The list of nodes and strings to append.
+   */
+  marked(text, query) {
+    return this.library.highlight(text, query).map((piece) => {
+      if (!piece.hit) {
+        return piece.text;
+      }
+      const mark = document.createElement("mark");
+      mark.textContent = piece.text;
+      return mark;
+    });
+  }
+
+  /**
+   * Open the section again when a visitor clicks the link the address already shows, because
+   * the browser sends no hashchange event then.
+   *
+   * :param event: The click event.
+   */
+  onLinkClick(event) {
+    const link = event.target.closest?.("a[href^='#s']");
+    if (link && link.getAttribute("href") === location.hash) {
+      this.followHash();
+    }
+  }
+
+  /**
+   * Open the section, subsection or schedule the address names, such as #s35, #s35-4 or
+   * #sch-second.
    */
   followHash() {
     const hash = decodeURIComponent(location.hash.slice(1));
-    if (/^s\d+[A-Za-z]?$/.test(hash)) {
-      this.showSection(hash.slice(1));
+    const place = hash.match(/^s(\d+[A-Za-z]?)(?:-(\d+[A-Za-z]?))?$/);
+    if (place) {
+      this.showSection(place[1], place[2] || "");
     } else if (hash.startsWith("sch-")) {
       this.showSchedule(hash);
     }
@@ -364,9 +408,11 @@ export class App {
    * clauses that change it; an inserted one shows its new text.
    *
    * :param number: The section number.
+   * :param subsection: Optional subsection to go to, such as "4". When the section has no such
+   *   subsection, the reader opens at the top.
    * :return: True when the section exists.
    */
-  showSection(number) {
+  showSection(number, subsection = "") {
     const facts = this.library.getSection(number);
     if (!facts.ok) {
       return false;
@@ -388,9 +434,9 @@ export class App {
       badge.className = "version-badge";
       badge.textContent = facts.version;
       this.reader.append(badge);
-      const newCol = this.column("New wording", facts.subsections);
+      const newCol = this.column("New wording", facts.subsections, { section: facts.section });
       if (facts.old_wording) {
-        const oldCol = this.column("2023 wording (replaced)", old.subsections.length ? old.subsections : [{ label: "", text: old.text }], true);
+        const oldCol = this.column("2023 wording (replaced)", old.subsections.length ? old.subsections : [{ label: "", text: old.text }], { faded: true });
         this.reader.append(this.compare(newCol, oldCol));
       } else {
         this.reader.append(newCol);
@@ -403,7 +449,7 @@ export class App {
         this.appendHistory(old.alterations, facts.old_wording.source_page, "History of the 2023 wording");
       }
     } else {
-      const text = this.column(facts.later_changes.some((c) => c.clauses) ? "2023 wording" : "", old.subsections.length ? old.subsections : [{ label: "", text: old.text }]);
+      const text = this.column(facts.later_changes.some((c) => c.clauses) ? "2023 wording" : "", old.subsections.length ? old.subsections : [{ label: "", text: old.text }], { section: facts.section });
       const changed = facts.later_changes.filter((c) => c.clauses);
       if (changed.length) {
         const side = document.createElement("div");
@@ -420,7 +466,11 @@ export class App {
       }
       this.appendHistory(old.alterations, facts.source_page);
     }
-    this.reveal(h);
+    const target = subsection && document.getElementById(`s${facts.section}-${subsection.toUpperCase()}`);
+    if (target) {
+      target.classList.add("cited");
+    }
+    this.reveal(target || h);
     return true;
   }
 
@@ -467,9 +517,11 @@ export class App {
    * :param label: The column's label, or "".
    * :param parts: The subsections, each with label and text.
    * :param faded: True to show it as replaced wording.
+   * :param section: The section number, to give each subsection an address such as #s35-4. Left out
+   *   for replaced wording, so an address always means the current text.
    * :return: The column element.
    */
-  column(label, parts, faded = false) {
+  column(label, parts, { faded = false, section = "" } = {}) {
     const col = document.createElement("div");
     col.className = faded ? "col replaced" : "col";
     if (label) {
@@ -481,6 +533,10 @@ export class App {
     for (const p of parts) {
       const para = document.createElement("p");
       para.className = "provision";
+      if (p.label && section) {
+        para.id = `s${section}-${p.label.replace(/[()]/g, "")}`;
+        para.tabIndex = -1;
+      }
       if (p.label) {
         const span = document.createElement("span");
         span.className = "sub-label";
@@ -576,14 +632,16 @@ export class App {
   }
 
   /**
-   * Show the reader and move focus to its heading.
+   * Show the reader, scroll to a place in it and move focus there.
    *
-   * :param heading: The reader's heading.
+   * :param place: The reader's heading, to show the reader from its top, or a subsection.
    */
-  reveal(heading) {
+  reveal(place) {
     this.reader.hidden = false;
-    this.reader.scrollIntoView({ behavior: "smooth", block: "start" });
-    heading.focus({ preventScroll: true });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = place.classList.contains("cited") ? place : this.reader;
+    top.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    place.focus({ preventScroll: true });
   }
 
   /**
