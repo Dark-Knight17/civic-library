@@ -52,7 +52,7 @@ export class AssistantMount {
         AssistantMount.greet();
         StarterQuestions.show(booted.engine);
       }
-      CutAnswerNotice.watch(booted.engine);
+      AnswerNotice.watch(booted.engine);
       AssistantMount.renameUnsaved();
       CitationLinks.watch(document.querySelector("#agent-app"));
       return booted.engine;
@@ -360,15 +360,17 @@ export class StarterQuestions {
 }
 
 /**
- * Tells the visitor when an answer stopped early, because half a rule can mislead. A model can
+ * Adds what an answer leaves out: that it stopped early, because half a rule can mislead, or
+ * where its Sixth Alteration wording comes from. A model can
  * stop at its length limit, at a provider's filter on long quotes, or when the connection drops.
  */
-export class CutAnswerNotice {
+export class AnswerNotice {
   /**
    * The finish reasons of a model reply that ended by itself.
    */
   static COMPLETE = new Set(["stop", "tool_calls"]);
   static TEXT = "This answer stopped early, so part of it is missing. Open the sections it names to read them in full, or ask again.";
+  static SOURCE_TEXT = "The Sixth Alteration wording here is from the Bill as sent to the State Houses of Assembly. We have not yet seen the Act as published in the Official Gazette.";
 
   /**
    * Check each answer when its turn ends.
@@ -389,8 +391,11 @@ export class CutAnswerNotice {
     new MutationObserver(() => {
       const answer = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].pop();
       if (bar.dataset.turnActive === "false" && last && answer) {
-        if (last.status !== "error" && CutAnswerNotice.isCut(last.finishReason, answer.textContent)) {
-          CutAnswerNotice.add(answer);
+        if (last.status !== "error" && AnswerNotice.isCut(last.finishReason, answer.textContent)) {
+          AnswerNotice.add(answer, AnswerNotice.TEXT);
+        }
+        if (AnswerNotice.needsSource(answer.textContent)) {
+          AnswerNotice.add(answer, AnswerNotice.SOURCE_TEXT);
         }
         last = undefined;
       }
@@ -406,19 +411,31 @@ export class CutAnswerNotice {
    */
   static isCut(finishReason, text) {
     const quotes = (text.match(/["“”]/g) || []).length;
-    return !CutAnswerNotice.COMPLETE.has(finishReason) || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text));
+    return !AnswerNotice.COMPLETE.has(finishReason) || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text));
   }
 
   /**
-   * Put the notice under an answer.
+   * Tell whether an answer uses Sixth Alteration wording without saying where it comes from. The
+   * agents are told to say it, but a model can forget, and the reader must know.
+   *
+   * :param text: The answer's text.
+   * :return: True when the note is missing.
+   */
+  static needsSource(text) {
+    return /Sixth Alteration/i.test(text) && !/gazett/i.test(text);
+  }
+
+  /**
+   * Put a notice under an answer.
    *
    * :param answer: The answer's chat bubble.
+   * :param text: The notice.
    */
-  static add(answer) {
+  static add(answer, text) {
     const note = document.createElement("p");
     note.className = "cut-notice";
     note.setAttribute("role", "status");
-    note.textContent = CutAnswerNotice.TEXT;
+    note.textContent = text;
     answer.after(note);
   }
 }
