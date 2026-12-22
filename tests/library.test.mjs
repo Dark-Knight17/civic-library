@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Library } from "../js/library.js";
-import { CitationLinks, CutAnswerNotice } from "../site.js";
+import { CitationLinks, AnswerNotice } from "../site.js";
 import { GeminiProxy } from "../proxy/src/index.js";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url)));
@@ -73,21 +73,71 @@ test("citations link to the subsection they name", () => {
 });
 
 test("an answer that stopped early is noticed", () => {
-  assert.equal(CutAnswerNotice.isCut("stop", 'It says "a State Police Service shall, within the State for which it is established'), true);
-  assert.equal(CutAnswerNotice.isCut("length", "Whole sentence."), true);
-  assert.equal(CutAnswerNotice.isCut("content_filter", "Whole sentence."), true);
-  assert.equal(CutAnswerNotice.isCut(null, "Whole sentence."), true);
-  assert.equal(CutAnswerNotice.isCut("stop", 'It says "one day".'), false);
+  assert.equal(AnswerNotice.isCut("stop", 'It says "a State Police Service shall, within the State for which it is established'), true);
+  assert.equal(AnswerNotice.isCut("length", "Whole sentence."), true);
+  assert.equal(AnswerNotice.isCut("content_filter", "Whole sentence."), true);
+  assert.equal(AnswerNotice.isCut(null, "Whole sentence."), true);
+  assert.equal(AnswerNotice.isCut("stop", 'It says "one day".'), false);
 });
 
-test("the proxy retries a 503, and gives up after its last try", async () => {
-  const run = async (statuses) => {
-    let calls = 0;
-    const response = await GeminiProxy.fetchWithRetry("u", {}, async () => new Response("x", { status: statuses[calls++] }), [0, 0]);
-    return [response.status, calls];
+test("an answer with Sixth Alteration wording must say where it comes from", () => {
+  assert.equal(AnswerNotice.needsSource("Section 214(3) (Sixth Alteration Bill, 2026, clause 16)"), true);
+  assert.equal(AnswerNotice.needsSource("The Sixth Alteration... the gazetted Act has not been seen."), false);
+  assert.equal(AnswerNotice.needsSource("Section 35(4)"), false);
+});
+
+test("a rename shows only on a subsection that uses the renamed words", () => {
+  assert.deepEqual(library.getSection("35", "4").later_changes, []);
+  assert.equal(library.getSection("35", "7").later_changes.length, 1);
+  assert.equal(library.getSection("35").later_changes.length, 1);
+});
+
+test("the search the researcher is told to use finds 214(2) with its conditions", () => {
+  const hit = library.search("state police service established").results.slice(0, 3).find((r) => r.cite === "Section 214(2)");
+  assert.ok(cites(hit?.limits).includes("Section 214(3)"));
+});
+
+/**
+ * A stand-in for Gemini: each model gives its listed statuses in turn, after its delay.
+ */
+function models(script) {
+  const asked = [];
+  const ask = async (model, signal, neutral) => {
+    asked.push(model + (neutral ? "*" : ""));
+    const step = script[model].shift();
+    await new Promise((resolve) => setTimeout(resolve, step.ms || 0));
+    if (step.fail) {
+      throw new Error("network");
+    }
+    return new Response(model, { status: step.status });
   };
-  assert.deepEqual(await run([200]), [200, 1]);
-  assert.deepEqual(await run([503, 200]), [200, 2]);
-  assert.deepEqual(await run([503, 503, 503]), [503, 3]);
-  assert.deepEqual(await run([429]), [429, 1]);
+  const run = async () => {
+    const response = await GeminiProxy.firstReply(["main", "backup"], ask, 30);
+    return [response.status, await response.text(), asked.join(" ")];
+  };
+  return run();
+}
+
+test("the backup model answers when the main one cannot, and only then", async () => {
+  GeminiProxy.LAST_TRY_DELAY_MS = 0;
+  assert.deepEqual(await models({ main: [{ status: 200 }], backup: [] }), [200, "main", "main"]);
+  assert.deepEqual(await models({ main: [{ status: 503 }], backup: [{ status: 200 }] }), [200, "backup", "main backup*"]);
+  assert.deepEqual(await models({ main: [{ status: 429 }], backup: [{ status: 200 }] }), [200, "backup", "main backup*"]);
+  assert.deepEqual(await models({ main: [{ fail: true }], backup: [{ status: 200 }] }), [200, "backup", "main backup*"]);
+  // Slow: the first usable reply wins, whichever model gives it.
+  assert.deepEqual(await models({ main: [{ status: 200, ms: 200 }], backup: [{ status: 200 }] }), [200, "backup", "main backup*"]);
+  assert.deepEqual(await models({ main: [{ status: 200, ms: 60 }], backup: [{ status: 503 }] }), [200, "main", "main backup*"]);
+  // Neither can: one last try, then the main model's own status.
+  assert.deepEqual(await models({ main: [{ status: 503 }, { status: 200 }], backup: [{ status: 503 }] }), [200, "main", "main backup* main"]);
+  assert.deepEqual(await models({ main: [{ status: 503 }, { status: 503 }], backup: [{ status: 503 }] }), [503, "main", "main backup* main"]);
+  assert.deepEqual(await models({ main: [{ status: 429 }], backup: [{ status: 429 }] }), [429, "main", "main backup*"]);
+});
+
+test("a refused signature is replaced, and the visitor's messages stay as they were", async () => {
+  assert.deepEqual(await models({ main: [{ status: 400 }, { status: 200 }], backup: [] }), [200, "main", "main main*"]);
+  const messages = [{ role: "user", content: "q" }, { role: "assistant", tool_calls: [{ id: "a", extra_content: { google: { thought_signature: "x" } } }] }];
+  const neutral = GeminiProxy.neutralSignatures(messages);
+  assert.equal(neutral[1].tool_calls[0].extra_content.google.thought_signature, GeminiProxy.NEUTRAL_SIGNATURE);
+  assert.equal(messages[1].tool_calls[0].extra_content.google.thought_signature, "x");
+  assert.equal(neutral[0], messages[0]);
 });
