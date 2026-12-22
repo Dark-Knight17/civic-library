@@ -97,6 +97,14 @@ button:hover { background: var(--green-dark); }
 
 .footer { margin-top: 72px; padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
 
+.mcp-connect { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 24px 28px; }
+.mcp-connect p { margin: 0 0 12px; }
+.mcp-connect p:last-child { margin-bottom: 0; }
+.mcp-endpoint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.mcp-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.mcp-endpoint code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; background: var(--green-soft); color: var(--green-dark); padding: 4px 10px; border-radius: 6px; overflow-wrap: anywhere; }
+.mcp-note { font-size: 0.92rem; color: var(--muted); }
+
 /* Citations the assistant writes become links to the reader (site.js). */
 #agent-app a.cite-link { color: var(--green); font-weight: 600; text-decoration: underline; }
 
