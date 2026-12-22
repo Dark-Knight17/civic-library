@@ -584,7 +584,7 @@
   {
    "id": "s16A",
    "number": "16A",
-   "title": "Food Security",
+   "title": "Food security",
    "chapter": {
     "number": "II",
     "title": "Fundamental Objectives and Directive Principles of State Policy"
@@ -745,7 +745,7 @@
   {
    "id": "s24",
    "number": "24",
-   "title": "Duties of the citizens",
+   "title": "Duties of the citizen",
    "chapter": {
     "number": "II",
     "title": "Fundamental Objectives and Directive Principles of State Policy"
@@ -760,7 +760,7 @@
   {
    "id": "s25",
    "number": "25",
-   "title": "Citizenship by birth.",
+   "title": "Citizenship by birth",
    "chapter": {
     "number": "III",
     "title": "Citizenship"
@@ -912,7 +912,7 @@
   {
    "id": "s31",
    "number": "31",
-   "title": "Persons deemed to be Nigerian citizens",
+   "title": "Persons deemed to be Nigerian Citizens",
    "chapter": {
     "number": "III",
     "title": "Citizenship"
@@ -1839,7 +1839,7 @@
   {
    "id": "s64",
    "number": "64",
-   "title": "Dissolution and issue of proclamations by president. of Attendance",
+   "title": "Dissolution and issue of proclamations by President",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -1983,7 +1983,7 @@
   {
    "id": "s68",
    "number": "68",
-   "title": "Tenure of seat of Members",
+   "title": "Tenure of seat of members",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -2336,7 +2336,7 @@
   {
    "id": "s81",
    "number": "81",
-   "title": "Authorisation of expenditure from Consolidated Revenue",
+   "title": "Authorisation of expenditure from Consolidated Revenue Fund",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -2359,10 +2359,6 @@
    ],
    "subsections": [
     {
-     "label": "",
-     "text": "Fund"
-    },
-    {
      "label": "(1)",
      "text": "The President shall cause to be prepared and laid before each House of the National Assembly at any time in each financial year estimates of the revenues and expenditure of the Federation for the next following financial year."
     },
@@ -2379,7 +2375,7 @@
      "text": "If in respect of any financial year it is found that (a) the amount appropriated by the Appropriation Act for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the Act, a supplementary estimate showing the sums required shall be laid before each House of the National Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
     }
    ],
-   "text": "Fund (1) The President shall cause to be prepared and laid before each House of the National Assembly at any time in each financial year estimates of the revenues and expenditure of the Federation for the next following financial year. (2) The heads of expenditure contained in the estimates (other than expenditure charged upon the Consolidated Revenue Fund of the Federation by this Constitution) shall be included in a bill, to be known as an Appropriation Bill, providing for the issue from the Consolidated Revenue Fund of the sums necessary to meet that expenditure and the appropriation of those sums for the purposes specified therein. (3) The amount standing to the credit of the – (a) Independent National Electoral Commission, (b) National Assembly, and (c) Judiciary, in the Consolidated Revenue Fund of the Federation shall be paid directly to the said bodies respectively; in the case of the Judiciary, such amount shall be paid to the National Judicial Council for disbursement to the heads of the courts established for the Federation and the States under section 6 of this Constitution. (4) If in respect of any financial year it is found that (a) the amount appropriated by the Appropriation Act for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the Act, a supplementary estimate showing the sums required shall be laid before each House of the National Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
+   "text": "(1) The President shall cause to be prepared and laid before each House of the National Assembly at any time in each financial year estimates of the revenues and expenditure of the Federation for the next following financial year. (2) The heads of expenditure contained in the estimates (other than expenditure charged upon the Consolidated Revenue Fund of the Federation by this Constitution) shall be included in a bill, to be known as an Appropriation Bill, providing for the issue from the Consolidated Revenue Fund of the sums necessary to meet that expenditure and the appropriation of those sums for the purposes specified therein. (3) The amount standing to the credit of the – (a) Independent National Electoral Commission, (b) National Assembly, and (c) Judiciary, in the Consolidated Revenue Fund of the Federation shall be paid directly to the said bodies respectively; in the case of the Judiciary, such amount shall be paid to the National Judicial Council for disbursement to the heads of the courts established for the Federation and the States under section 6 of this Constitution. (4) If in respect of any financial year it is found that (a) the amount appropriated by the Appropriation Act for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the Act, a supplementary estimate showing the sums required shall be laid before each House of the National Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
   },
   {
    "id": "s82",
@@ -3050,7 +3046,7 @@
   {
    "id": "s105",
    "number": "105",
-   "title": "Dissolution and issue of proclamation by Governor of Attendance",
+   "title": "Dissolution and issue of proclamation by Governor",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3067,20 +3063,24 @@
    "alterations": [],
    "subsections": [
     {
-     "label": "",
-     "text": "a period of four years commencing from the date of the first sitting of the House. (2) If the Federation is at war in which the territory of Nigeria is physically involved and the President considers that it is not practicable to hold elections, the National Assembly may by resolution extend the period of four years mentioned in subsection"
+     "label": "(1)",
+     "text": "A House of Assembly shall stand dissolved at the expiration of a period of four years commencing from the date of the first sitting of the House."
     },
     {
-     "label": "(1)",
-     "text": "of this section from time to time but not beyond a period of six months at any one time. (3) Subject to the provisions of this Constitution, the person elected as the Governor of a State shall have power to issue a proclamation for the holding of the first session of the House of Assembly of the State concerned immediately after his being sworn in, or for its dissolution as provided in this section."
+     "label": "(2)",
+     "text": "If the Federation is at war in which the territory of Nigeria is physically involved and the President considers that it is not practicable to hold elections, the National Assembly may by resolution extend the period of four years mentioned in subsection (1) of this section from time to time but not beyond a period of six months at any one time."
+    },
+    {
+     "label": "(3)",
+     "text": "Subject to the provisions of this Constitution, the person elected as the Governor of a State shall have power to issue a proclamation for the holding of the first session of the House of Assembly of the State concerned immediately after his being sworn in, or for its dissolution as provided in this section."
     }
    ],
-   "text": "a period of four years commencing from the date of the first sitting of the House. (2) If the Federation is at war in which the territory of Nigeria is physically involved and the President considers that it is not practicable to hold elections, the National Assembly may by resolution extend the period of four years mentioned in subsection (1) of this section from time to time but not beyond a period of six months at any one time. (3) Subject to the provisions of this Constitution, the person elected as the Governor of a State shall have power to issue a proclamation for the holding of the first session of the House of Assembly of the State concerned immediately after his being sworn in, or for its dissolution as provided in this section."
+   "text": "(1) A House of Assembly shall stand dissolved at the expiration of a period of four years commencing from the date of the first sitting of the House. (2) If the Federation is at war in which the territory of Nigeria is physically involved and the President considers that it is not practicable to hold elections, the National Assembly may by resolution extend the period of four years mentioned in subsection (1) of this section from time to time but not beyond a period of six months at any one time. (3) Subject to the provisions of this Constitution, the person elected as the Governor of a State shall have power to issue a proclamation for the holding of the first session of the House of Assembly of the State concerned immediately after his being sworn in, or for its dissolution as provided in this section."
   },
   {
    "id": "s106",
    "number": "106",
-   "title": "Qualifications for election",
+   "title": "Qualifications for elections",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3102,7 +3102,7 @@
     }
    ],
    "subsections": [],
-   "text": "s Subject to the provisions of section 107 of this Constitution, a person shall be qualified for election as a member of a House of Assembly if (a) he is a citizen of Nigeria; (b) he has attained the age of twenty-five years; (c) he has been educated up to at least the School Certificate level or its equivalent; and (d) he is a member of a political party and is sponsored by that party."
+   "text": "Subject to the provisions of section 107 of this Constitution, a person shall be qualified for election as a member of a House of Assembly if (a) he is a citizen of Nigeria; (b) he has attained the age of twenty-five years; (c) he has been educated up to at least the School Certificate level or its equivalent; and (d) he is a member of a political party and is sponsored by that party."
   },
   {
    "id": "s107",
@@ -3181,7 +3181,7 @@
   {
    "id": "s109",
    "number": "109",
-   "title": "Tenure of seat of Members",
+   "title": "Tenure of seat of members",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3263,7 +3263,7 @@
   {
    "id": "s112",
    "number": "112",
-   "title": "State constituencies",
+   "title": "State Constituencies",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3284,7 +3284,7 @@
   {
    "id": "s113",
    "number": "113",
-   "title": "Size of State constituencies",
+   "title": "Size of State Constituencies",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3305,7 +3305,7 @@
   {
    "id": "s114",
    "number": "114",
-   "title": "Periodical review of State constituencies",
+   "title": "Periodical review of State Constituencies",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3335,7 +3335,7 @@
   {
    "id": "s115",
    "number": "115",
-   "title": "Time when alteration of State constituencies takes effect",
+   "title": "Time when alteration of State Constituencies takes effect",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3508,7 +3508,7 @@
   {
    "id": "s121",
    "number": "121",
-   "title": "Authorisation of expenditure from Consolidated Revenue",
+   "title": "Authorisation of expenditure from Consolidated Revenue Fund",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3530,10 +3530,6 @@
     }
    ],
    "subsections": [
-    {
-     "label": "",
-     "text": "Fund"
-    },
     {
      "label": "(1)",
      "text": "The Governor shall cause to be prepared and laid before the House of Assembly at any time before the commencement of each financial year estimates of the revenues and expenditure of the State for the next following financial year."
@@ -3583,7 +3579,7 @@
      "text": "If in respect of any financial year, it is found that (a) the amount appropriated by the Appropriation Law for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the law, a supplementary estimate showing the sums required shall be laid before the House of Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
     }
    ],
-   "text": "Fund (1) The Governor shall cause to be prepared and laid before the House of Assembly at any time before the commencement of each financial year estimates of the revenues and expenditure of the State for the next following financial year. (2) The heads of expenditure contained in the estimates, other than expenditure charged upon the Consolidated Revenue Fund of the State by this Constitution, shall be included in a bill, to be known as an Appropriation Bill, providing for the issue from the Consolidated Revenue Fund of the State of the sums necessary to meet that expenditure and the appropriation of those sums for the purposes specified therein. (3) Any amount standing to the credit of – (a) a State House of Assembly of a State in the Consolidated Revenue Fund of the State shall be paid directly into the account of the Assembly; and (b) the Judiciary of a State in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned. (3A) For the purpose of subsection (3), there is established for each State of the Federation a Disbursement Committee comprising – (a) the Commissioner of Finance of the State, as Chairman; (b) Accountant-General of the State; (c) a representative of the State Budget Office or Ministry; (d) Chief Registrar of the High Court of the State; (e) Chief Registrar of the Revenue Court of the State (where applicable) (f) Chief Registrar of Sharia Court of Appeal of the State (where applicable) (g) Chief Registrar of the Customary Court of Appeal of the State (where applicable) (h) the Clerk of the State House of Assembly; (i) Secretary of the House of Assembly Service Commission; (j) the Secretary of the State Judicial Service Commission; and (k) the officer in charge of finance in the State House of Assembly. (3B) All moneys due to the House of Assembly of the State and the Judiciary of the State for capital and recurrent expenditures shall be paid by the State Accountant-General into the House of Assembly of the State and Judiciary of the State accounts in monthly installments respectively. (3C) The moneys due to the House of Assembly of a State and the Judiciary of a State shall be the amount appropriated in the Appropriation Law of the State for the year. (3D) The monthly installment shall be – (a) determined by apportioning the approved budget on figures by twelve equal installments; and (b) adjusted to reflect the ratio of the gross allocation from Federal Accounts Allocation Committee and internally generated revenue on the approved budget for the State. (3E) Where the gross allocation from Federation Accounts Allocation Committee and internally generated revenue in any month is lower than the budget amount for the month, the amount due to the House of Assembly of the State and Judiciary of the State shall be paid on a pro-rata basis. (3F) When there is an increase in the subsequent income of the State, any previous shortfall shall be paid in arrears to the House of Assembly of the State and the Judiciary of the State. (3G) The Accountant-General of the State shall furnish the Disbursement Committee with gross inflow from Federation Accounts Allocation Committee and internally generated revenue, not later than seven days after the Federation Accounts Allocation Committee meeting for the month. (3H) The Commissioner responsible for Finance and the AccountantGeneral of the State shall, pursuant to subsection (3B), make full disclosure of all revenues that accrue to the State and release the funds to the House of Assembly of the State and Judiciary of the State, not later than one week after the funds have become due. (4) If in respect of any financial year, it is found that (a) the amount appropriated by the Appropriation Law for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the law, a supplementary estimate showing the sums required shall be laid before the House of Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
+   "text": "(1) The Governor shall cause to be prepared and laid before the House of Assembly at any time before the commencement of each financial year estimates of the revenues and expenditure of the State for the next following financial year. (2) The heads of expenditure contained in the estimates, other than expenditure charged upon the Consolidated Revenue Fund of the State by this Constitution, shall be included in a bill, to be known as an Appropriation Bill, providing for the issue from the Consolidated Revenue Fund of the State of the sums necessary to meet that expenditure and the appropriation of those sums for the purposes specified therein. (3) Any amount standing to the credit of – (a) a State House of Assembly of a State in the Consolidated Revenue Fund of the State shall be paid directly into the account of the Assembly; and (b) the Judiciary of a State in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned. (3A) For the purpose of subsection (3), there is established for each State of the Federation a Disbursement Committee comprising – (a) the Commissioner of Finance of the State, as Chairman; (b) Accountant-General of the State; (c) a representative of the State Budget Office or Ministry; (d) Chief Registrar of the High Court of the State; (e) Chief Registrar of the Revenue Court of the State (where applicable) (f) Chief Registrar of Sharia Court of Appeal of the State (where applicable) (g) Chief Registrar of the Customary Court of Appeal of the State (where applicable) (h) the Clerk of the State House of Assembly; (i) Secretary of the House of Assembly Service Commission; (j) the Secretary of the State Judicial Service Commission; and (k) the officer in charge of finance in the State House of Assembly. (3B) All moneys due to the House of Assembly of the State and the Judiciary of the State for capital and recurrent expenditures shall be paid by the State Accountant-General into the House of Assembly of the State and Judiciary of the State accounts in monthly installments respectively. (3C) The moneys due to the House of Assembly of a State and the Judiciary of a State shall be the amount appropriated in the Appropriation Law of the State for the year. (3D) The monthly installment shall be – (a) determined by apportioning the approved budget on figures by twelve equal installments; and (b) adjusted to reflect the ratio of the gross allocation from Federal Accounts Allocation Committee and internally generated revenue on the approved budget for the State. (3E) Where the gross allocation from Federation Accounts Allocation Committee and internally generated revenue in any month is lower than the budget amount for the month, the amount due to the House of Assembly of the State and Judiciary of the State shall be paid on a pro-rata basis. (3F) When there is an increase in the subsequent income of the State, any previous shortfall shall be paid in arrears to the House of Assembly of the State and the Judiciary of the State. (3G) The Accountant-General of the State shall furnish the Disbursement Committee with gross inflow from Federation Accounts Allocation Committee and internally generated revenue, not later than seven days after the Federation Accounts Allocation Committee meeting for the month. (3H) The Commissioner responsible for Finance and the AccountantGeneral of the State shall, pursuant to subsection (3B), make full disclosure of all revenues that accrue to the State and release the funds to the House of Assembly of the State and Judiciary of the State, not later than one week after the funds have become due. (4) If in respect of any financial year, it is found that (a) the amount appropriated by the Appropriation Law for any purpose is insufficient; or (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the law, a supplementary estimate showing the sums required shall be laid before the House of Assembly and the heads of any such expenditure shall be included in a Supplementary Appropriation Bill."
   },
   {
    "id": "s122",
@@ -3639,7 +3635,7 @@
   {
    "id": "s124",
    "number": "124",
-   "title": "Remuneration, etc. of the Governor and certain other officers",
+   "title": "Remuneration, etc., of the Governor and certain other officers",
    "chapter": {
     "number": "V",
     "title": "The Legislature"
@@ -3655,10 +3651,6 @@
    "pdf_page": 97,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "officers"
-    },
     {
      "label": "(1)",
      "text": "There shall be paid to the holders of the offices mentioned in this section such remuneration and salaries as may be prescribed by a House of Assembly, but not exceeding the amount as shall have been determined by the Revenue Mobilisation Allocation and Fiscal Commission."
@@ -3680,7 +3672,7 @@
      "text": "Provisions may be made by a Law of a House of Assembly for the grant of a pension or gratuity to or in respect of a person who had held office as Governor or Deputy Governor and was not removed from office as a result of impeachment; and any pension granted by virtue of any provision made in pursuance of this subsection shall be a charge upon the Consolidated Revenue Fund of the State."
     }
    ],
-   "text": "officers (1) There shall be paid to the holders of the offices mentioned in this section such remuneration and salaries as may be prescribed by a House of Assembly, but not exceeding the amount as shall have been determined by the Revenue Mobilisation Allocation and Fiscal Commission. (2) The remuneration, salaries and allowances payable to the holders of the offices so mentioned shall be charged upon the Consolidated Revenue Fund of the State. (3) The remuneration and salaries payable to the holders of the said offices and their conditions of service, other than allowances, shall not be altered to their disadvantage after their appointment. (4) The offices aforesaid are the offices of Governor, Deputy Governor, Auditor-General for a State and the Chairman and members of the following bodies, that is to say, the State Civil Service Commission, the State Independent Electoral Commission and the State Judicial Service Commission. (5) Provisions may be made by a Law of a House of Assembly for the grant of a pension or gratuity to or in respect of a person who had held office as Governor or Deputy Governor and was not removed from office as a result of impeachment; and any pension granted by virtue of any provision made in pursuance of this subsection shall be a charge upon the Consolidated Revenue Fund of the State."
+   "text": "(1) There shall be paid to the holders of the offices mentioned in this section such remuneration and salaries as may be prescribed by a House of Assembly, but not exceeding the amount as shall have been determined by the Revenue Mobilisation Allocation and Fiscal Commission. (2) The remuneration, salaries and allowances payable to the holders of the offices so mentioned shall be charged upon the Consolidated Revenue Fund of the State. (3) The remuneration and salaries payable to the holders of the said offices and their conditions of service, other than allowances, shall not be altered to their disadvantage after their appointment. (4) The offices aforesaid are the offices of Governor, Deputy Governor, Auditor-General for a State and the Chairman and members of the following bodies, that is to say, the State Civil Service Commission, the State Independent Electoral Commission and the State Judicial Service Commission. (5) Provisions may be made by a Law of a House of Assembly for the grant of a pension or gratuity to or in respect of a person who had held office as Governor or Deputy Governor and was not removed from office as a result of impeachment; and any pension granted by virtue of any provision made in pursuance of this subsection shall be a charge upon the Consolidated Revenue Fund of the State."
   },
   {
    "id": "s125",
@@ -4174,7 +4166,7 @@
    "pdf_page": 108,
    "alterations": [],
    "subsections": [],
-   "text": ". The President shall not, during his tenure of office, hold any other executive office or paid employment in any capacity whatsoever."
+   "text": "The President shall not, during his tenure of office, hold any other executive office or paid employment in any capacity whatsoever."
   },
   {
    "id": "s139",
@@ -4230,7 +4222,7 @@
   {
    "id": "s141",
    "number": "141",
-   "title": "Establishment of office of Vice- President",
+   "title": "Establishment of office of Vice-President",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -4635,7 +4627,7 @@
   {
    "id": "s152",
    "number": "152",
-   "title": "Declaration of assets and liabilities; oaths of Special Adviser",
+   "title": "Declaration of assets and liabilities; oath of Special Adviser",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -4898,7 +4890,7 @@
   {
    "id": "s160",
    "number": "160",
-   "title": "Powers and Procedure",
+   "title": "Powers and procedure",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -5379,7 +5371,7 @@
   {
    "id": "s176",
    "number": "176",
-   "title": "Establishment of office of Governor",
+   "title": "Establishment of the office of Governor",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -5575,7 +5567,7 @@
   {
    "id": "s181",
    "number": "181",
-   "title": "Death, etc. of Governor-elect before oath of office",
+   "title": "Death, etc., of Governor-elect before oath of office",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -6038,7 +6030,7 @@
   {
    "id": "s194",
    "number": "194",
-   "title": "Declaration of assets and liabilities; oaths of Commissioners",
+   "title": "Declaration of assets and liabilities: oaths of Commissioners",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -6671,7 +6663,7 @@
   {
    "id": "s215",
    "number": "215",
-   "title": "Appointment of Inspector-General and control of Nigeria",
+   "title": "Appointment of Inspector-General and control of Nigeria Police Force",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -6687,10 +6679,6 @@
    "pdf_page": 150,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Police Force"
-    },
     {
      "label": "(1)",
      "text": "There shall be – (a) an Inspector-General of Police who, subject to section 216(2) of this Constitution shall be appointed by the President on the advice of the Nigeria Police Council from among serving members of the Nigeria Police Force; (b) a Commissioner of Police for each State of the Federation who shall be appointed by the Police Service Commission."
@@ -6712,7 +6700,7 @@
      "text": "The question whether any, and if so what, directions have been given under this section shall not be inquired into in any court."
     }
    ],
-   "text": "Police Force (1) There shall be – (a) an Inspector-General of Police who, subject to section 216(2) of this Constitution shall be appointed by the President on the advice of the Nigeria Police Council from among serving members of the Nigeria Police Force; (b) a Commissioner of Police for each State of the Federation who shall be appointed by the Police Service Commission. (2) The Nigeria Police Force shall be under the command of the Inspector-General of Police and contingents of the Nigeria Police Force stationed in a State shall, subject to the authority of the Inspector-General of Police, be under the command of the Commissioner of Police of that State. (3) The President or such other Minister of the Government of the Federation as he may authorise in that behalf may give to the Inspector-General of Police such lawful directions with respect to the maintenance and securing of public safety and public order as he may consider necessary, and the Inspector-General of Police shall comply with those direction or cause them to be compiled with. (4) Subject to the provisions of this section, the Governor of a State or such Commissioner of the Government of the State as he may authorise in that behalf, may give to the Commissioner of Police of that State such lawful directions with respect to the maintenance and securing of public safety and public order within the State as he may consider necessary, and the Commissioner of Police shall comply with those directions or cause them to be complied with: Provided that before carrying out any such directions under the foregoing provisions of this subsection the Commissioner of Police may request that the matter be referred to the President or such Minister of the Government of the Federation as may be authorised in that behalf by the President for his directions. (5) The question whether any, and if so what, directions have been given under this section shall not be inquired into in any court."
+   "text": "(1) There shall be – (a) an Inspector-General of Police who, subject to section 216(2) of this Constitution shall be appointed by the President on the advice of the Nigeria Police Council from among serving members of the Nigeria Police Force; (b) a Commissioner of Police for each State of the Federation who shall be appointed by the Police Service Commission. (2) The Nigeria Police Force shall be under the command of the Inspector-General of Police and contingents of the Nigeria Police Force stationed in a State shall, subject to the authority of the Inspector-General of Police, be under the command of the Commissioner of Police of that State. (3) The President or such other Minister of the Government of the Federation as he may authorise in that behalf may give to the Inspector-General of Police such lawful directions with respect to the maintenance and securing of public safety and public order as he may consider necessary, and the Inspector-General of Police shall comply with those direction or cause them to be compiled with. (4) Subject to the provisions of this section, the Governor of a State or such Commissioner of the Government of the State as he may authorise in that behalf, may give to the Commissioner of Police of that State such lawful directions with respect to the maintenance and securing of public safety and public order within the State as he may consider necessary, and the Commissioner of Police shall comply with those directions or cause them to be complied with: Provided that before carrying out any such directions under the foregoing provisions of this subsection the Commissioner of Police may request that the matter be referred to the President or such Minister of the Government of the Federation as may be authorised in that behalf by the President for his directions. (5) The question whether any, and if so what, directions have been given under this section shall not be inquired into in any court."
   },
   {
    "id": "s216",
@@ -7036,7 +7024,7 @@
   {
    "id": "s226",
    "number": "226",
-   "title": "Annual reports on finances",
+   "title": "Annual report on finances",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -7070,7 +7058,7 @@
   {
    "id": "s227",
    "number": "227",
-   "title": "Prohibition of quasi-military organisations",
+   "title": "Prohibition of quasi-military organisation",
    "chapter": {
     "number": "VI",
     "title": "The Executive"
@@ -7247,7 +7235,7 @@
   {
    "id": "s233",
    "number": "233",
-   "title": "Appellate jurisdiction",
+   "title": "Appellate Jurisdiction",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7481,7 +7469,7 @@
   {
    "id": "s241",
    "number": "241",
-   "title": "Appeals as of right from the Federal High Court or a High",
+   "title": "Appeals as of right from the Federal High Court or a High Court",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7498,10 +7486,6 @@
    "alterations": [],
    "subsections": [
     {
-     "label": "",
-     "text": "Court"
-    },
-    {
      "label": "(1)",
      "text": "An appeal shall lie from decisions of the Federal High Court or a High Court to the Court of Appeal as of right in the following cases (a) final decisions in any civil or criminal proceedings before the Federal High Court or a High Court sitting at first instance; (b) where the ground of appeal involves questions of law alone, decisions in any civil or criminal proceedings; (c) decisions in any civil or criminal proceedings on questions as to the interpretation or application of this Constitution; (d) decisions in any civil or criminal proceedings on questions as to whether any of the provisions of Chapter IV of this Constitution has been, is being or is likely to be, contravened in relation to any person; (e) decisions in any criminal proceedings in which the Federal High Court or a High Court has imposed a sentence of death; (f) decisions made or given by the Federal High Court or a High Court – (i) where the liberty of a person or the custody of an infant is concerned, (ii) where an injunction or the appointment of a receiver is granted or refused, (iii) in the case of a decision determining the case of a creditor or the liability of a contributory or other officer under any enactment relating to companies in respect of misfeasance or otherwise, (iv) in the case of a decree nisi in a matrimonial cause or a decision in an admiralty action determining liability, and (v) in such other cases as may be prescribed by any law in force in Nigeria."
     },
@@ -7510,7 +7494,7 @@
      "text": "Nothing in this section shall confer any right of appeal – (a) from a decision of the Federal High Court or any High Court granting unconditional leave to defend an action; (b) from an order absolute for the dissolution or nullity of marriage in favour of any party who, having had time and opportunity to appeal from the decree nisi on which the order was founded, has not appealed from that decree nisi; and (c) without the leave of the Federal High Court or a High Court or of the Court of Appeal, from a decision of the Federal High Court or High Court made with the consent of the parties or as to costs only."
     }
    ],
-   "text": "Court (1) An appeal shall lie from decisions of the Federal High Court or a High Court to the Court of Appeal as of right in the following cases (a) final decisions in any civil or criminal proceedings before the Federal High Court or a High Court sitting at first instance; (b) where the ground of appeal involves questions of law alone, decisions in any civil or criminal proceedings; (c) decisions in any civil or criminal proceedings on questions as to the interpretation or application of this Constitution; (d) decisions in any civil or criminal proceedings on questions as to whether any of the provisions of Chapter IV of this Constitution has been, is being or is likely to be, contravened in relation to any person; (e) decisions in any criminal proceedings in which the Federal High Court or a High Court has imposed a sentence of death; (f) decisions made or given by the Federal High Court or a High Court – (i) where the liberty of a person or the custody of an infant is concerned, (ii) where an injunction or the appointment of a receiver is granted or refused, (iii) in the case of a decision determining the case of a creditor or the liability of a contributory or other officer under any enactment relating to companies in respect of misfeasance or otherwise, (iv) in the case of a decree nisi in a matrimonial cause or a decision in an admiralty action determining liability, and (v) in such other cases as may be prescribed by any law in force in Nigeria. (2) Nothing in this section shall confer any right of appeal – (a) from a decision of the Federal High Court or any High Court granting unconditional leave to defend an action; (b) from an order absolute for the dissolution or nullity of marriage in favour of any party who, having had time and opportunity to appeal from the decree nisi on which the order was founded, has not appealed from that decree nisi; and (c) without the leave of the Federal High Court or a High Court or of the Court of Appeal, from a decision of the Federal High Court or High Court made with the consent of the parties or as to costs only."
+   "text": "(1) An appeal shall lie from decisions of the Federal High Court or a High Court to the Court of Appeal as of right in the following cases (a) final decisions in any civil or criminal proceedings before the Federal High Court or a High Court sitting at first instance; (b) where the ground of appeal involves questions of law alone, decisions in any civil or criminal proceedings; (c) decisions in any civil or criminal proceedings on questions as to the interpretation or application of this Constitution; (d) decisions in any civil or criminal proceedings on questions as to whether any of the provisions of Chapter IV of this Constitution has been, is being or is likely to be, contravened in relation to any person; (e) decisions in any criminal proceedings in which the Federal High Court or a High Court has imposed a sentence of death; (f) decisions made or given by the Federal High Court or a High Court – (i) where the liberty of a person or the custody of an infant is concerned, (ii) where an injunction or the appointment of a receiver is granted or refused, (iii) in the case of a decision determining the case of a creditor or the liability of a contributory or other officer under any enactment relating to companies in respect of misfeasance or otherwise, (iv) in the case of a decree nisi in a matrimonial cause or a decision in an admiralty action determining liability, and (v) in such other cases as may be prescribed by any law in force in Nigeria. (2) Nothing in this section shall confer any right of appeal – (a) from a decision of the Federal High Court or any High Court granting unconditional leave to defend an action; (b) from an order absolute for the dissolution or nullity of marriage in favour of any party who, having had time and opportunity to appeal from the decree nisi on which the order was founded, has not appealed from that decree nisi; and (c) without the leave of the Federal High Court or a High Court or of the Court of Appeal, from a decision of the Federal High Court or High Court made with the consent of the parties or as to costs only."
   },
   {
    "id": "s242",
@@ -7545,7 +7529,7 @@
   {
    "id": "s243",
    "number": "243",
-   "title": "Exercise of the rights of appeal from the Federal High criminal matters.",
+   "title": "Exercise of the right of appeal from the Federal High Court, National Industrial Court or a High Court in civil and criminal matters",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7573,10 +7557,6 @@
    ],
    "subsections": [
     {
-     "label": "",
-     "text": "Court, National Industrial Court or a High Court in civil and criminal matters"
-    },
-    {
      "label": "(1)",
      "text": "Any right of appeal to the Court of Appeal from the decisions of the Federal High Court, National Industrial Court or a High Court conferred by this Constitution shall be – (a) exercisable in the case of civil proceedings at the instance of a party thereto, or with the leave of the Federal High Court or High Court or the Court of Appeal at the instance of any other person having an interest in the matter, and in the case of criminal proceedings at the instance of an accused person or, subject to the provisions of this Constitution and any powers conferred upon the Attorney-General of the Federation or the AttorneyGeneral of a State to take over and continue or to discontinue such proceedings, at the instance of such other authorities or persons as may be prescribed; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal."
     },
@@ -7593,7 +7573,7 @@
      "text": "Without prejudice to the provisions of section 254C(5) of this Act, the decision of the Court of Appeal in respect of any appeal arising from any civil jurisdiction of the National Industrial Court shall be final."
     }
    ],
-   "text": "Court, National Industrial Court or a High Court in civil and criminal matters (1) Any right of appeal to the Court of Appeal from the decisions of the Federal High Court, National Industrial Court or a High Court conferred by this Constitution shall be – (a) exercisable in the case of civil proceedings at the instance of a party thereto, or with the leave of the Federal High Court or High Court or the Court of Appeal at the instance of any other person having an interest in the matter, and in the case of criminal proceedings at the instance of an accused person or, subject to the provisions of this Constitution and any powers conferred upon the Attorney-General of the Federation or the AttorneyGeneral of a State to take over and continue or to discontinue such proceedings, at the instance of such other authorities or persons as may be prescribed; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal. (2) An appeal shall lie from the decision of the National Industrial Court as of right to the Court of Appeal on questions of fundamental rights as contained in Chapter IV of this Constitution as it relates to matters upon which the National Industrial Court has jurisdiction. (3) An Appeal shall only lie from the decision of the National Industrial Court to the Court of Appeal as may be prescribed by an Act of the National Assembly: Provided that where an Act or Law prescribes that an appeal shall lie from the decisions of the National Industrial Court to the Court of Appeal, such appeal shall be with the leave of the Court of Appeal. (4) Without prejudice to the provisions of section 254C(5) of this Act, the decision of the Court of Appeal in respect of any appeal arising from any civil jurisdiction of the National Industrial Court shall be final."
+   "text": "(1) Any right of appeal to the Court of Appeal from the decisions of the Federal High Court, National Industrial Court or a High Court conferred by this Constitution shall be – (a) exercisable in the case of civil proceedings at the instance of a party thereto, or with the leave of the Federal High Court or High Court or the Court of Appeal at the instance of any other person having an interest in the matter, and in the case of criminal proceedings at the instance of an accused person or, subject to the provisions of this Constitution and any powers conferred upon the Attorney-General of the Federation or the AttorneyGeneral of a State to take over and continue or to discontinue such proceedings, at the instance of such other authorities or persons as may be prescribed; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal. (2) An appeal shall lie from the decision of the National Industrial Court as of right to the Court of Appeal on questions of fundamental rights as contained in Chapter IV of this Constitution as it relates to matters upon which the National Industrial Court has jurisdiction. (3) An Appeal shall only lie from the decision of the National Industrial Court to the Court of Appeal as may be prescribed by an Act of the National Assembly: Provided that where an Act or Law prescribes that an appeal shall lie from the decisions of the National Industrial Court to the Court of Appeal, such appeal shall be with the leave of the Court of Appeal. (4) Without prejudice to the provisions of section 254C(5) of this Act, the decision of the Court of Appeal in respect of any appeal arising from any civil jurisdiction of the National Industrial Court shall be final."
   },
   {
    "id": "s244",
@@ -7628,7 +7608,7 @@
   {
    "id": "s245",
    "number": "245",
-   "title": "Appeals from Customary Court of Appeal",
+   "title": "Appeals from Customary Court of Appeal of a State",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7645,10 +7625,6 @@
    "alterations": [],
    "subsections": [
     {
-     "label": "",
-     "text": "of a State"
-    },
-    {
      "label": "(1)",
      "text": "An appeal shall lie from decisions of a Customary Court of Appeal to the Court of Appeal as of right in any civil proceedings before the Customary Court of Appeal with respect to any question of customary law and such other matters as may be prescribed by an Act of the National Assembly."
     },
@@ -7657,12 +7633,12 @@
      "text": "Any right of appeal to the Court of Appeal from the decisions of a Customary Court of Appeal conferred by this section shall be – (a) exercisable at the instance of a party thereto or, with the leave of the Customary Court of Appeal or of the Court of Appeal, at the instance of any other person having an interest in the matter; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal."
     }
    ],
-   "text": "of a State (1) An appeal shall lie from decisions of a Customary Court of Appeal to the Court of Appeal as of right in any civil proceedings before the Customary Court of Appeal with respect to any question of customary law and such other matters as may be prescribed by an Act of the National Assembly. (2) Any right of appeal to the Court of Appeal from the decisions of a Customary Court of Appeal conferred by this section shall be – (a) exercisable at the instance of a party thereto or, with the leave of the Customary Court of Appeal or of the Court of Appeal, at the instance of any other person having an interest in the matter; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal."
+   "text": "(1) An appeal shall lie from decisions of a Customary Court of Appeal to the Court of Appeal as of right in any civil proceedings before the Customary Court of Appeal with respect to any question of customary law and such other matters as may be prescribed by an Act of the National Assembly. (2) Any right of appeal to the Court of Appeal from the decisions of a Customary Court of Appeal conferred by this section shall be – (a) exercisable at the instance of a party thereto or, with the leave of the Customary Court of Appeal or of the Court of Appeal, at the instance of any other person having an interest in the matter; (b) exercised in accordance with any Act of the National Assembly and rules of court for the time being in force regulating the powers, practice and procedure of the Court of Appeal."
   },
   {
    "id": "s246",
    "number": "246",
-   "title": "Appeal from Code of Conduct Tribunal and other courts and tribunals",
+   "title": "Appeals from Code of Conduct Tribunal and other courts and tribunals",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7685,10 +7661,6 @@
    ],
    "subsections": [
     {
-     "label": "",
-     "text": "and tribunals"
-    },
-    {
      "label": "(1)",
      "text": "An appeal to the Court of Appeal shall lie as of right from (a) decisions of the Code of Conduct Tribunal established in the Fifth Schedule to this Constitution; [Fifth Schedule] (b) decisions of the National and State Houses of Assembly Election Tribunals; and (c) decisions of the Governorship Election Tribunals, on any question as to whether (i) any person has been validly elected as a member of the National Assembly or of a House of Assembly of a State under this Constitution, (ii) any person has been validly elected to the office of a Governor or Deputy Governor, or (iii) the term of office of any person has ceased or the seat of any such person has become vacant."
     },
@@ -7701,7 +7673,7 @@
      "text": "The decisions of the Court of Appeal in respect of appeals arising from the National and State Houses of Assembly election petitions shall be final."
     }
    ],
-   "text": "and tribunals (1) An appeal to the Court of Appeal shall lie as of right from (a) decisions of the Code of Conduct Tribunal established in the Fifth Schedule to this Constitution; [Fifth Schedule] (b) decisions of the National and State Houses of Assembly Election Tribunals; and (c) decisions of the Governorship Election Tribunals, on any question as to whether (i) any person has been validly elected as a member of the National Assembly or of a House of Assembly of a State under this Constitution, (ii) any person has been validly elected to the office of a Governor or Deputy Governor, or (iii) the term of office of any person has ceased or the seat of any such person has become vacant. (2) The National Assembly may confer jurisdiction upon the Court of Appeal to hear and determine appeals from any decision of any other court of law or tribunal established by the National Assembly. (3) The decisions of the Court of Appeal in respect of appeals arising from the National and State Houses of Assembly election petitions shall be final."
+   "text": "(1) An appeal to the Court of Appeal shall lie as of right from (a) decisions of the Code of Conduct Tribunal established in the Fifth Schedule to this Constitution; [Fifth Schedule] (b) decisions of the National and State Houses of Assembly Election Tribunals; and (c) decisions of the Governorship Election Tribunals, on any question as to whether (i) any person has been validly elected as a member of the National Assembly or of a House of Assembly of a State under this Constitution, (ii) any person has been validly elected to the office of a Governor or Deputy Governor, or (iii) the term of office of any person has ceased or the seat of any such person has become vacant. (2) The National Assembly may confer jurisdiction upon the Court of Appeal to hear and determine appeals from any decision of any other court of law or tribunal established by the National Assembly. (3) The decisions of the Court of Appeal in respect of appeals arising from the National and State Houses of Assembly election petitions shall be final."
   },
   {
    "id": "s247",
@@ -7783,7 +7755,7 @@
   {
    "id": "s250",
    "number": "250",
-   "title": "Appointment of Chief Judge and Judges of the Federal",
+   "title": "Appointment of Chief Judge and Judges of the Federal High Court",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7799,10 +7771,6 @@
    "pdf_page": 168,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "High Court"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of Chief Judge of the Federal High Court shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate."
@@ -7824,7 +7792,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (3) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "High Court (1) The appointment of a person to the office of Chief Judge of the Federal High Court shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the Federal High Court shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold the office of Chief Judge or a Judge of the Federal High Court unless he is qualified to practise as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of Chief Judge of the Federal High Court is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and has assumed those functions of that office, or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the Federal High Court to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (3) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of Chief Judge of the Federal High Court shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the Federal High Court shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold the office of Chief Judge or a Judge of the Federal High Court unless he is qualified to practise as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of Chief Judge of the Federal High Court is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and has assumed those functions of that office, or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the Federal High Court to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (3) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s251",
@@ -7951,7 +7919,7 @@
   {
    "id": "s254A",
    "number": "254A",
-   "title": "Establishment and composition of the National Industrial",
+   "title": "Establishment and composition of the National Industrial Court",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -7967,10 +7935,6 @@
    "pdf_page": 172,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Court"
-    },
     {
      "label": "(1)",
      "text": "There shall be a National Industrial Court of Nigeria."
@@ -7980,12 +7944,12 @@
      "text": "The National Industrial Court shall consist of: (a) President of the National Industrial Court; and (b) such number of Judges of the National Industrial Court as may be prescribed by an Act of the National Assembly."
     }
    ],
-   "text": "Court (1) There shall be a National Industrial Court of Nigeria. (2) The National Industrial Court shall consist of: (a) President of the National Industrial Court; and (b) such number of Judges of the National Industrial Court as may be prescribed by an Act of the National Assembly."
+   "text": "(1) There shall be a National Industrial Court of Nigeria. (2) The National Industrial Court shall consist of: (a) President of the National Industrial Court; and (b) such number of Judges of the National Industrial Court as may be prescribed by an Act of the National Assembly."
   },
   {
    "id": "s254B",
    "number": "254B",
-   "title": "Appointment of President and Judges of the National",
+   "title": "Appointment of President and Judges of the National Industrial Court",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8001,10 +7965,6 @@
    "pdf_page": 172,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Industrial Court"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of President of the National Industrial Court shall be made by the President on the recommendation of the National Judicial Council subject to confirmation of such appointment by the Senate."
@@ -8030,7 +7990,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (5) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "Industrial Court (1) The appointment of a person to the office of President of the National Industrial Court shall be made by the President on the recommendation of the National Judicial Council subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the National Industrial Court shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be eligible to hold the office of a President of the National Industrial Court unless the person is qualified to practice as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has considerable knowledge and experience in the law and practice of industrial relations and employment conditions in Nigeria. (4) A person shall not be eligible to hold the office of a Judge of the National Industrial Court unless the person is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has considerable knowledge and experience in the law and practice of industrial relations and employment conditions in Nigeria. (5) If the office of the President of the National Industrial Court is vacant, or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the Court having the qualification to be appointed as President of the National Industrial Court as provided under subsection (3) of this section to perform those functions. (6) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (5) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of President of the National Industrial Court shall be made by the President on the recommendation of the National Judicial Council subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the National Industrial Court shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be eligible to hold the office of a President of the National Industrial Court unless the person is qualified to practice as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has considerable knowledge and experience in the law and practice of industrial relations and employment conditions in Nigeria. (4) A person shall not be eligible to hold the office of a Judge of the National Industrial Court unless the person is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has considerable knowledge and experience in the law and practice of industrial relations and employment conditions in Nigeria. (5) If the office of the President of the National Industrial Court is vacant, or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the Court having the qualification to be appointed as President of the National Industrial Court as provided under subsection (3) of this section to perform those functions. (6) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (5) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s254C",
@@ -8215,7 +8175,7 @@
   {
    "id": "s256",
    "number": "256",
-   "title": "Appointment of Chief Judge and Judges of the High",
+   "title": "Appointment of Chief Judge and Judges of the High Court of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8231,10 +8191,6 @@
    "pdf_page": 178,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Court of the Federal Capital Territory, Abuja"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of Chief Judge of the High Court of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial council, subject to confirmation of such appointment by the Senate."
@@ -8256,7 +8212,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "Court of the Federal Capital Territory, Abuja (1) The appointment of a person to the office of Chief Judge of the High Court of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the High Court of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold the office of a Chief Judge or a Judge of the High Court of the Federal Capital Territory, Abuja unless he is qualified to practice as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of the Chief Judge of the High Court of the Federal Capital Territory, Abuja is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the High Court of the Federal Capital Territory, Abuja, to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of Chief Judge of the High Court of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the High Court of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold the office of a Chief Judge or a Judge of the High Court of the Federal Capital Territory, Abuja unless he is qualified to practice as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of the Chief Judge of the High Court of the Federal Capital Territory, Abuja is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Judge of the High Court of the Federal Capital Territory, Abuja, to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s257",
@@ -8333,7 +8289,7 @@
   {
    "id": "s260",
    "number": "260",
-   "title": "Establishment of the Sharia Court of Appeal of the Federal",
+   "title": "Establishment of the Sharia Court of Appeal of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8350,10 +8306,6 @@
    "alterations": [],
    "subsections": [
     {
-     "label": "",
-     "text": "Capital Territory, Abuja"
-    },
-    {
      "label": "(1)",
      "text": "There shall be a Sharia Court of Appeal of the Federal Capital Territory, Abuja."
     },
@@ -8362,12 +8314,12 @@
      "text": "The Sharia Court of Appeal of the Federal Capital Territory, Abuja shall consist of – (a) a Grand Kadi of the Sharia Court of Appeal; and (b) such number of Kadis of the Sharia Court of Appeal as may be prescribed by an Act of the National Assembly."
     }
    ],
-   "text": "Capital Territory, Abuja (1) There shall be a Sharia Court of Appeal of the Federal Capital Territory, Abuja. (2) The Sharia Court of Appeal of the Federal Capital Territory, Abuja shall consist of – (a) a Grand Kadi of the Sharia Court of Appeal; and (b) such number of Kadis of the Sharia Court of Appeal as may be prescribed by an Act of the National Assembly."
+   "text": "(1) There shall be a Sharia Court of Appeal of the Federal Capital Territory, Abuja. (2) The Sharia Court of Appeal of the Federal Capital Territory, Abuja shall consist of – (a) a Grand Kadi of the Sharia Court of Appeal; and (b) such number of Kadis of the Sharia Court of Appeal as may be prescribed by an Act of the National Assembly."
   },
   {
    "id": "s261",
    "number": "261",
-   "title": "Appointment of Grand Kadi and Kadis of the Sharia",
+   "title": "Appointment of Grand Kadi and Kadis of the Sharia Court of Appeal of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8383,10 +8335,6 @@
    "pdf_page": 180,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Court of Appeal of the Federal Capital Territory, Abuja"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of the Grand Kadi of the Sharia Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate."
@@ -8408,7 +8356,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "Court of Appeal of the Federal Capital Territory, Abuja (1) The appointment of a person to the office of the Grand Kadi of the Sharia Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Kadi of the Sharia Court of Appeal shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold office as Grand Kadi or Kadi of the Sharia Court of Appeal of the Federal Capital Territory, Abuja unless (a) he is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has obtained a recognised qualification in Islamic law from an institution acceptable to the National Judicial Council; or (b) he has attended and has obtained a recognised qualification in Islamic law from an institution approved by the National Judicial Council and has held the qualification for a period of not less than twelve years; and (i) he either has considerable experience in the practice of Islamic law, or (ii) he is a distinguished scholar of Islamic law. (4) If the office of the Grand Kadi of the Sharia Court of Appeal is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and has assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Kadi of the Sharia Court of Appeal to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of the Grand Kadi of the Sharia Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Kadi of the Sharia Court of Appeal shall be made by the President on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold office as Grand Kadi or Kadi of the Sharia Court of Appeal of the Federal Capital Territory, Abuja unless (a) he is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and has obtained a recognised qualification in Islamic law from an institution acceptable to the National Judicial Council; or (b) he has attended and has obtained a recognised qualification in Islamic law from an institution approved by the National Judicial Council and has held the qualification for a period of not less than twelve years; and (i) he either has considerable experience in the practice of Islamic law, or (ii) he is a distinguished scholar of Islamic law. (4) If the office of the Grand Kadi of the Sharia Court of Appeal is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and has assumed the functions of that office or until the person holding the office has resumed those functions, the President shall appoint the most senior Kadi of the Sharia Court of Appeal to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s262",
@@ -8515,7 +8463,7 @@
   {
    "id": "s266",
    "number": "266",
-   "title": "Appointment of President and Judges of the Customary",
+   "title": "Appointment of President and Judges of Court of Appeal of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8531,10 +8479,6 @@
    "pdf_page": 182,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "of the Federal Capital Territory, Abuja"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of the President of the Customary Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to the confirmation of such appointment by the Senate."
@@ -8556,7 +8500,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "of the Federal Capital Territory, Abuja (1) The appointment of a person to the office of the President of the Customary Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to the confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the Customary Court of Appeal shall be made by the President on the recommendation of the National Judicial Council. (3) Apart from such other qualification as may be prescribed by an Act of the National Assembly, a person shall not be qualified to hold the office of President or a Judge of the Customary Court of Appeal of the Federal Capital Territory, Abuja, unless – (a) he is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and, in the opinion of the National Judicial Council he has considerable knowledge and experience in the practice of customary law; or (b) in the opinion of the National Judicial Council he has considerable knowledge of and experience in the practice of customary law. (4) If the office of the President of the Customary Court of Appeal is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and assumed the functions of that office, or until the person holding the office has resumed those functions, the President shall appoint the next most senior Judge of the Customary Court of Appeal to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of the President of the Customary Court of Appeal of the Federal Capital Territory, Abuja shall be made by the President on the recommendation of the National Judicial Council, subject to the confirmation of such appointment by the Senate. (2) The appointment of a person to the office of a Judge of the Customary Court of Appeal shall be made by the President on the recommendation of the National Judicial Council. (3) Apart from such other qualification as may be prescribed by an Act of the National Assembly, a person shall not be qualified to hold the office of President or a Judge of the Customary Court of Appeal of the Federal Capital Territory, Abuja, unless – (a) he is a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years and, in the opinion of the National Judicial Council he has considerable knowledge and experience in the practice of customary law; or (b) in the opinion of the National Judicial Council he has considerable knowledge of and experience in the practice of customary law. (4) If the office of the President of the Customary Court of Appeal is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then, until a person has been appointed to and assumed the functions of that office, or until the person holding the office has resumed those functions, the President shall appoint the next most senior Judge of the Customary Court of Appeal to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to the provisions of subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment and the President shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s267",
@@ -8603,7 +8547,7 @@
   {
    "id": "s269",
    "number": "269",
-   "title": "Practice and procedure",
+   "title": "Practice and Procedure",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8654,7 +8598,7 @@
   {
    "id": "s271",
    "number": "271",
-   "title": "Appointment of Chief Judge and Judges of the High",
+   "title": "Appointment of Chief Judge and Judges of the High Court of a State",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8670,10 +8614,6 @@
    "pdf_page": 184,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Court of a State"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of Chief Judge of a State shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of the appointment by the House of Assembly of the State."
@@ -8695,7 +8635,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after expiration of three months from the date of such appointment and the Governor shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "Court of a State (1) The appointment of a person to the office of Chief Judge of a State shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of the appointment by the House of Assembly of the State. (2) The appointment of a person to the office of a Judge of a High Court of a State shall be made by the Governor of the State acting on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold office of a Judge of a High Court of a State unless he is qualified to practise as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of Chief Judge of a State is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office, or until the person holding the office has resumed those functions, the Governor of the State shall appoint the most senior Judge of the High Court to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after expiration of three months from the date of such appointment and the Governor shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of Chief Judge of a State shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of the appointment by the House of Assembly of the State. (2) The appointment of a person to the office of a Judge of a High Court of a State shall be made by the Governor of the State acting on the recommendation of the National Judicial Council. (3) A person shall not be qualified to hold office of a Judge of a High Court of a State unless he is qualified to practise as a legal practitioner in Nigeria and has been so qualified for a period of not less than ten years. (4) If the office of Chief Judge of a State is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office, or until the person holding the office has resumed those functions, the Governor of the State shall appoint the most senior Judge of the High Court to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after expiration of three months from the date of such appointment and the Governor shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s272",
@@ -8782,7 +8722,7 @@
   {
    "id": "s275",
    "number": "275",
-   "title": "Establishment of Sharia Court of Appeal of a State",
+   "title": "Establishment of a Sharia Court of Appeal of a State",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8956,7 +8896,7 @@
   {
    "id": "s281",
    "number": "281",
-   "title": "Appointment of President and Judges of the Customary",
+   "title": "Appointment of President and Judges of the Customary Court of Appeal of a State",
    "chapter": {
     "number": "VII",
     "title": "The Judicature"
@@ -8972,10 +8912,6 @@
    "pdf_page": 189,
    "alterations": [],
    "subsections": [
-    {
-     "label": "",
-     "text": "Court of Appeal of a State"
-    },
     {
      "label": "(1)",
      "text": "The appointment of a person to the office of President of a Customary Court of Appeal shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the House of Assembly of the State."
@@ -8997,7 +8933,7 @@
      "text": "Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment, and the Governor shall not re-appoint a person whose appointment has lapsed."
     }
    ],
-   "text": "Court of Appeal of a State (1) The appointment of a person to the office of President of a Customary Court of Appeal shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the House of Assembly of the State. (2) The appointment of a person to the office of a Judge of a Customary Court of Appeal shall be made by the Governor of the State on the recommendation of the National Judicial Council. (3) Apart from such other qualification as may be prescribed by a law of the House of Assembly of the State, a person shall not be qualified to hold office of a President or of a Judge of a Customary Court of Appeal of a State unless (a) he is a legal practitioner in Nigeria and he has been so qualified for a period of not less than ten years and in the opinion of the National Judicial Council he has considerable knowledge and experience in the practice of customary law; or (b) in the opinion of the National Judicial Council he has considerable knowledge of and experience in the practice of customary law. (4) If the office of President of the Customary Court of Appeal of a State is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office, or until the person holding the office has resumed those functions, the Governor of the State shall appoint the most senior Judge of the Customary Court of Appeal of the State to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment, and the Governor shall not re-appoint a person whose appointment has lapsed."
+   "text": "(1) The appointment of a person to the office of President of a Customary Court of Appeal shall be made by the Governor of the State on the recommendation of the National Judicial Council, subject to confirmation of such appointment by the House of Assembly of the State. (2) The appointment of a person to the office of a Judge of a Customary Court of Appeal shall be made by the Governor of the State on the recommendation of the National Judicial Council. (3) Apart from such other qualification as may be prescribed by a law of the House of Assembly of the State, a person shall not be qualified to hold office of a President or of a Judge of a Customary Court of Appeal of a State unless (a) he is a legal practitioner in Nigeria and he has been so qualified for a period of not less than ten years and in the opinion of the National Judicial Council he has considerable knowledge and experience in the practice of customary law; or (b) in the opinion of the National Judicial Council he has considerable knowledge of and experience in the practice of customary law. (4) If the office of President of the Customary Court of Appeal of a State is vacant or if the person holding the office is for any reason unable to perform the functions of the office, then until a person has been appointed to and has assumed the functions of that office, or until the person holding the office has resumed those functions, the Governor of the State shall appoint the most senior Judge of the Customary Court of Appeal of the State to perform those functions. (5) Except on the recommendation of the National Judicial Council, an appointment pursuant to subsection (4) of this section shall cease to have effect after the expiration of three months from the date of such appointment, and the Governor shall not re-appoint a person whose appointment has lapsed."
   },
   {
    "id": "s282",
@@ -9521,7 +9457,7 @@
    "pdf_page": 200,
    "alterations": [],
    "subsections": [],
-   "text": "In this Chapter, unless the context otherwise requires, “office”, when used with reference to the validity of an election to an office, includes the office of President of the Federation, Vice-President of the Federation and Governor or Deputy Governor of a State but does not include the office of President of the Senate, Speaker of the House of Representatives, Speaker of a House of Assembly or any office established by this Constitution. provisions"
+   "text": "In this Chapter, unless the context otherwise requires, “office”, when used with reference to the validity of an election to an office, includes the office of President of the Federation, Vice-President of the Federation and Governor or Deputy Governor of a State but does not include the office of President of the Senate, Speaker of the House of Representatives, Speaker of a House of Assembly or any office established by this Constitution."
   },
   {
    "id": "s297",
@@ -9529,7 +9465,7 @@
    "title": "Federal Capital Territory, Abuja: ownership of lands",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9556,7 +9492,7 @@
    "title": "Capital of the Federation",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9574,7 +9510,7 @@
    "title": "Application of Constitution",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9592,7 +9528,7 @@
    "title": "Representation in the National Assembly",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9610,7 +9546,7 @@
    "title": "Adaptation of certain references",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9628,7 +9564,7 @@
    "title": "Minister of Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9646,7 +9582,7 @@
    "title": "Administration of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9664,7 +9600,7 @@
    "title": "Establishment of the Judicial Service Committee of the Federal Capital Territory, Abuja",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "I",
@@ -9691,7 +9627,7 @@
    "title": "Procedure for proclamation of state of emergency",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "II",
@@ -9734,7 +9670,7 @@
    "title": "Resignations",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "II",
@@ -9781,7 +9717,7 @@
    "title": "Restriction on certain citizens",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "II",
@@ -9799,7 +9735,7 @@
    "title": "Restrictions on legal proceedings",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "II",
@@ -9830,7 +9766,7 @@
    "title": "Citizenship",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9848,7 +9784,7 @@
    "title": "Staff of legislative houses",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9875,7 +9811,7 @@
    "title": "Standing Orders",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9929,7 +9865,7 @@
    "title": "Special provisions in respect of first election",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9956,7 +9892,7 @@
    "title": "System of revenue allocation",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9974,7 +9910,7 @@
    "title": "Debts",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -9992,7 +9928,7 @@
    "title": "Existing law",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -10035,7 +9971,7 @@
    "title": "Existing offices, courts and authorities",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -10080,7 +10016,7 @@
    "title": "Succession to property, rights, liabilities and obligations",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "III",
@@ -10107,7 +10043,7 @@
    "title": "Interpretation",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "IV",
@@ -10153,7 +10089,7 @@
    "title": "Citation",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "IV",
@@ -10171,7 +10107,7 @@
    "title": "Commencement",
    "chapter": {
     "number": "VIII",
-    "title": "Federal Capital Territory, Abuja and general supplementary"
+    "title": "Federal Capital Territory, Abuja and general supplementary provisions"
    },
    "part": {
     "number": "IV",
@@ -10347,17 +10283,12 @@
    "pdf_page": 274,
    "alterations": [
     {
-     "note": "Sections 26(1)(c), 27(2)(f), 52, 94, 135, 140, 142, 149, 180, 185, 187, 194 and 290",
-     "alteration": null,
-     "year": null
-    },
-    {
      "note": "Judicial Oath in Seventh Schedule altered by the Constitution of Federal Republic of Nigeria (Third Alteration Act) 2010",
      "alteration": "Third Alteration",
      "year": 2010
     }
    ],
-   "text": "Oaths\nOaths of Allegiance\nI, .......... do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria and that I will\npreserve, protect and defend the Constitution of the Federal\nRepublic of Nigeria\nSo help me God\nOath of office of President\nI, .............. do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria; that as President\nof the Federal Republic of Nigeria, I will discharge my duties to the\nbest of my ability, faithfully and in accordance with the Constitution\nof the Federal Republic of Nigeria and the law, and always in the\ninterest of the sovereignty, integrity, solidarity, well-being and\nprosperity of the Federal Republic of Nigeria; that I will strive to\npreserve the Fundamental Objectives and Directive Principles of\nState Policy contained in the Constitution of the Federal Republic\nof Nigeria; that I will not allow my personal interest to influence\nmy official conduct or my official decisions; that I will to the best\nof my ability preserve, protect and defend the Constitution of\nthe Federal Republic of Nigeria; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria; that in all circumstances, I will do right\nto all manner of people, according to law, without fear or favour,\naffection or ill-will; that I will not directly or indirectly communicate\nor reveal to any person any matter which shall be brought under\nmy consideration or shall become known to me as President of the\nFederal Republic of Nigeria, except as may be required for the due\ndischarge of my duties as President; and that I will devote myself to\nthe service and well-being of the people of Nigeria.\nSo help me God.\nOath of office of Governor of a State\nI, ......... do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria; that as the\nGovernor of ......... State, I will discharge my duties to the best of\nmy ability, faithfully and in accordance with the Constitution of the\nFederal Republic of Nigeria and the law, and always in the interest\nof the sovereignty, integrity, solidarity, well-being and prosperity\nof the Federal Republic of Nigeria; that I will strive to preserve the\nFundamental Objectives and Directive Principles of State Policy\ncontained in the Constitution of the Federal Republic of Nigeria;\nthat I will exercise the authority vested in me as Governor so as not\nto impede or prejudice the authority lawfully vested in the President\nof the Federal Republic of Nigeria and so as not to endanger the\ncontinuance of Federal Government in Nigeria; that I will not allow\nmy personal interest to influence my official conduct or my official\ndecisions; that I will to the best of my ability preserve, protect and\ndefend the Constitution of the Federal Republic of Nigeria; that I\nwill abide by the Code of Conduct contained in the Fifth Schedule\nto the Constitution of the Federal Republic of Nigeria; that in all\ncircumstances, I will do right to all manner of people, according to\nlaw, without fear or favour, affection or ill-will; that I will not directly\nor indirectly communicate or reveal to any person any matter which\nshall be brought under my consideration or shall become known\nto me as Governor of ......... State, except as may be required for\nthe due discharge of my duties as Governor; and that I will devote\nmyself to the service and well-being of the people of Nigeria.\nSo help me God.\nOath of office of Vice-President, Deputy Governor, Minister,\nCommissioner or Special Adviser\nI, .......... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as Vice-President\nof the Federal Republic of Nigeria/Deputy Governor of ....... State/\nMinister of the Government of the Federation/Commissioner of the\nGovernment of ........ State/Special Adviser to ........, I will discharge\nmy duties to the best of my ability, faithfully and in accordance with\nthe Constitution of the Federal Republic of Nigeria and the law,\nand always in the interest of the sovereignty, integrity, solidarity,\nwell-being and prosperity of the Federal Republic of Nigeria; that\nI will strive to preserve the Fundamental Objectives and Directive\nPrinciples of State Policy contained in the Constitution of the Federal\nRepublic of Nigeria; that I will not allow my personal interest to\ninfluence my official conduct or my official decisions, that I will to\nthe best of my ability preserve, protect and defend the Constitution\nof the Federal Republic of Nigeria; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria; that in all circumstances, I will do right\nto all manner of people, according to law, without fear or favour,\naffection or ill-will; that I will not directly or indirectly communicate\nor reveal to any person any matter which shall be brought under\nmy consideration or shall become known to me as Vice-President\nof the Federal Republic of Nigeria/Deputy Governor of ..... State/\nMinister of the Government of the Federation/Commissioner of\n...... State/Special Adviser to ......... except as may be required for\nthe due discharge of my duties as Vice-President/Deputy Governor\nof ....... State/Minister/Commissioner/Special Adviser.\nSo help me God.\nOath of a member of the National Assembly or of a House of\nAssembly\nI, ..... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as a Member of\nthe Senate/House of Representatives/ ..... House of Assembly, I will\nperform my functions honestly to the best of my ability, faithfully\nand in accordance with the Constitution of the Federal Republic\nof Nigeria and the law, and the rules of the Senate/House of\nRepresentatives/ ...... House of Assembly and always in the interest\nof the sovereignty, integrity, solidarity, well-being and prosperity\nof the Federal Republic of Nigeria; that I will strive to preserve the\nFundamental Objectives and Directive Principles of State Policy\ncontained in the Constitution of the Federal Republic of Nigeria;\nand that I will preserve, protect and defend the Constitution of the\nFederal Republic of Nigeria; and that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria.\nSo help me God.\nJudicial Oath\nI, ...... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as Chief Justice\nof Nigeria/Justice of the Supreme Court/President/Justice of the\nCourt of Appeal/Chief Judge/Judge of the Federal High Court/\nPresident/Judge of the National Industrial Court/Chief Judge/\nJudge of the High Court of the Federal Capital Territory, Abuja/\nChief Judge of ...... State/Judge of the High Court of ...... State/\nGrand Kadi/Kadi of the Sharia Court of Appeal of the Federal\nCapital Territory, Abuja/ Grand Kadi/Kadi of the Sharia Court of\nAppeal of .... State/President/Judge of the Customary Court of\nAppeal of the Federal Capital Territory, Abuja/President/Judge of\nthe Customary Court of Appeal of ......... State, I will discharge my\nduties, and perform my functions honestly, to the best of my ability\nand faithfully in accordance with the Constitution of the Federal\nRepublic of Nigeria and the law; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of\nthe Federal Republic of Nigeria; that I will not allow my personal\ninterest to influence my official conduct or my official decisions; that\nI will preserve, protect and defend the Constitution of the Federal\nRepublic of Nigeria.\nSo help me God"
+   "text": "[Sections 26(1)(c), 27(2)(f), 52, 94, 135, 140, 142, 149, 180, 185, 187, 194\nand 290]\nOaths\nOaths of Allegiance\nI, .......... do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria and that I will\npreserve, protect and defend the Constitution of the Federal\nRepublic of Nigeria\nSo help me God\nOath of office of President\nI, .............. do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria; that as President\nof the Federal Republic of Nigeria, I will discharge my duties to the\nbest of my ability, faithfully and in accordance with the Constitution\nof the Federal Republic of Nigeria and the law, and always in the\ninterest of the sovereignty, integrity, solidarity, well-being and\nprosperity of the Federal Republic of Nigeria; that I will strive to\npreserve the Fundamental Objectives and Directive Principles of\nState Policy contained in the Constitution of the Federal Republic\nof Nigeria; that I will not allow my personal interest to influence\nmy official conduct or my official decisions; that I will to the best\nof my ability preserve, protect and defend the Constitution of\nthe Federal Republic of Nigeria; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria; that in all circumstances, I will do right\nto all manner of people, according to law, without fear or favour,\naffection or ill-will; that I will not directly or indirectly communicate\nor reveal to any person any matter which shall be brought under\nmy consideration or shall become known to me as President of the\nFederal Republic of Nigeria, except as may be required for the due\ndischarge of my duties as President; and that I will devote myself to\nthe service and well-being of the people of Nigeria.\nSo help me God.\nOath of office of Governor of a State\nI, ......... do solemnly swear/affirm that I will be faithful and bear\ntrue allegiance to the Federal Republic of Nigeria; that as the\nGovernor of ......... State, I will discharge my duties to the best of\nmy ability, faithfully and in accordance with the Constitution of the\nFederal Republic of Nigeria and the law, and always in the interest\nof the sovereignty, integrity, solidarity, well-being and prosperity\nof the Federal Republic of Nigeria; that I will strive to preserve the\nFundamental Objectives and Directive Principles of State Policy\ncontained in the Constitution of the Federal Republic of Nigeria;\nthat I will exercise the authority vested in me as Governor so as not\nto impede or prejudice the authority lawfully vested in the President\nof the Federal Republic of Nigeria and so as not to endanger the\ncontinuance of Federal Government in Nigeria; that I will not allow\nmy personal interest to influence my official conduct or my official\ndecisions; that I will to the best of my ability preserve, protect and\ndefend the Constitution of the Federal Republic of Nigeria; that I\nwill abide by the Code of Conduct contained in the Fifth Schedule\nto the Constitution of the Federal Republic of Nigeria; that in all\ncircumstances, I will do right to all manner of people, according to\nlaw, without fear or favour, affection or ill-will; that I will not directly\nor indirectly communicate or reveal to any person any matter which\nshall be brought under my consideration or shall become known\nto me as Governor of ......... State, except as may be required for\nthe due discharge of my duties as Governor; and that I will devote\nmyself to the service and well-being of the people of Nigeria.\nSo help me God.\nOath of office of Vice-President, Deputy Governor, Minister,\nCommissioner or Special Adviser\nI, .......... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as Vice-President\nof the Federal Republic of Nigeria/Deputy Governor of ....... State/\nMinister of the Government of the Federation/Commissioner of the\nGovernment of ........ State/Special Adviser to ........, I will discharge\nmy duties to the best of my ability, faithfully and in accordance with\nthe Constitution of the Federal Republic of Nigeria and the law,\nand always in the interest of the sovereignty, integrity, solidarity,\nwell-being and prosperity of the Federal Republic of Nigeria; that\nI will strive to preserve the Fundamental Objectives and Directive\nPrinciples of State Policy contained in the Constitution of the Federal\nRepublic of Nigeria; that I will not allow my personal interest to\ninfluence my official conduct or my official decisions, that I will to\nthe best of my ability preserve, protect and defend the Constitution\nof the Federal Republic of Nigeria; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria; that in all circumstances, I will do right\nto all manner of people, according to law, without fear or favour,\naffection or ill-will; that I will not directly or indirectly communicate\nor reveal to any person any matter which shall be brought under\nmy consideration or shall become known to me as Vice-President\nof the Federal Republic of Nigeria/Deputy Governor of ..... State/\nMinister of the Government of the Federation/Commissioner of\n...... State/Special Adviser to ......... except as may be required for\nthe due discharge of my duties as Vice-President/Deputy Governor\nof ....... State/Minister/Commissioner/Special Adviser.\nSo help me God.\nOath of a member of the National Assembly or of a House of\nAssembly\nI, ..... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as a Member of\nthe Senate/House of Representatives/ ..... House of Assembly, I will\nperform my functions honestly to the best of my ability, faithfully\nand in accordance with the Constitution of the Federal Republic\nof Nigeria and the law, and the rules of the Senate/House of\nRepresentatives/ ...... House of Assembly and always in the interest\nof the sovereignty, integrity, solidarity, well-being and prosperity\nof the Federal Republic of Nigeria; that I will strive to preserve the\nFundamental Objectives and Directive Principles of State Policy\ncontained in the Constitution of the Federal Republic of Nigeria;\nand that I will preserve, protect and defend the Constitution of the\nFederal Republic of Nigeria; and that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of the\nFederal Republic of Nigeria.\nSo help me God.\nJudicial Oath\nI, ...... do solemnly swear/affirm that I will be faithful and bear true\nallegiance to the Federal Republic of Nigeria; that as Chief Justice\nof Nigeria/Justice of the Supreme Court/President/Justice of the\nCourt of Appeal/Chief Judge/Judge of the Federal High Court/\nPresident/Judge of the National Industrial Court/Chief Judge/\nJudge of the High Court of the Federal Capital Territory, Abuja/\nChief Judge of ...... State/Judge of the High Court of ...... State/\nGrand Kadi/Kadi of the Sharia Court of Appeal of the Federal\nCapital Territory, Abuja/ Grand Kadi/Kadi of the Sharia Court of\nAppeal of .... State/President/Judge of the Customary Court of\nAppeal of the Federal Capital Territory, Abuja/President/Judge of\nthe Customary Court of Appeal of ......... State, I will discharge my\nduties, and perform my functions honestly, to the best of my ability\nand faithfully in accordance with the Constitution of the Federal\nRepublic of Nigeria and the law; that I will abide by the Code of\nConduct contained in the Fifth Schedule to the Constitution of\nthe Federal Republic of Nigeria; that I will not allow my personal\ninterest to influence my official conduct or my official decisions; that\nI will preserve, protect and defend the Constitution of the Federal\nRepublic of Nigeria.\nSo help me God"
   }
  ]
 }
