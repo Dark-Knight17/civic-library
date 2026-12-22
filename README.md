@@ -59,3 +59,8 @@ pdftotext -layout raw/constitution.pdf raw/c_layout.txt
 python tools/parse_constitution.py raw/c.txt raw/c_layout.txt raw/constitution.pdf data/constitution.json
 python tools/check_constitution.py raw/c.txt data/constitution.json
 ```
+
+## Deploy
+
+`node scripts/deploy.mjs` runs the tests, builds `dist/` and deploys the site and the Worker. It needs
+Wrangler, logged in. In WebStorm, the "Deploy" run configuration does the same after pushing `main`.
