@@ -11,7 +11,8 @@ GEMINI_BACKUP_MODEL = "gemini-3.1-flash-lite"
 ALLOWED_ORIGINS = "https://civic-library.pages.dev,https://legal-aid-finder.pages.dev,http://localhost:8090,http://localhost:8091"
 MAX_TOKENS = "4096"
 MAX_BODY_BYTES = "131072"
-DAILY_LIMIT = "450"
+# The two models' free quotas together are 1,000 a day. Both sites share this.
+DAILY_LIMIT = "900"
 SITE_ORIGIN = "https://civic-library.pages.dev"
 
 [[ratelimits]]
@@ -19,7 +20,8 @@ name = "VISITOR_LIMITER"
 namespace_id = "1001"
 
 [ratelimits.simple]
-limit = 20
+# One question can take ten requests.
+limit = 60
 period = 60
 
 [[ratelimits]]
