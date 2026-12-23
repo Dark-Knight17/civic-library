@@ -131,6 +131,11 @@ export class GeminiProxy {
   static NEUTRAL_SIGNATURE = "skip_thought_signature_validator";
 
   /**
+   * The runtime's tool that draws tables and choices in the chat.
+   */
+  static WIDGET_TOOL = "render_cruse";
+
+  /**
    * The message when the site's or Google's allowance is used up.
    */
   static LIMIT_MESSAGE = "Today's free allowance on this site is used up. To keep going, add your own key in ⚙ AI model settings.";
@@ -477,6 +482,14 @@ export class GeminiProxy {
       payload.tools = incoming.tools;
       if (incoming.tool_choice !== undefined) {
         payload.tool_choice = incoming.tool_choice;
+      }
+      // An agent's first step must look something up. Left to choose, the model sometimes answers
+      // from memory, with quotes, offices and phone numbers it made up. Drawing a widget is not
+      // looking something up, so that tool waits for the next step.
+      const lookups = incoming.tools.filter((tool) => tool?.function?.name !== GeminiProxy.WIDGET_TOOL);
+      if (incoming.messages.at(-1)?.role === "user" && lookups.length) {
+        payload.tools = lookups;
+        payload.tool_choice = "required";
       }
     }
     return payload;
