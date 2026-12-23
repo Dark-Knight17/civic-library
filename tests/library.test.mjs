@@ -112,11 +112,11 @@ function models(script) {
     if (step.fail) {
       throw new Error("network");
     }
-    return new Response(model, { status: step.status });
+    return new Response(step.status === 200 ? `${model}${step.cut ? "" : ' "finish_reason":"stop"'}` : model, { status: step.status });
   };
   const run = async () => {
     const response = await GeminiProxy.firstReply(["main", "backup"], ask, 30);
-    return [response.status, await response.text(), asked.join(" ")];
+    return [response.status, (await response.text()).split(" ")[0], asked.join(" ")];
   };
   return run();
 }
@@ -205,4 +205,16 @@ test("lettered paragraphs start new lines without changing a word of the law", (
   const time = library.getSection("35", "5").text;
   assert.deepEqual(App.lines(time).filter((p) => p.item).map((p) => p.text.slice(0, 3)), ["(a)", "(b)"]);
   assert.equal(App.lines("as in paragraph (a) of this subsection and paragraph (b) of it").length, 1);
+});
+
+test("a reply that breaks off is asked for again, and never passed on when a whole one exists", async () => {
+  GeminiProxy.LAST_TRY_DELAY_MS = 0;
+  assert.deepEqual(await models({ main: [{ status: 200, cut: true }], backup: [{ status: 200 }] }), [200, "backup", "main backup*"]);
+  assert.deepEqual(await models({ main: [{ status: 200, cut: true }, { status: 200 }], backup: [{ status: 503 }] }), [200, "main", "main backup* main"]);
+  assert.equal(GeminiProxy.isComplete('data: {"choices":[{"delta":{"content":"call 0800 or"},"finish_reason":null}]}'), false);
+});
+
+test("an answer that ends mid-sentence is noticed even when the model says it finished", () => {
+  assert.equal(AnswerNotice.isCut("stop", "call toll-free on 0800 647 2428 or"), true);
+  assert.equal(AnswerNotice.isCut("stop", "Call 0803 532 0951"), false);
 });
