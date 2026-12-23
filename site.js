@@ -432,7 +432,7 @@ export class AnswerNotice {
   }
 
   /**
-   * Tell whether an answer stopped early: the model said so, or the text ends inside a quote.
+   * Tell whether an answer stopped early: the model said so, or the text ends inside a quote or a sentence.
    *
    * :param finishReason: The finish reason of the last model reply.
    * :param text: The answer's text.
@@ -440,7 +440,9 @@ export class AnswerNotice {
    */
   static isCut(finishReason, text) {
     const quotes = (text.match(/["“”]/g) || []).length;
-    return !AnswerNotice.COMPLETE.has(finishReason) || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text));
+    return !AnswerNotice.COMPLETE.has(finishReason)
+      || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text))
+      || /(?:[,;:]|\s(?:or|and|the|an?|to|of|on|at|in|for|with|by|call))\s*$/i.test(text);
   }
 
   /**
