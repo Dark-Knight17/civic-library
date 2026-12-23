@@ -830,8 +830,15 @@ export class App {
     this.contents.hidden = true;
     this.reader.hidden = false;
     document.body.classList.add("reading");
-    const offset = place.getBoundingClientRect().top - this.page.getBoundingClientRect().top + this.page.scrollTop;
-    this.page.scrollTop = place.classList.contains("cited") ? Math.max(0, offset - 70) : 0;
+    const go = () => {
+      const offset = place.getBoundingClientRect().top - this.page.getBoundingClientRect().top + this.page.scrollTop;
+      this.page.scrollTop = place.classList.contains("cited") ? Math.max(0, offset - 70) : 0;
+    };
+    go();
+    // The law's typeface loads with the first section opened, and moves the lines when it arrives.
+    if (document.fonts.status === "loading") {
+      document.fonts.ready.then(() => place.isConnected && go());
+    }
     place.focus({ preventScroll: true });
   }
 
