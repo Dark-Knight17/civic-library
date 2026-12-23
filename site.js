@@ -443,7 +443,8 @@ export class AnswerNotice {
     const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes]))} `;
     const wrong = [];
-    for (const [, quote] of text.matchAll(/["“]([^"“”]+)["”]/g)) {
+    // A section's name in quotation marks is not a quote.
+    for (const [, quote] of CitationLinks.unquoted(text).matchAll(/["“]([^"“”]+)["”]/g)) {
       // Words in square brackets are the writer's own, and "..." marks a cut.
       for (const piece of quote.split(/\.{3}|…|\[[^\]]*\]/)) {
         const words = plain(piece);
@@ -519,7 +520,9 @@ export class CitationLinks {
     const part = String.raw`\([0-9A-Za-z]{1,4}\)`;
     const cite = String.raw`(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
     const more = String.raw`(?:,\s*(?:and\s+)?|\s+(?:and|or|to)\s+)(?:${cite}|${part}|\d{1,3}[A-Z]?(?:\s*${part})*)`;
-    return new RegExp(`["“](${cite}(?:${more})*[.,;]?)["”]`, "g");
+    // The clause of a later Bill can follow, as in "Section 214(3) (Sixth Alteration Bill, 2026, clause 16)".
+    const bill = String.raw`(?:\s*\([^()"“”]*(?:Alteration|clause)[^()"“”]*\))?`;
+    return new RegExp(`["“](${cite}(?:${more})*${bill}[.,;]?)["”]`, "g");
   })();
 
   /**

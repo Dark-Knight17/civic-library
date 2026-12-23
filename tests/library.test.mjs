@@ -237,6 +237,9 @@ test("quotation marks come off a section's name, and stay on the Constitution's 
   const same = (text) => assert.equal(CitationLinks.unquoted(text), text);
   assert.equal(CitationLinks.unquoted('under "Section 28(1)". See “Section 28(2)”.'), "under Section 28(1). See Section 28(2).");
   assert.equal(CitationLinks.unquoted('"Sections 35(4) and (5)", "Section 35(7)(a)," and "Section 35 and Section 36"'), "Sections 35(4) and (5), Section 35(7)(a), and Section 35 and Section 36");
+  const named = '"Section 214(2) (Sixth Alteration Bill, 2026, clause 16)" provides: "There shall be established for each State of the Federation a State Police Service"';
+  assert.match(CitationLinks.unquoted(named), /^Section 214\(2\) \(Sixth Alteration Bill, 2026, clause 16\) provides: "There/);
+  assert.deepEqual(AnswerNotice.wrongQuotes(named, library), []);
   same('"subject to section 28(1) of this Constitution"');
   same('Section 35(4): "a reasonable time" under Section 35(5) means "one day"');
   same('"Section 35 of this Constitution applies"');
