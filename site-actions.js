@@ -27,6 +27,8 @@ class SiteActions {
     actions.register(SiteActions.scheduleAction());
     actions.register(SiteActions.changesAction());
     actions.register(SiteActions.infoAction());
+    actions.register(SiteActions.searchActsAction());
+    actions.register(SiteActions.actSectionAction());
   }
 
   /**
@@ -162,6 +164,53 @@ class SiteActions {
   static async changes(args) {
     const library = await Library.load();
     return library.listChanges(args.alteration || "");
+  }
+
+  /**
+   * Describe the search over the Acts.
+   *
+   * :return: The action definition.
+   */
+  static searchActsAction() {
+    return {
+      name: "search_acts",
+      description: "Search the Acts the library holds beside the Constitution. Now: the parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA) that protect consumers, on refunds, returns, faulty, fake or unsafe goods, bad service, prices, receipts, misleading adverts, unfair contract terms and complaints. Use it for any question about something bought or paid for. Results have citations such as 'FCCPA Section 122', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["query"],
+        properties: {
+          query: { type: "string", minLength: 2, maxLength: 200, description: "Plain words for what to find, such as 'refund for defective goods' or 'price higher than displayed'." },
+          limit: { type: "integer", minimum: 1, maximum: 12, description: "How many results to return. Default 5." },
+        },
+      },
+      execute: async (args) => (await Library.load()).searchActs(args.query, args.limit || 5),
+    };
+  }
+
+  /**
+   * Describe reading one section of an Act.
+   *
+   * :return: The action definition.
+   */
+  static actSectionAction() {
+    return {
+      name: "get_act_section",
+      description: "Read the exact text of one section of an Act, or one subsection. FCCPA sections most asked about: 122 (return goods for a full refund), 132 (three months to return faulty goods), 131 (right to good quality), 130 (bad service), 115 (displayed price), 118 (receipt), 120 (cancel a booking), 125 (misleading claims), 127 and 129 (unfair terms), 136 (injury or damage), 145 (the seller must prove), 146 (how to complain), 167 (definitions).",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["act", "section"],
+        properties: {
+          act: { type: "string", enum: ["FCCPA"], description: "Which Act." },
+          section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '122'." },
+          subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '2'." },
+        },
+      },
+      execute: async (args) => (await Library.load()).getActSection(args.act, args.section, args.subsection || ""),
+    };
   }
 
   /**

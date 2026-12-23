@@ -3,7 +3,7 @@
 // calls this site, the bridge loads it in a hidden frame on this site's origin, which has
 // no page. Only the names in the manifest's "actions.agentTools" reach a partner's agents.
 //
-// Every action here only reads the Constitution's public text, the same text anyone can
+// Every action here only reads the library's public text, the same text anyone can
 // read on the page, so each one is shared with every site.
 import { SiteActions } from "../site-actions.js";
 
@@ -28,6 +28,8 @@ class BridgeActions {
       SiteActions.scheduleAction(),
       SiteActions.changesAction(),
       SiteActions.infoAction(),
+      SiteActions.searchActsAction(),
+      SiteActions.actSectionAction(),
     ]) {
       actions.register({
         ...definition,

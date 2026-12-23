@@ -1,5 +1,5 @@
 // Stateless MCP (Model Context Protocol, Streamable HTTP 2025-11-25) endpoint for Civic Library.
-// Exposes the same five read-only tools as the page, reusing SiteActions definitions from
+// Exposes the same seven read-only tools as the page, reusing SiteActions definitions from
 // site-actions.js, schema validation from runtime/actions.js, and Library from js/library.js
 // loaded from the live site's data/*.json (cached in memory per Worker isolate).
 
@@ -8,7 +8,7 @@ import { SiteActions } from "../../site-actions.js";
 import { cloneData, validateData } from "../../runtime/actions.js";
 
 /**
- * Stateless Model Context Protocol handler for Civic Library's five read-only tools.
+ * Stateless Model Context Protocol handler for Civic Library's seven read-only tools.
  * Holds only an in-memory cache of the loaded Library fetched from the live static site.
  */
 export class CivicMcpServer {
@@ -39,10 +39,10 @@ export class CivicMcpServer {
   /**
    * Brief grounding note returned to MCP clients on initialize.
    */
-  static INSTRUCTIONS = "Read-only tools for Nigeria's 1999 Constitution as altered to 2023, plus the Sixth Alteration (2026) clause by clause. Quote only from tool results and name the section.";
+  static INSTRUCTIONS = "Read-only tools for Nigeria's 1999 Constitution as altered to 2023, plus the Sixth Alteration (2026) clause by clause, and the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA). Quote only from tool results and name the section.";
 
   /**
-   * Fallback origin used to fetch data/constitution.json and data/changes.json.
+   * Fallback origin used to fetch data/constitution.json, data/changes.json and data/acts.json.
    */
   static DEFAULT_SITE_ORIGIN = "https://civic-library.pages.dev";
 
@@ -57,7 +57,7 @@ export class CivicMcpServer {
   static libraryCache = new Map();
 
   /**
-   * Return the five tool definitions directly from SiteActions, paired with the Library
+   * Return the seven tool definitions directly from SiteActions, paired with the Library
    * method that runs each one.
    *
    * :return: Array of { action, run } entries in the site's canonical order.
@@ -84,6 +84,14 @@ export class CivicMcpServer {
         action: SiteActions.infoAction(),
         run: (library) => library.info(),
       },
+      {
+        action: SiteActions.searchActsAction(),
+        run: (library, args) => library.searchActs(args.query, args.limit || 5),
+      },
+      {
+        action: SiteActions.actSectionAction(),
+        run: (library, args) => library.getActSection(args.act, args.section, args.subsection || ""),
+      },
     ];
   }
 
@@ -107,7 +115,7 @@ export class CivicMcpServer {
   }
 
   /**
-   * Fetch data/constitution.json and data/changes.json from the live site once per isolate
+   * Fetch data/constitution.json, data/changes.json and data/acts.json from the live site once per isolate
    * and construct a shared Library instance. Failed loads are cleared so the next call retries.
    *
    * :param siteOrigin: Base HTTPS origin serving data/*.json.
@@ -121,7 +129,8 @@ export class CivicMcpServer {
       cached = Promise.all([
         fetchImpl(`${base}/data/constitution.json`).then(Library.json),
         fetchImpl(`${base}/data/changes.json`).then(Library.json),
-      ]).then(([constitution, changes]) => new Library(constitution, changes));
+        fetchImpl(`${base}/data/acts.json`).then(Library.json),
+      ]).then((files) => new Library(...files));
       cached.catch(() => {
         CivicMcpServer.libraryCache.delete(base);
       });

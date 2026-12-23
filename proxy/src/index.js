@@ -1,5 +1,5 @@
 // Cloudflare Worker proxy that pays for Civic Library's default Gemini model calls
-// and serves the library's five read-only tools over stateless MCP (/mcp).
+// and serves the library's seven read-only tools over stateless MCP (/mcp).
 // Accepts OpenAI-compatible POST /v1/chat/completions from allowed origins without a
 // visitor key, adds the site's GEMINI_API_KEY secret, pins the model to GEMINI_MODEL (or
 // GEMINI_BACKUP_MODEL when that one is busy),
