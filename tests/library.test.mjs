@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Library } from "../js/library.js";
-import { CitationLinks, AnswerNotice } from "../site.js";
+import { CitationLinks, AnswerNotice, PartnerNumbers } from "../site.js";
+import { PhoneLinks } from "../js/phone-links.js";
 import { GeminiProxy } from "../proxy/src/index.js";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url)));
@@ -140,4 +141,33 @@ test("a refused signature is replaced, and the visitor's messages stay as they w
   assert.equal(neutral[1].tool_calls[0].extra_content.google.thought_signature, GeminiProxy.NEUTRAL_SIGNATURE);
   assert.equal(messages[1].tool_calls[0].extra_content.google.thought_signature, "x");
   assert.equal(neutral[0], messages[0]);
+});
+
+test("a phone number is trusted only when it is in Legal Aid Finder's data, read after it answers", async (t) => {
+  const asked = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    asked.push(url);
+    return new Response('{"phones": ["08059890539"], "number": "112", "minimum_wage": 70000}');
+  });
+  const trace = new EventTarget();
+  const say = (origin) => trace.dispatchEvent(Object.assign(new Event("event"), { detail: { kind: "agent_result", origin, text: "0805 000 0000" } }));
+  const partner = new PartnerNumbers({ trace });
+  say("civic-library.pages.dev");
+  assert.equal(asked.length, 0);
+  say(PartnerNumbers.HOST);
+  await partner.loading;
+  assert.equal(asked.length, 2);
+  const parts = PhoneLinks.parts("08059890539, 0805 000 0000, Section 112", partner.numbers).filter((p) => p.number);
+  assert.deepEqual(parts.map((p) => p.known), [true, false]);
+});
+
+test("the partner is named the same in the manifest, the network and the headers", () => {
+  const manifest = read("../agent-manifest.json");
+  assert.deepEqual(manifest.allowed_peers, [`https://${PartnerNumbers.HOST}`]);
+  const network = JSON.stringify(read("../civic_library.network.json"));
+  assert.ok(network.includes(`https://${PartnerNumbers.HOST}/legal_aid_finder`));
+  const headers = readFileSync(new URL("../_headers", import.meta.url), "utf8");
+  for (const rule of ["connect-src", "frame-src"]) {
+    assert.match(headers, new RegExp(`${rule} [^;]*https://${PartnerNumbers.HOST}`));
+  }
 });
