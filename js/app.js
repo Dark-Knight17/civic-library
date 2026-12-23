@@ -2,6 +2,7 @@
 // changed. The page's own search box and the assistant (site-actions.js) use the same
 // Library methods, so both give the same answers.
 import { Library, sectionNumber } from "./library.js";
+import { Act } from "./acts.js";
 
 /**
  * Runs the library page. One instance, App.page, exists per page.
@@ -32,6 +33,8 @@ export class App {
     this.changes = document.querySelector("#change-list");
     this.currency = document.querySelector("#currency-note");
     this.contents = document.querySelector("#contents");
+    // The Act that is open, or null for the Constitution.
+    this.act = null;
     this.page = document.querySelector("#book-page");
     this.title = document.title;
     // Every section and schedule in the order of the book, for Previous and Next.
@@ -64,6 +67,7 @@ export class App {
   draw() {
     this.drawCurrency();
     this.drawChapters();
+    this.drawShelf();
     this.drawChanges();
     this.wireTabs();
     this.wireBook();
@@ -141,6 +145,56 @@ export class App {
     }
     schedules.append(summary, list);
     this.chapters.append(schedules);
+  }
+
+  /**
+   * Draw the shelf, which switches between the books, and the contents of each Act.
+   */
+  drawShelf() {
+    const shelf = document.querySelector("#shelf");
+    const book = (id, name) => {
+      const a = document.createElement("a");
+      a.href = `#${id}`;
+      a.dataset.book = id;
+      a.textContent = name;
+      if (id === "contents") {
+        a.setAttribute("aria-current", "true");
+      }
+      shelf.append(a);
+    };
+    book("contents", "The Constitution");
+    for (const act of this.library.acts) {
+      book(act.id, act.shelf);
+      const box = document.createElement("div");
+      box.className = "act-contents";
+      box.dataset.book = act.id;
+      box.hidden = true;
+      const title = Object.assign(document.createElement("h2"), { textContent: act.name, tabIndex: -1 });
+      const note = Object.assign(document.createElement("p"), { className: "muted", textContent: `Cited as ${act.short}. ${act.holds}` });
+      const nav = document.createElement("nav");
+      nav.setAttribute("aria-label", "Parts and sections");
+      const parts = new Map();
+      for (const s of act.sections) {
+        if (!parts.has(s.chapter.number)) {
+          const details = document.createElement("details");
+          details.open = s.chapter.number === "XV";
+          const summary = document.createElement("summary");
+          summary.append(Object.assign(document.createElement("span"), { className: "chapter-num", textContent: `Part ${s.chapter.number}` }), Object.assign(document.createElement("span"), { textContent: s.chapter.title }));
+          const list = Object.assign(document.createElement("ol"), { className: "section-list" });
+          details.append(summary, list);
+          nav.append(details);
+          parts.set(s.chapter.number, list);
+        }
+        const item = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = act.link(s.number);
+        a.append(Object.assign(document.createElement("span"), { className: "sec-num", textContent: s.number }), s.title);
+        item.append(a);
+        parts.get(s.chapter.number).append(item);
+      }
+      box.append(title, note, nav);
+      this.contents.append(box);
+    }
   }
 
   /**
@@ -329,6 +383,7 @@ export class App {
       return;
     }
     this.showResults(this.search(this.searchInput.value), this.searchInput.value);
+    this.showActResults(this.searchInput.value);
   }
 
   /**
@@ -340,11 +395,19 @@ export class App {
     const section = this.library.getSection(number);
     this.say(section.ok ? "1 section found" : `There is no section ${number}. The Constitution ends at section ${this.library.sections.at(-1).number}.`);
     this.results.replaceChildren();
-    if (section.ok) {
+    const acts = this.library.acts.filter((act) => act.section(number));
+    if (section.ok || acts.length) {
       const list = document.createElement("ol");
-      const li = document.createElement("li");
-      li.append(Object.assign(document.createElement("a"), { href: `#s${section.section}`, textContent: `Section ${section.section}: ${section.title}` }));
-      list.append(li);
+      const add = (href, text) => {
+        const li = document.createElement("li");
+        li.append(Object.assign(document.createElement("a"), { href, textContent: text }));
+        list.append(li);
+      };
+      if (section.ok) {
+        add(`#s${section.section}`, `Section ${section.section}: ${section.title}`);
+      }
+      acts.forEach((act) => add(act.link(number), `${act.cite(`Section ${number}`)}: ${act.section(number).title}`));
+      this.say(list.children.length === 1 ? "1 section found" : `${list.children.length} sections with that number`);
       this.results.append(list);
     }
   }
@@ -369,6 +432,37 @@ export class App {
   }
 
   /**
+   * Add what the Acts say to the search results: first when the words are about something bought,
+   * and after the Constitution otherwise.
+   *
+   * :param query: The words searched for.
+   */
+  showActResults(query) {
+    const shown = [...this.results.children];
+    for (const act of this.library.acts) {
+      const found = act.search(query, shown.length ? 4 : 6);
+      if (!found.ok || !found.results.length) {
+        continue;
+      }
+      const first = Act.CONSUMER.test(query);
+      const heading = (text) => Object.assign(document.createElement("h2"), { className: "law", textContent: text });
+      const list = this.resultList(found.results, query);
+      if (!shown.length) {
+        this.say(found.results.length === 1 ? "1 match" : `The ${found.results.length} closest matches`);
+        this.results.append(heading(act.shelf), list);
+        continue;
+      }
+      this.say("The closest matches in each law");
+      if (first) {
+        this.results.prepend(heading(act.shelf), list, heading("The Constitution"));
+      } else {
+        this.results.prepend(heading("The Constitution"));
+        this.results.append(heading(act.shelf), list);
+      }
+    }
+  }
+
+  /**
    * Show search results under the search box.
    *
    * :param found: A Library search result.
@@ -385,8 +479,19 @@ export class App {
       return;
     }
     this.say(found.results.length === 1 ? "1 match" : `The ${found.results.length} closest matches`);
+    this.results.append(this.resultList(found.results, query));
+  }
+
+  /**
+   * A list of search results.
+   *
+   * :param results: The results, from the Library or an Act.
+   * :param query: The words searched for.
+   * :return: The list.
+   */
+  resultList(results, query) {
     const list = document.createElement("ol");
-    for (const r of found.results) {
+    for (const r of results) {
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = r.link;
@@ -403,7 +508,7 @@ export class App {
       li.append(snip);
       list.append(li);
     }
-    this.results.append(list);
+    return list;
   }
 
   /**
@@ -450,16 +555,36 @@ export class App {
     const wasHome = document.body.dataset.view === "home";
     this.showPage("home", hash);
     const place = hash.match(/^s(\d+[A-Za-z]?)(?:-(\d+[A-Za-z]?))?$/);
+    const act = this.library.acts.find((a) => hash === a.id || hash.startsWith(`${a.id}-`));
+    if (act) {
+      const [, number = "", subsection = ""] = hash.split("-");
+      document.querySelector("#not-found").hidden = true;
+      if (!number) {
+        this.showContents(true, act);
+      } else if (!this.showActSection(act, number.toUpperCase(), subsection)) {
+        this.showContents(true, act);
+        this.sayMissing(`The library does not hold section ${number} of this Act. Choose from the contents below.`);
+      }
+      return;
+    }
     const opened = place ? this.showSection(place[1], place[2] || "") : hash.startsWith("sch-") && this.showSchedule(hash);
     const missing = !opened && (place || hash.startsWith("sch-"));
-    const note = document.querySelector("#not-found");
-    note.hidden = !missing;
+    document.querySelector("#not-found").hidden = true;
     if (missing) {
-      note.textContent = `There is no ${place ? `section ${place[1]}` : "such schedule"} in the Constitution. Choose from the contents below.`;
+      this.sayMissing(`There is no ${place ? `section ${place[1]}` : "such schedule"} in the Constitution. Choose from the contents below.`);
     }
     if (!opened && (missing || hash === "contents" || !wasHome || !this.reader.hidden)) {
       this.showContents(hash === "contents" || Boolean(missing));
     }
+  }
+
+  /**
+   * Say above the contents that the address names something the library does not have.
+   *
+   * :param text: The words.
+   */
+  sayMissing(text) {
+    Object.assign(document.querySelector("#not-found"), { textContent: text, hidden: false });
   }
 
   /**
@@ -532,7 +657,7 @@ export class App {
     });
     // Remember where the reader came from, to go back to the same answer or result.
     document.addEventListener("click", (event) => {
-      const link = event.target.closest?.("a[href^='#s']");
+      const link = event.target.closest?.("a.cite-link, a[href^='#s'], .results a, .section-list a, .inline-list a");
       if (link && !link.closest(".book-bar, .reader")) {
         this.from = link;
       }
@@ -563,19 +688,32 @@ export class App {
   }
 
   /**
-   * Show the book's table of contents.
+   * Show a book's table of contents.
    *
    * :param focus: True to move to it, when the visitor asked for it.
+   * :param act: The Act, or null for the Constitution.
    */
-  showContents(focus) {
+  showContents(focus, act = null) {
+    this.act = act;
+    const open = act ? act.id : "contents";
+    for (const box of this.contents.querySelectorAll("div[data-book]")) {
+      box.hidden = box.dataset.book !== open;
+    }
+    for (const link of document.querySelectorAll("#shelf a")) {
+      if (link.dataset.book === open) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
     this.reader.hidden = true;
     this.contents.hidden = false;
     document.body.classList.remove("reading");
     this.turnTo("");
-    document.title = this.title;
+    document.title = act ? `${act.name} | Civic Library` : this.title;
     this.page.scrollTop = 0;
     if (focus) {
-      document.querySelector("#contents-heading").focus({ preventScroll: true });
+      this.contents.querySelector(`div[data-book="${open}"] h2`).focus({ preventScroll: true });
       if (!window.matchMedia(App.WIDE).matches) {
         document.querySelector(".book").scrollIntoView();
       }
@@ -588,7 +726,10 @@ export class App {
    * :param id: The open section's or schedule's address, such as "s35", or "" for the contents.
    */
   turnTo(id) {
-    const at = this.order.indexOf(id);
+    const order = this.act ? this.act.sections.map((s) => `${this.act.id}-${s.number}`) : this.order;
+    const name = (x) => (x.startsWith("sch-") ? this.library.schedules.find((s) => s.id === x).name
+      : this.act ? this.act.cite(`Section ${x.split("-")[1]}`) : `Section ${x.slice(1)}`);
+    const at = order.indexOf(id);
     const point = (selector, neighbour, word) => {
       const link = document.querySelector(selector);
       if (!neighbour) {
@@ -596,20 +737,48 @@ export class App {
         return;
       }
       link.href = `#${neighbour}`;
-      const name = neighbour.startsWith("sch-") ? this.library.schedules.find((x) => x.id === neighbour).name : `Section ${neighbour.slice(1)}`;
-      link.setAttribute("aria-label", `${word}: ${name}`);
+      link.setAttribute("aria-label", `${word}: ${name(neighbour)}`);
     };
-    point("#book-prev", at > 0 ? this.order[at - 1] : "", "Previous");
-    point("#book-next", at >= 0 ? this.order[at + 1] : "", "Next");
+    point("#book-prev", at > 0 ? order[at - 1] : "", "Previous");
+    point("#book-next", at >= 0 ? order[at + 1] : "", "Next");
     const contents = document.querySelector("#book-contents");
-    document.querySelector("#book-where").textContent = !id ? "" : id.startsWith("sch-")
-      ? this.library.schedules.find((x) => x.id === id).name
-      : `Section ${id.slice(1)}`;
+    // An Act's name and number are short enough to stay on one line on a phone.
+    document.querySelector("#book-where").textContent = id ? (this.act ? name(id).replace("Section ", "") : name(id)) : "";
+    contents.href = this.act ? `#${this.act.id}` : "#contents";
     if (id) {
       contents.removeAttribute("aria-current");
     } else {
       contents.setAttribute("aria-current", "true");
     }
+  }
+
+  /**
+   * Show one section of an Act in the reader.
+   *
+   * :param act: The Act.
+   * :param number: The section number.
+   * :param subsection: Optional subsection to go to.
+   * :return: True when the library holds the section.
+   */
+  showActSection(act, number, subsection = "") {
+    const section = act.section(number);
+    if (!section) {
+      return false;
+    }
+    this.act = act;
+    const where = Object.assign(document.createElement("p"), { className: "where", textContent: `${act.name}, Part ${section.chapter.number}: ${section.chapter.title}` });
+    const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
+    this.reader.replaceChildren(where, h, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
+    this.appendHistory([], act.pageUrl(section));
+    this.reader.querySelector(".sources a").textContent = "See this page in the official gazette";
+    const target = subsection && document.getElementById(`${act.id}-${section.number}-${subsection}`);
+    if (target) {
+      target.classList.add("cited");
+    }
+    this.turnTo(`${act.id}-${section.number}`);
+    document.title = `${act.cite(`Section ${section.number}`)}. ${section.title} | Civic Library`;
+    this.reveal(target || h);
+    return true;
   }
 
   /**
@@ -627,6 +796,7 @@ export class App {
     if (!facts.ok) {
       return false;
     }
+    this.act = null;
     const old = this.library.byNumber.get(facts.section);
     this.reader.replaceChildren();
     const where = document.createElement("p");
@@ -697,6 +867,7 @@ export class App {
     if (!sch) {
       return false;
     }
+    this.act = null;
     this.reader.replaceChildren();
     const h = document.createElement("h2");
     h.id = "reader-heading";
@@ -768,11 +939,12 @@ export class App {
    * :param label: The column's label, or "".
    * :param parts: The subsections, each with label and text.
    * :param faded: True to show it as replaced wording.
+   * :param address: The section's own address, when it is not the Constitution's.
    * :param section: The section number, to give each subsection an address such as #s35-4. Left out
    *   for replaced wording, so an address always means the current text.
    * :return: The column element.
    */
-  column(label, parts, { faded = false, section = "" } = {}) {
+  column(label, parts, { faded = false, section = "", address = section && `s${section}` } = {}) {
     const col = document.createElement("div");
     col.className = faded ? "col replaced" : "col";
     if (label) {
@@ -784,8 +956,8 @@ export class App {
     for (const p of parts) {
       const para = document.createElement("p");
       para.className = "provision";
-      if (p.label && section) {
-        para.id = `s${section}-${p.label.replace(/[()]/g, "")}`;
+      if (p.label && address) {
+        para.id = `${address}-${p.label.replace(/[()]/g, "")}`;
         para.tabIndex = -1;
       }
       if (p.label) {
