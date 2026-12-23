@@ -1,0 +1,186 @@
+{
+ "before": "[Section 3]\nPART I\nStates of the Federation",
+ "rows": [
+  {
+   "state": "Abia",
+   "areas": "Aba North, Aba South, Arochukwu, Bende, Ikwuano, Isiala-Ngwa North, Isiala-Ngwa South, Isuikwuato, Obi Ngwa, Ohafia, Osisioma Ngwa, Ugwunagbo, Ukwa East, Ukwa West, Umuahia North, Umuahia South, Umu-Nneochi",
+   "capital": "Umuahia"
+  },
+  {
+   "state": "Adamawa",
+   "areas": "Demsa, Fufore, Ganye, Girei, Gombi, Guyuk, Hong, Jada, Lamurde, Madagali, Maiha, Mayo-Belwa, Michika, Mubi North, Mubi South, Numan, Shelleng, Song, Toungo, Yola North, Yola South",
+   "capital": "Yola"
+  },
+  {
+   "state": "Akwa Ibom",
+   "areas": "Abak, Eastern Obolo, Eket, Esit Eket, Essien Udim, Etim Ekpo, Etinan, Ibeno, Ibesikpo Asutan, Ibiono Ibom, Ika, Ikono, Ikot Abasi, Ikot Ekpene, Ini, Itu, Mbo, Mkpat Enin, Nsit Atai, Nsit Ibom, Nsit Ubium, Obot Akara, Okobo, Onna, Oron, Oruk Anam, Udung Uko, Ukanafun, Uruan, Urue-Offong/Oruko, Uyo",
+   "capital": "Uyo"
+  },
+  {
+   "state": "Anambra",
+   "areas": "Aguata, Anambra East, Anambra West, Anaocha, Awka North, Awka South, Ayamelum, Dunukofia, Ekwusigo, Idemili North, Idemili South, Ihiala, Njikoka, Nnewi North, Nnewi South, Ogbaru, Onitsha North, Onitsha South, Orumba North, Orumba South, Oyi",
+   "capital": "Awka"
+  },
+  {
+   "state": "Bauchi",
+   "areas": "Alkaleri, Bauchi, Bogoro, Damban, Darazo, Dass, Gamawa, Ganjuwa, Giade, Itas/Gadau, Jama’are, Katagum, Kirfi, Misau, Ningi, Shira, Tafawa-Balewa, Toro, Warji, Zaki",
+   "capital": "Bauchi"
+  },
+  {
+   "state": "Bayelsa",
+   "areas": "Brass, Ekeremor, Kolokuma/Opokuma, Nembe, Ogbia, Sagbama, Southern Ijaw, Yenegoa",
+   "capital": "Yenegoa"
+  },
+  {
+   "state": "Benue",
+   "areas": "Ado, Agatu, Apa, Buruku, Gboko, Guma, Gwer East, Gwer West, Katsina-Ala, Konshisha, Kwande, Logo, Makurdi, Obi, Ogbadibo, Oju, Okpokwu, Ohimini, Oturkpo, Tarka, Ukum, Ushongo, Vandeikya",
+   "capital": "Makurdi"
+  },
+  {
+   "state": "Borno",
+   "areas": "Abadam, Askira/Uba, Bama, Bayo, Biu, Chibok, Damboa, Dikwa, Gubio, Guzamala, Gwoza, Hawul, Jere, Kaga, Kala/Balge, Konduga, Kukawa, Kwaya Kusar, Mafa, Magumeri, Maiduguri, Marte, Mobbar, Monguno, Ngala, Nganzai, Shani",
+   "capital": "Maiduguri"
+  },
+  {
+   "state": "Cross River",
+   "areas": "Abi, Akamkpa, Akpabuyo, Bakassi, Bekwara, Biase, Boki, Calabar-Municipal, Calabar South, Etung, Ikom, Obanliku, Obubra, Obudu, Odukpani, Ogoja, Yakurr, Yala",
+   "capital": "Calabar"
+  },
+  {
+   "state": "Delta",
+   "areas": "Aniocha North, Aniocha South, Bomadi, Burutu, Ethiope East, Ethiope West, Ika North East, Ika South, Isoko North, Isoko South, Ndokwa East, Ndokwa West, Okpe, Oshimili North, Oshimili South, Patani, Sapele, Udu, Ughelli North, Ughelli South, Ukwuani, Uvwie, Warri North, Warri South, Warri South West",
+   "capital": "Asaba"
+  },
+  {
+   "state": "Ebonyi",
+   "areas": "Abakaliki, Afikpo, Edda, Ebonyi, Ezza North, Ezza South, Ikwo, Ishielu, Ivo, Izzi, Ohaozara, Ohaukwu, Onicha",
+   "capital": "Abakaliki"
+  },
+  {
+   "state": "Edo",
+   "areas": "Akoko-Edo, Egor, Esan Central, Esan North East, Esan South East, Esan West, Etsako Central, Etsako East, Etsako West, Igueben, Ikpoba-Okha, Oredo, Orhionmwon, Ovia North East, Ovia South West, Owan East, Owan West, Uhunmwonde",
+   "capital": "Benin City"
+  },
+  {
+   "state": "Ekiti",
+   "areas": "Ado Ekiti, Aiyekire, Efon, Ekiti East, Ekiti South West, Ekiti West, Emure, Ido-Osi, Ijero, Ikere, Ikole, Ilejemeji, Irepodun/Ifelodun, Ise/Orun, Moba, Oye",
+   "capital": "Ado Ekiti"
+  },
+  {
+   "state": "Enugu",
+   "areas": "Aninri, Awgu, Enugu East, Enugu North, Enugu South, Ezeagu, Igbo-Etiti, Igbo-Eze North, Igbo-Eze South, Isi-Uzo, Nkanu East, Nkanu West, Nsukka, Oji-River, Udenu, Udi, Uzo-Uwani",
+   "capital": "Enugu"
+  },
+  {
+   "state": "Gombe",
+   "areas": "Akko, Balanga, Billiri, Dukku, Funakaye, Gombe, Kaltungo, Kwami, Nafada, Shomgom, Yamaltu/Deba",
+   "capital": "Gombe"
+  },
+  {
+   "state": "Imo",
+   "areas": "Aboh-Mbaise, Ahiazu-Mbaise, Ehime-Mbano, Ezinihitte, Ideato North, Ideato South, Ihitte/Uboma, Ikeduru, Isiala Mbano, Isu, Mbaitoli, Ngor-Okpala, Njaba, Nwangele, Nkwerre, Obowo, Oguta, Ohaji/Egbema, Okigwe, Orlu, Orsu, Oru East, Oru West, Owerri-Municipal, Owerri North, Owerri West, Onuimo",
+   "capital": "Owerri"
+  },
+  {
+   "state": "Jigawa",
+   "areas": "Auyo, Babura, Birnin Kudu, Biriniwa, Buji, Dutse, Gagarawa, Garki, Gumel, Guri, Gwaram, Gwiwa, Hadejia, Jahun, Kafin Hausa, Kaugama, Kazaure, Kiri Kasamma, Kiyawa, Maigatari, Malam Madori, Miga, Ringim, Roni, Sule-Tankarkar, Taura, Yankwashi",
+   "capital": "Dutse"
+  },
+  {
+   "state": "Kaduna",
+   "areas": "Birnin-Gwari, Chikun, Giwa, Igabi, Ikara, Jaba, Jema’a, Kachia, Kaduna North, Kaduna South, Kagarko, Kajuru, Kaura, Kauru, Kubau, Kudan, Lere, Markafi, Sabon-Gari, Sanga, Soba, Zango-Kataf, Zaria",
+   "capital": "Kaduna"
+  },
+  {
+   "state": "Kano",
+   "areas": "Ajingi, Albasu, Bagwai, Bebeji, Bichi, Bunkure, Dala, Dambatta, Dawakin Kudu, Dawakin Tofa, Doguwa, Fagge, Gabasawa, Garko, Garum Mallam, Gaya, Gezawa, Gwale, Gwarzo, Kabo, Kano Municipal, Karaye, Kibiya, Kiru, Kumbotso, Ghari, Kura, Madobi, Makoda, Minjibir, Nasarawa, Rano, Rimin Gado, Rogo, Shanono, Sumaila, Takai, Tarauni, Tofa, Tsanyawa, Tudun Wada, Ungogo, Warawa, Wudil",
+   "capital": "Kano"
+  },
+  {
+   "state": "Katsina",
+   "areas": "Bakori, Batagarawa, Batsari, Baure, Bindawa, Charanchi, Dandume, Danja, Dan Musa, Daura, Dutsi, Dutsin-Ma, Faskari, Funtua, Ingawa, Jibia, Kafur, Kaita, Kankara, Kankia, Katsina, Kurfi, Kusada, Mai’Adua, Malumfashi, Mani, Mashi, Matazu, Musawa, Rimi, Sabuwa, Safana, Sandamu, Zango",
+   "capital": "Katsina"
+  },
+  {
+   "state": "Kebbi",
+   "areas": "Aleiro, Arewa-Dandi, Argungu, Augie, Bagudo, Birnin Kebbi, Bunza, Dandi, Fakai, Gwandu, Jega, Kalgo, Koko/Besse, Maiyama, Ngaski, Sakaba, Shanga, Suru, Wasagu/Danko, Yauri, Zuru",
+   "capital": "Birnin Kebbi"
+  },
+  {
+   "state": "Kogi",
+   "areas": "Adavi, Ajaokuta, Ankpa, Bassa, Dekina, Ibaji, Idah, Igalamela-Odolu, Ijumu, Kabba/Bunu, Kogi, Lokoja, Mopa-Muro, Ofu, Ogori/Magongo, Okehi, Okene, Olamabolo, Omala, Yagba East, Yagba West",
+   "capital": "Lokoja"
+  },
+  {
+   "state": "Kwara",
+   "areas": "Asa, Baruten, Edu, Ekiti, Ifelodun, Ilorin East, Ilorin South, Ilorin West, Irepodun, Isin, Kaiama, Moro, Offa, Oke-Ero, Oyun, Pategi",
+   "capital": "Ilorin"
+  },
+  {
+   "state": "Lagos",
+   "areas": "Agege, Ajeromi-Ifelodun, Alimosho, Amuwo-Odofin, Apapa, Badagry, Epe, Eti-osa, Ibeju/Lekki, Ifako-Ijaye, Ikeja, Ikorodu, Kosofe, Lagos Island, Lagos Mainland, Mushin, Ojo, Oshodi-Isolo, Shomolu, Surulere",
+   "capital": "Ikeja"
+  },
+  {
+   "state": "Nasarawa",
+   "areas": "Akwanga, Awe, Doma, Karu, Keana, Keffi, Kokona, Lafia, Nasarawa, Nasarawa-Eggon, Obi, Toto, Wamba",
+   "capital": "Lafia"
+  },
+  {
+   "state": "Niger",
+   "areas": "Agaie, Agwara, Bida, Borgu, Bosso, Chanchaga, Edati, Gbako, Gurara, Katcha, Kontagora, Lapai, Lavun, Magama, Mariga, Mashegu, Mokwa, Muya, Paikoro, Rafi, Rijau, Shiroro, Suleja, Tafa, Wushishi",
+   "capital": "Minna"
+  },
+  {
+   "state": "Ogun",
+   "areas": "Abeokuta North, Abeokuta South, Ado-Odo/Ota, Yewa North, Yewa South, Ewekoro, Ifo, Ijebu East, Ijebu North, Ijebu North East, Ijebu Ode, Ikenne, Imeko-Afon, Ipokia, Obafemi-Owode, Ogun Waterside, Odeda, Odogbolu, Remo North, Shagamu",
+   "capital": "Abeokuta"
+  },
+  {
+   "state": "Ondo",
+   "areas": "Akoko North East, Akoko North West, Akoko South East, Akoko South West, Akure North, Akure South, Ese-Odo, Idanre, Ifedore, Ilaje, Ile-Oluji-Okeigbo, Irele, Odigbo, Okitipupa, Ondo East, Ondo West, Ose, Owo",
+   "capital": "Akure"
+  },
+  {
+   "state": "Osun",
+   "areas": "Aiyedade, Aiyedire, Atakumosa East, Atakumosa West, Boluwaduro, Boripe, Ede North, Ede South, Egbedore, Ejigbo, Ife Central, Ife East, Ife North, Ife South, Ifedayo, Ifelodun, Ila, Ilesha East, Ilesha West, Irepodun, Irewole, Isokan, Iwo, Obokun, Odo-Otin, Ola-Oluwa, Olorunda, Oriade, Orolu, Osogbo",
+   "capital": "Osogbo"
+  },
+  {
+   "state": "Oyo",
+   "areas": "Afijio, Akinyele, Atiba, Atisbo, Egbeda, Ibadan Central, Ibadan North, Ibadan North West, Ibadan South East, Ibadan South West, Ibarapa Central, Ibarapa East, Ibarapa North, Ido, Irepo, Iseyin, Itesiwaju, Iwajowa, Kajola, Lagelu, Ogbomosho North, Ogbmosho South, Ogo Oluwa, Olorunsogo, Oluyole, Ona-Ara, Orelope, Ori Ire, Oyo East, Oyo West, Saki East, Saki West, Surulere",
+   "capital": "Ibadan"
+  },
+  {
+   "state": "Plateau",
+   "areas": "Barikin Ladi, Bassa, Bokkos, Jos East, Jos North, Jos South, Kanam, Kanke, Langtang North, Langtang South, Mangu, Mikang, Pankshin, Qua’an Pan, Riyom, Shendam, Wase",
+   "capital": "Jos"
+  },
+  {
+   "state": "Rivers",
+   "areas": "Abua/Odual, Ahoada East, Ahoada West, Akuku Toru, Andoni, Asari-Toru, Bonny, Degema, Emohua, Eleme, Etche, Gokana, Ikwerre, Khana, Obio/Akpor, Ogba/Egbema/Ndoni, Ogu/Bolo, Okrika, Omumma, Opobo/Nkoro, Oyigbo, Port-Harcourt, Tai",
+   "capital": "Port Harcourt"
+  },
+  {
+   "state": "Sokoto",
+   "areas": "Binji, Bodinga, Dange-shuni, Gada, Goronyo, Gudu, Gwadabawa, Illela, Isa, Kware, Kebbe, Rabah, Sabon Birni, Shagari, Silame, Sokoto North, Sokoto South, Tambuwal, Tangaza, Tureta, Wamakko, Wurno, Yabo",
+   "capital": "Sokoto"
+  },
+  {
+   "state": "Taraba",
+   "areas": "Ardo-Kola, Bali, Donga, Gashaka, Gassol, Ibi, Jalingo, Karim-Lamido, Kurmi, Lau, Sardauna, Takum, Ussa, Wukari, Yorro, Zing",
+   "capital": "Jalingo"
+  },
+  {
+   "state": "Yobe",
+   "areas": "Bade, Bursari, Damaturu, Fika, Fune, Geidam, Gujba, Gulani, Jakusko, Karasuwa, Karawa, Machina, Nangere, Nguru, Potiskum, Tarmua, Yunusari, Yusufari",
+   "capital": "Damaturu"
+  },
+  {
+   "state": "Zamfara",
+   "areas": "Anka, Bakura, Birnin Magaji, Bukkuyum, Bungudu, Gummi, Gusau, Kaura Namoda, Maradun, Maru, Shinkafi, Talata Mafara, Tsafe, Zurmi",
+   "capital": "Gusau"
+  }
+ ],
+ "after": "PART II\n1. Definition of Area Councils of Federal Capital Territory,\nAbuja\n[Sections 3 and 297]\nThe definition of the boundaries of the Federal Capital Territory,\nAbuja referred to under Chapters I and VIII of this Constitution is\nas follows -\nStarting from the village called Izom on 7° E Longitude and 9° 15’\nLatitude, project a straight line westward to a point just north of Lehu\non the Kemi River; then project a line along 6° 47½’ E southward\npassing close to the villages called Semasu, Zui and Bassa down\nto a place a little west of Abaji town; thence project a line along\nparallel 8° 27½’ N Latitude to Ahinza village 7° 6’E (on Kanama\nRiver); thence a straight line to Buga Village on 8 ° 30 ‘N Latitude\nand 7 ° 20’E Longitude; thence draw a line northwards joining the\nvillages of Odu, Karshi and Karu. From Karu the line shall proceed\nalong the boundary between the Niger and Nasarawa States as far\nas Kawu; thence the line shall proceed along the boundary between\nKaduna and Niger States up to a point just north of Bwari village;\nthence the line goes straight to Zuba village and thence straight to\nIzom.\n2. Federal Capital Territory, Abuja\nArea Councils\nArea Council\nHeadquarters\nAbaji\nAbaji\nAbuja Municipal\nGarki\nBwari\nBwari\nGwagwalada\nGwagwalada\nKuje\nKuje\nKwali\nKwali"
+}
