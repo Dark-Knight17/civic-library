@@ -3,6 +3,7 @@
 // The page needs the mount markup from assistant-section.html.
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
+import { PhoneLinks } from "./js/phone-links.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -15,7 +16,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask me what Nigeria's Constitution says about your rights, how government works, or what has changed. I answer from the text and name the section, so you can check it. I'm not a lawyer.";
+  static GREETING = "Ask me what Nigeria's Constitution says about your rights, how government works, or what has changed. I answer from the text and name the section, so you can check it. I can also find free legal help in your state. I'm not a lawyer.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -55,6 +56,8 @@ export class AssistantMount {
       AnswerNotice.watch(booted.engine);
       AssistantMount.renameUnsaved();
       CitationLinks.watch(document.querySelector("#agent-app"));
+      const partner = new PartnerNumbers(booted.engine);
+      PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => partner.loading);
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -518,6 +521,53 @@ export class CitationLinks {
       }
       fragment.append(node.nodeValue.slice(end));
       node.replaceWith(fragment);
+    }
+  }
+}
+
+/**
+ * Reads Legal Aid Finder's own list of phone numbers once its assistant has answered, so that
+ * PhoneLinks can mark a number that either assistant got wrong. Nothing is read before the
+ * visitor has agreed to contact that site.
+ */
+export class PartnerNumbers {
+  /**
+   * The partner's host, as the runtime's trace names it, and its public data files.
+   */
+  static HOST = "legal-aid-finder.pages.dev";
+  static FILES = ["data/directory.json", "data/providers.json"];
+
+  /**
+   * Wait for the partner's first answer.
+   *
+   * :param engine: The runtime's engine, whose trace reports each agent's reply.
+   */
+  constructor(engine) {
+    this.numbers = new Set();
+    this.loading = null;
+    engine.trace?.addEventListener?.("event", (event) => {
+      if (!this.loading && event.detail.kind === "agent_result" && event.detail.origin === PartnerNumbers.HOST) {
+        this.loading = this.load();
+      }
+    });
+  }
+
+  /**
+   * Read the numbers. When a file cannot be read, its numbers stay marked as unchecked.
+   */
+  async load() {
+    try {
+      const files = await Promise.all(PartnerNumbers.FILES.map(async (file) => {
+        const response = await fetch(`https://${PartnerNumbers.HOST}/${file}`);
+        return response.text();
+      }));
+      // Every whole number in the files' quotes is a phone number: "08059890539", "6472", "112".
+      for (const match of files.join("\n").matchAll(/"(\d{3,11})"/g)) {
+        this.numbers.add(match[1]);
+      }
+    } catch (error) {
+      console.warn("Could not read Legal Aid Finder's numbers", error);
+      this.loading = null;
     }
   }
 }
