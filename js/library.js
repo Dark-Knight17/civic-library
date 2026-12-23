@@ -3,6 +3,8 @@
 // (js/app.js), the assistant's actions (site-actions.js) and other sites' calls
 // (bridge/bridge-actions.js) all use this one module and give the same answers.
 
+import { Act } from "./acts.js";
+
 /**
  * Words that carry no meaning for search.
  */
@@ -89,6 +91,28 @@ const PLAIN_WORDS = {
   change: ["alteration", "alter"],
   rights: ["right", "fundamental"],
   right: ["right", "fundamental"],
+  refund: ["refund", "return"],
+  fake: ["mislead", "false", "deceptive", "defective"],
+  faulty: ["defective", "defect", "quality"],
+  broken: ["defective", "defect", "failed"],
+  damag: ["defective", "defect", "damage"],
+  expir: ["unsafe", "hazard", "defective"],
+  receipt: ["record", "transaction"],
+  shop: ["supplier"],
+  seller: ["supplier"],
+  sold: ["supplied", "supplier"],
+  bought: ["purchase", "delivery"],
+  buy: ["purchase"],
+  overcharge: ["price", "displayed", "higher"],
+  overcharg: ["price", "displayed", "higher"],
+  advert: ["advertisement", "representation", "mislead"],
+  warranty: ["warranty", "guarantee"],
+  guarantee: ["guarantee", "warranty"],
+  complain: ["complaint", "enforce"],
+  prove: ["proof", "onus"],
+  prov: ["proof", "onus"],
+  service: ["services"],
+  price: ["prices"],
 };
 
 /**
@@ -167,6 +191,7 @@ export class Library {
    */
   static CONSTITUTION_URL = new URL("../data/constitution.json", import.meta.url).href;
   static CHANGES_URL = new URL("../data/changes.json", import.meta.url).href;
+  static ACTS_URL = new URL("../data/acts.json", import.meta.url).href;
 
   /**
    * The one loading promise, so the page, the actions and the bridge share one copy.
@@ -183,7 +208,8 @@ export class Library {
       Library.loading = Promise.all([
         fetch(Library.CONSTITUTION_URL).then(Library.json),
         fetch(Library.CHANGES_URL).then(Library.json),
-      ]).then(([constitution, changes]) => new Library(constitution, changes));
+        fetch(Library.ACTS_URL).then(Library.json),
+      ]).then((files) => new Library(...files));
       // A failed load may be tried again later, such as after the network comes back.
       Library.loading.catch(() => {
         Library.loading = null;
@@ -210,8 +236,10 @@ export class Library {
    *
    * :param constitution: The parsed data/constitution.json.
    * :param changes: The parsed data/changes.json.
+   * :param acts: The parsed data/acts.json.
    */
-  constructor(constitution, changes) {
+  constructor(constitution, changes, acts = {}) {
+    this.acts = (acts.acts || []).map((data) => new Act(data));
     this.source = constitution.source;
     this.sections = constitution.sections;
     this.schedules = constitution.schedules;
@@ -704,6 +732,41 @@ export class Library {
   }
 
   /**
+   * Find one of the Acts.
+   *
+   * :param id: Its id or short name, such as "fccpa" or "FCCPA".
+   * :return: The Act, or undefined.
+   */
+  act(id) {
+    return this.acts.find((a) => a.id === String(id).toLowerCase());
+  }
+
+  /**
+   * Search every Act.
+   *
+   * :param query: The question or keywords.
+   * :param limit: How many results to return from each.
+   * :return: {ok, laws}, each law with its results, or {ok: false, reason}.
+   */
+  searchActs(query, limit = 5) {
+    const laws = this.acts.map((a) => a.search(query, limit));
+    return laws.every((l) => l.ok) ? { ok: true, laws: laws.map(({ law, results }) => ({ law, results })) } : laws.find((l) => !l.ok);
+  }
+
+  /**
+   * Read a section of an Act.
+   *
+   * :param id: The Act's id or short name.
+   * :param number: The section number.
+   * :param subsection: Optional subsection.
+   * :return: The section, or {ok: false, reason}.
+   */
+  getActSection(id, number, subsection = "") {
+    const act = this.act(id);
+    return act ? act.getSection(number, subsection) : { ok: false, reason: `The library does not hold that Act. It holds: ${this.acts.map((a) => a.name).join(", ")}.` };
+  }
+
+  /**
    * Facts about the library itself: what it holds, how current it is, and its limits.
    *
    * :return: The facts.
@@ -712,19 +775,20 @@ export class Library {
     return {
       ok: true,
       holds: "The full text of the Constitution of the Federal Republic of Nigeria, 1999: 320 sections in eight chapters and seven schedules, with notes on which Alteration Act changed each provision.",
+      also_holds: this.acts.map((a) => ({ law: a.name, cited_as: a.short, holds: a.holds, edition: a.source.edition, source_copy: a.source.url })),
       edition: this.source.edition,
       publisher: this.source.publisher,
       text_current_to: "The main text is current to the Fifth Alteration (2023). Later changes are included clause by clause, next to each provision they change, with how sure the library is of their wording.",
       later_changes: this.changes.map(Library.changeSummary),
       source_copy: this.source.copy_url,
       does_not_hold: [
-        "Acts of the National Assembly other than the Constitution, such as the Police Act or the Electoral Act",
+        "Other Acts of the National Assembly, such as the Police Act or the Electoral Act",
         "State laws and bye-laws",
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
       ],
       who_can_help: "Legal Aid Finder lists free legal help in every state: https://legal-aid-finder.pages.dev/",
-      not_legal_advice: "The library explains what the Constitution says. It is not a lawyer and gives no legal advice for a person's own case.",
+      not_legal_advice: "The library explains what the law says. It is not a lawyer and gives no legal advice for a person's own case.",
     };
   }
 
