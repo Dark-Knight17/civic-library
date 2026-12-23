@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { App } from "../js/app.js";
 import { Library } from "../js/library.js";
 import { CitationLinks, AnswerNotice, PartnerNumbers } from "../site.js";
 import { PhoneLinks } from "../js/phone-links.js";
@@ -189,4 +190,19 @@ test("an agent's first step must look something up, and later steps may answer",
   assert.equal(body("tool").tool_choice, "auto");
   assert.equal(body("tool").tools.length, 2);
   assert.equal(body("user", [tool("render_cruse")]).tool_choice, "auto");
+});
+
+test("lettered paragraphs start new lines without changing a word of the law", () => {
+  let split = 0;
+  for (const section of library.sections) {
+    for (const part of section.subsections.length ? section.subsections : [{ text: section.text }]) {
+      const pieces = App.lines(part.text);
+      assert.equal(pieces.map((p) => p.text).join(""), part.text);
+      split += pieces.length > 1 ? 1 : 0;
+    }
+  }
+  assert.ok(split > 100, `only ${split} provisions were split`);
+  const time = library.getSection("35", "5").text;
+  assert.deepEqual(App.lines(time).filter((p) => p.item).map((p) => p.text.slice(0, 3)), ["(a)", "(b)"]);
+  assert.equal(App.lines("as in paragraph (a) of this subsection and paragraph (b) of it").length, 1);
 });
