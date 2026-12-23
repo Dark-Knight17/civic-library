@@ -22,6 +22,48 @@
     <link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <!-- Fetched at once instead of one after another, the assistant's own files last. tests/preload.test.mjs keeps the list right. -->
+    <link rel="preload" href="data/constitution.json" as="fetch" crossorigin>
+    <link rel="preload" href="data/changes.json" as="fetch" crossorigin>
+    <link rel="preload" href="data/acts.json" as="fetch" crossorigin>
+    <link rel="modulepreload" href="runtime/index.js" fetchpriority="low">
+    <link rel="modulepreload" href="site-actions.js" fetchpriority="low">
+    <link rel="modulepreload" href="js/library.js">
+    <link rel="modulepreload" href="js/acts.js">
+    <link rel="modulepreload" href="js/phone-links.js">
+    <link rel="modulepreload" href="js/chat-manners.js">
+    <link rel="modulepreload" href="js/agent-steps.js">
+    <link rel="modulepreload" href="runtime/engine.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/trace.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/ui.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/kernel.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/hocon.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/actions.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/byok.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/openrouter-connect.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/otari-connect.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/llm.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/sandbox.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/remote.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/runner.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/mcp.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/model.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/cruse.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/execution-stream.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/turn-control.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/action-transport.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/web-crypto.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/cruse-render.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/turn-status.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/in-use-line.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/enter-key.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/trusted-types.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/generated/graph.gen.mjs" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/generated/validation.gen.mjs" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/provider-error.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/provider-http-error.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/form-actions.js" fetchpriority="low">
+    <link rel="modulepreload" href="runtime/discovered-actions.js" fetchpriority="low">
     <noscript><style>.desk, .book { display: none; }</style></noscript>
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
@@ -31,7 +73,7 @@
     <header class="site-head">
       <p class="name"><a class="brand" href="#">Civic Library</a> <span class="tagline">Nigeria's Constitution and consumer law, explained</span></p>
       <nav aria-label="Main">
-        <a href="#" data-view="home">Ask and read</a>
+        <a href="#" data-view="home" aria-current="page">Ask and read</a>
         <a href="#changes" data-view="changes">What changed</a>
         <a href="#about" data-view="about">About</a>
       </nav>
@@ -48,11 +90,11 @@
           </div>
 
           <div id="assistant" class="panel assistant" role="tabpanel" aria-labelledby="tab-ask">
-            <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use "Search the text" instead.</p>
-            <div id="agent-app">
+            <p id="assistant-status" class="quiet" role="status">Getting the assistant ready.</p>
+            <div id="agent-app" class="ns-composed-app">
               <div data-ns-slot="header"></div>
               <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="chat"><p class="loading"><span class="spinner" aria-hidden="true"></span><span id="chat-loading">Getting the assistant ready</span></p></div>
               </div>
               <div class="small-print">
                 <details class="privacy">
@@ -83,7 +125,7 @@
         <section class="book" aria-label="The text of the law">
           <div class="book-bar">
             <button type="button" id="book-close" class="book-close">Back</button>
-            <a href="#contents" id="book-contents">Contents</a>
+            <a href="#contents" id="book-contents" aria-current="true">Contents</a>
             <strong id="book-where"></strong>
             <span class="turn">
               <a id="book-prev" rel="prev">Previous</a>
@@ -92,7 +134,8 @@
           </div>
           <div class="page" id="book-page" tabindex="0" role="region" aria-label="Page">
             <p id="load-error" class="error" hidden>The law's text could not load. Check your connection and reload the page.</p>
-            <div id="contents" class="contents">
+            <p id="book-loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Opening the books</p>
+            <div id="contents" class="contents" hidden>
               <p id="not-found" class="error not-found" role="status" hidden></p>
               <nav id="shelf" class="shelf" aria-label="Laws in the library"></nav>
               <div data-book="contents">

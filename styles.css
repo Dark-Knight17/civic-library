@@ -81,6 +81,8 @@ button:hover { background: var(--action-dark); }
 .search input::-webkit-search-cancel-button { appearance: none; width: 28px; height: 28px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 9l10 10M19 9L9 19' stroke='%234b5c50' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .results > p, .found { margin-top: 14px; }
 .found:empty { display: none; }
+.found:has(.spinner) { display: flex; align-items: center; gap: 12px; }
+.found .spinner { width: 24px; height: 24px; border-width: 3px; }
 .results ol { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .results li { background: #fff; padding: 12px 16px; }
 .results li a { font-weight: 700; }
@@ -99,6 +101,7 @@ button:hover { background: var(--action-dark); }
 .page { padding: 20px 22px 28px; container-type: inline-size; }
 .page:focus-visible { outline-offset: -4px; }
 
+#book-loading { min-height: min(420px, 60vh); }
 .contents h2 { font-size: 1.6rem; }
 .contents .shelf { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 18px; border: 0; }
 .shelf a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; text-align: center; line-height: 1.25; border: 2px solid var(--action-dark); text-decoration: none; }
@@ -256,7 +259,17 @@ button:hover { background: var(--action-dark); }
 }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 /* The status line matters only while something is loading or wrong. */
-#assistant-status.ready { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#assistant-status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Shown in the place of what is still loading, at the size it will have, so nothing jumps. */
+.loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100%; padding: 24px; text-align: center; color: var(--muted); }
+.spinner { flex: none; width: 36px; height: 36px; border: 4px solid var(--line); border-top-color: var(--action); border-radius: 50%; animation: turn 900ms linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+/* For visitors who ask for less motion, the ring fades in and out instead of turning. */
+@media (prefers-reduced-motion: reduce) { .spinner { animation: breathe 2s ease-in-out infinite alternate; } }
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.35; } }
+@media (forced-colors: active) { .spinner { border-color: GrayText; border-top-color: Highlight; } }
+#agent-app [data-ns-slot="chat"]:has(> .loading) { background: #fff; border: 2px solid var(--edge); border-radius: 8px; }
+#agent-app [data-ns-slot="chat"] > .loading { flex: 1; margin: 0; }
 /* The page has its own heading and its own row for the agents' steps, so the runtime's header shows
    only when it asks for a key. */
 #agent-app .ns-devtoggle,

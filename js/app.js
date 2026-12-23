@@ -21,10 +21,10 @@ export class App {
   /**
    * Find the page's elements.
    *
-   * :param library: The loaded Library.
+   * The tabs, the search box and the other pages work at once. The books follow when they arrive.
    */
-  constructor(library) {
-    this.library = library;
+  constructor() {
+    this.library = null;
     this.reader = document.querySelector("#reader");
     this.results = document.querySelector("#search-results");
     this.searchForm = document.querySelector("#search-form");
@@ -47,12 +47,18 @@ export class App {
    * :return: A promise of the page object.
    */
   static async start() {
+    App.page = new App();
+    App.page.wake();
+    const loading = document.querySelector("#book-loading");
     try {
-      const library = await Library.load();
-      App.page = new App(library);
+      App.page.library = await Library.load();
+      loading.remove();
+      document.querySelector("#contents").hidden = false;
       App.page.draw();
       return App.page;
     } catch (error) {
+      loading.remove();
+      App.page.say("");
       document.querySelector("#load-error").hidden = false;
       document.querySelector("#contents").hidden = true;
       document.querySelector("#search-form").hidden = true;
@@ -62,21 +68,40 @@ export class App {
   }
 
   /**
-   * Draw the chapter list and the change log, and wire up search and links.
+   * Wire up what does not need the books, and open the page that the address names.
+   */
+  wake() {
+    this.wireTabs();
+    this.searchForm.addEventListener("submit", this.onSearch.bind(this));
+    const turn = () => {
+      if (this.library) {
+        this.followHash();
+      } else {
+        this.showPage(["#changes", "#about"].includes(location.hash) ? location.hash.slice(1) : "home", location.hash);
+      }
+    };
+    window.addEventListener("hashchange", turn);
+    turn();
+  }
+
+  /**
+   * Draw the chapter list and the change log, and wire up the links.
    */
   draw() {
     this.drawCurrency();
     this.drawChapters();
     this.drawShelf();
     this.drawChanges();
-    this.wireTabs();
     this.wireBook();
-    this.searchForm.addEventListener("submit", this.onSearch.bind(this));
-    window.addEventListener("hashchange", this.followHash.bind(this));
     document.addEventListener("click", this.onLinkClick.bind(this));
     this.turnTo("");
-    this.showPage("home", location.hash);
+    if (document.body.dataset.view === "home") {
+      this.showPage("home", location.hash);
+    }
     this.followHash();
+    if (this.waiting) {
+      this.answerSearch();
+    }
   }
 
   /**
@@ -377,6 +402,19 @@ export class App {
       // Put the phone's keyboard away, so it does not cover the results.
       this.searchInput.blur();
     }
+    if (!this.library) {
+      this.waiting = true;
+      const ring = Object.assign(document.createElement("span"), { className: "spinner", ariaHidden: "true" });
+      document.querySelector("#found").replaceChildren(ring, "Opening the books, then searching");
+      return;
+    }
+    this.answerSearch();
+  }
+
+  /**
+   * Show what the books say about the words in the search box.
+   */
+  answerSearch() {
     const number = this.searchInput.value.trim().match(/^(?:sections?|sec|s)?[.\s]*(\d{1,3}[a-z]?)$/i);
     if (number) {
       this.showNumber(number[1].toUpperCase());
