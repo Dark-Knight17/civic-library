@@ -117,7 +117,7 @@ export class GeminiProxy {
    * How long the main model may send nothing before the backup is asked too, and the wait before
    * one last try when neither could answer, in milliseconds.
    */
-  static SLOW_MS = 7000;
+  static SLOW_MS = 4500;
   static LAST_TRY_DELAY_MS = 1200;
 
   /**

@@ -25,6 +25,13 @@
 
 /data/*
   Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
 
 /runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+/runtime/*
+  Cache-Control: public, max-age=3600
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
