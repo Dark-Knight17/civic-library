@@ -106,7 +106,7 @@ export class GeminiProxy {
   /**
    * Fallback whole-site daily request cap when DAILY_LIMIT is unset or invalid.
    */
-  static DEFAULT_DAILY_LIMIT = 450;
+  static DEFAULT_DAILY_LIMIT = 900;
 
   /**
    * The message when Gemini stays overloaded after every retry.
@@ -114,10 +114,10 @@ export class GeminiProxy {
   static BUSY_MESSAGE = "The free AI model is very busy right now. Please ask again in a minute, or add your own key in ⚙ AI model settings.";
 
   /**
-   * How long the main model may send nothing before the backup is asked too, and the wait before
-   * one last try when neither could answer, in milliseconds.
+   * How long the main model may take over a whole reply before the backup is asked too, and the
+   * wait before one last try when neither could answer, in milliseconds.
    */
-  static SLOW_MS = 4500;
+  static SLOW_MS = 6000;
   static LAST_TRY_DELAY_MS = 1200;
 
   /**
@@ -379,10 +379,21 @@ export class GeminiProxy {
   }
 
   /**
-   * Get a reply from the first model that has one. The main model answers normally. When it is
-   * overloaded, out of quota, or has sent nothing after a while, the backup model is asked too,
-   * and the first usable reply wins. Nothing reaches the visitor before then, so an answer never
-   * mixes two models' text.
+   * Tell whether a reply reached its end. Google's connection sometimes drops partway, and the
+   * half reply looks like a whole one except that it never gives a finish reason.
+   *
+   * :param text: The reply's body, streamed or not.
+   * :return: True when it has a finish reason.
+   */
+  static isComplete(text) {
+    return /"finish_reason"\s*:\s*"/.test(text);
+  }
+
+  /**
+   * Get a whole reply from the first model that has one. The main model answers normally. When it
+   * is overloaded, out of quota, slow, or its reply breaks off, the backup model is asked too, and
+   * the first complete reply wins. Nothing reaches the visitor before then, so an answer is never
+   * half of one or a mix of two. The page shows each answer all at once, so waiting costs nothing.
    *
    * :param models: The main model, then the backup model if there is one.
    * :param ask: A function (model, signal, neutral) that sends the request and gives a promise of
@@ -403,10 +414,18 @@ export class GeminiProxy {
         await response.body?.cancel();
         response = await ask(model, stop.signal, true);
       }
-      return { response, stop };
+      if (response.status !== 200) {
+        return { response, stop, whole: true };
+      }
+      const text = await response.text();
+      return {
+        response: new Response(text, { status: 200, headers: { "Content-Type": response.headers.get("Content-Type") || "text/event-stream" } }),
+        stop,
+        whole: GeminiProxy.isComplete(text),
+      };
     };
     const quiet = (promise) => promise.catch((error) => ({ error }));
-    const usable = (result) => !!result?.response && !GeminiProxy.TRY_ANOTHER.has(result.response.status);
+    const usable = (result) => !!result?.response && result.whole && !GeminiProxy.TRY_ANOTHER.has(result.response.status);
 
     const first = quiet(attempt(main, false));
     let timer;
@@ -424,10 +443,11 @@ export class GeminiProxy {
     }
     if (!winner) {
       last = await first;
-      if (last.response?.status === 503) {
+      if (last.response?.status === 503 || (last.response && !last.whole)) {
         await last.response.body?.cancel();
         await new Promise((resolve) => setTimeout(resolve, GeminiProxy.LAST_TRY_DELAY_MS));
-        last = await quiet(attempt(main, false));
+        const again = await quiet(attempt(main, false));
+        last = again.response ? again : last;
       }
       if (last.error) {
         throw last.error;
