@@ -3,84 +3,112 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Civic Library · Nigeria's Constitution, in plain reach</title>
-    <meta name="description" content="Search and read Nigeria's 1999 Constitution with every alteration, see what changed and when, and ask an assistant that answers from the text with section numbers.">
+    <title>Civic Library: Nigeria's Constitution, searchable and explained</title>
+    <meta name="description" content="Ask what Nigeria's Constitution says about your rights and check the answer against the text beside it. The full 1999 Constitution with every alteration, searchable in plain words.">
+    <meta name="theme-color" content="#00552f">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
-  <body>
-    <a class="skip" href="#main">Skip to the library</a>
-    <header class="masthead">
-      <div class="wrap">
-        <p class="brand"><span class="brand-mark" aria-hidden="true">§</span> Civic Library</p>
-        <h1>Know what Nigeria's Constitution says, and what has changed.</h1>
-        <p class="lede">The full text of the 1999 Constitution with every alteration, searchable in plain words. Ask the assistant and it answers from the text, with the section to check.</p>
-        <p id="currency-note" class="badge">Loading the Constitution…</p>
-        <p id="load-error" class="error" hidden>The Constitution's text could not load. Check your connection and reload the page.</p>
-      </div>
+  <body data-view="home">
+    <a class="skip" href="#main">Skip to the main content</a>
+    <header class="site-head">
+      <p class="name"><a class="brand" href="#">Civic Library</a> <span class="tagline">Nigeria's Constitution, searchable and explained</span></p>
+      <nav aria-label="Main">
+        <a href="#" data-view="home">Ask and read</a>
+        <a href="#changes" data-view="changes">What changed</a>
+        <a href="#about" data-view="about">About</a>
+      </nav>
     </header>
 
-    <main id="main" class="wrap">
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask the library</h2>
-        <p>Ask about your rights or how government works, in your own words. Answers quote the Constitution and name the section, so you can check it yourself. It can also ask <a href="https://legal-aid-finder.pages.dev/">Legal Aid Finder</a> who gives free legal help in your state, if you agree.</p>
-        <p class="assistant-note">Your messages and the text the assistant reads go to the AI provider set in the settings below. The free default runs on Google's Gemini free tier (Gemini 3.5 Flash-Lite, or 3.1 Flash-Lite when that is busy), so Google may use those chats to improve its products. If you would rather it did not, add your own key in the settings. The assistant explains what the Constitution says. It is not a lawyer and gives no legal advice for your own case.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still search and read the Constitution below.</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
+    <main id="main" tabindex="-1">
+      <div class="workspace" data-page="home">
+        <section class="desk" aria-labelledby="desk-heading">
+          <h1 id="desk-heading">What does the Constitution say?</h1>
+          <div class="tabs" role="tablist" aria-label="Two ways to find out">
+            <button type="button" role="tab" id="tab-ask" aria-controls="assistant" aria-selected="true">Ask a question</button>
+            <button type="button" role="tab" id="tab-search" aria-controls="lookup" aria-selected="false" tabindex="-1">Search the text</button>
           </div>
-          <div data-ns-slot="settings"></div>
-        </div>
-      </section>
 
-      <section id="mcp" class="mcp-connect" aria-labelledby="mcp-heading">
-        <h2 id="mcp-heading">Use the library from your own assistant</h2>
-        <p>Connect any desktop, phone, or coding assistant that supports custom MCP connectors to get the same five tools this page uses: searching the Constitution, reading any section or schedule, listing alterations, and checking what the library holds.</p>
-        <p class="mcp-endpoint"><span class="mcp-label">MCP URL (Streamable HTTP)</span> <code>https://civic-library-proxy.civic-library.workers.dev/mcp</code></p>
-        <p class="mcp-note">Read-only, public text, and needs no account or API key.</p>
-      </section>
-
-      <section id="lookup" aria-labelledby="lookup-heading">
-        <h2 id="lookup-heading">Look it up yourself</h2>
-        <form id="search-form" class="search" role="search">
-          <label for="search-input">Search the Constitution</label>
-          <div class="search-row">
-            <input id="search-input" name="q" type="search" placeholder="e.g. arrest, freedom of expression, dual citizenship" autocomplete="off" required maxlength="200">
-            <button type="submit">Search</button>
+          <div id="assistant" class="panel assistant" role="tabpanel" aria-labelledby="tab-ask">
+            <p id="assistant-status" role="status">Connecting the assistant. If this message stays, use "Search the text" instead.</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+              </div>
+              <div class="small-print">
+                <details class="privacy">
+                  <summary>Who sees my messages?</summary>
+                  <p>They go to the AI provider in the settings, with the text the assistant reads. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key.</p>
+                  <p>If you ask who can help you, the assistant first asks your permission to contact <a href="https://legal-aid-finder.pages.dev/">Legal Aid Finder</a>, our sister site.</p>
+                </details>
+                <div data-ns-slot="settings"></div>
+              </div>
+            </div>
           </div>
-        </form>
-        <div id="search-results" class="results" aria-live="polite"></div>
 
-        <div class="browse-layout">
-          <nav id="chapter-list" class="chapters" aria-label="Chapters and sections"></nav>
-          <article id="reader" class="reader" aria-labelledby="reader-heading" hidden></article>
-          <div class="reader-empty" id="reader-empty">
-            <p>Pick a section from the list, or search above, to read it here.</p>
-            <p>A <span class="altered-dot" aria-hidden="true"></span> <span class="sr-only">green dot</span> marks sections changed by an Alteration Act from 2010 to 2023. An <span class="altered-dot later" aria-hidden="true"></span> <span class="sr-only">amber diamond</span> marks sections the Sixth Alteration (2026) changes; those show the new wording beside the old.</p>
+          <div id="lookup" class="panel" role="tabpanel" aria-labelledby="tab-search" hidden>
+            <form id="search-form" class="search" role="search">
+              <label for="search-input">Words to find</label>
+              <div class="search-row">
+                <input id="search-input" name="q" type="search" autocomplete="off" required maxlength="200" aria-describedby="search-help">
+                <button type="submit">Search</button>
+              </div>
+              <p id="search-help" class="muted">Everyday words work, such as arrest, land or dual citizenship.</p>
+            </form>
+            <div id="search-results" class="results" aria-live="polite"></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="changes" aria-labelledby="changes-heading">
-        <h2 id="changes-heading">What changed, and when</h2>
-        <p>The base text includes the First to Fifth Alterations (2010 to 2023). Changes signed after that are listed first, with how sure we are of their wording.</p>
+        <section class="book" aria-label="The Constitution">
+          <div class="book-bar">
+            <button type="button" id="book-close" class="book-close">Back</button>
+            <a href="#contents" id="book-contents">Contents</a>
+            <strong id="book-where"></strong>
+            <span class="turn">
+              <a id="book-prev" rel="prev">Previous</a>
+              <a id="book-next" rel="next">Next</a>
+            </span>
+          </div>
+          <div class="page" id="book-page" tabindex="0" role="region" aria-label="Page">
+            <p id="load-error" class="error" hidden>The Constitution could not load. Check your connection and reload the page.</p>
+            <div id="contents" class="contents">
+              <h2 id="contents-heading" tabindex="-1">The Constitution of Nigeria, 1999</h2>
+              <p id="currency-note" class="muted"></p>
+              <nav id="chapter-list" aria-label="Chapters and sections"></nav>
+              <p class="key muted"><span class="altered-dot later" aria-hidden="true"></span> Changed by the Sixth Alteration in 2026. <span class="altered-dot" aria-hidden="true"></span> Changed between 2010 and 2023.</p>
+            </div>
+            <article id="reader" class="reader" aria-labelledby="reader-heading" hidden></article>
+          </div>
+        </section>
+      </div>
+
+      <section id="changes-page" class="plain" data-page="changes" aria-labelledby="changes-heading" hidden>
+        <h1 id="changes-heading" tabindex="-1">What changed, and when</h1>
+        <p>The Constitution of 1999 has been altered six times. The newest is first. Choose a section to read it.</p>
         <ol id="change-list" class="changes"></ol>
       </section>
-    </main>
 
-    <footer class="footer">
-      <div class="wrap">
-        <p id="source-note">Text: <cite>The Constitution of the Federal Republic of Nigeria 1999</cite>, updated with the 1st, 2nd and 3rd Alterations (2010), 4th Alteration (2017) and 5th Alteration (2023), compiled by the Policy and Legal Advocacy Centre (PLAC), revised April 2023. <a href="https://faolex.fao.org/docs/pdf/nig164561.pdf" target="_blank" rel="noopener noreferrer">Source PDF ↗</a></p>
-        <p id="advice-note">This library explains what the Constitution says. It is not legal advice. For your own case, speak to a lawyer, or find <a href="https://legal-aid-finder.pages.dev/">free legal help in your state</a>.</p>
-        <p>Holds the Constitution only: not other Acts such as the Police Act, not state laws, not court judgments.</p>
-        <p><a href="?dev=1#assistant">See how the agents work</a>: shows each step the assistant takes.</p>
-      </div>
-    </footer>
+      <section id="about-page" class="plain" data-page="about" aria-labelledby="about-heading" hidden>
+        <h1 id="about-heading" tabindex="-1">About this library</h1>
+        <h2>What is in it</h2>
+        <p>The full text of the Constitution of the Federal Republic of Nigeria 1999, with the First to Fifth Alterations (2010 to 2023) and the Sixth Alteration (2026). It holds nothing else: no other Acts, such as the Police Act, no state laws and no court judgments.</p>
+        <h2>Where the text comes from</h2>
+        <p id="source-note">The Policy and Legal Advocacy Centre (PLAC) compiled the text, revised in April 2023. <a href="https://faolex.fao.org/docs/pdf/nig164561.pdf" target="_blank" rel="noopener noreferrer">Read the source PDF</a>. Each section also links to its own page there.</p>
+        <h2>What it cannot do</h2>
+        <p id="advice-note">It explains what the Constitution says. It is not a lawyer and gives no legal advice. For your own case, <a href="https://legal-aid-finder.pages.dev/">find free legal help in your state</a>.</p>
+        <h2 id="mcp-heading">Use it in your own AI app</h2>
+        <p>If your AI app accepts custom connectors (MCP), add this address. Your app can then search and read the Constitution as this page does. It is free, read-only and needs no account.</p>
+        <p class="mcp"><code id="mcp-url">https://civic-library-proxy.civic-library.workers.dev/mcp</code> <button type="button" id="mcp-copy" class="quiet">Copy address</button> <span id="mcp-said" role="status"></span></p>
+        <h2>How the assistant works</h2>
+        <p>One AI agent answers you and another finds and reads the sections. <a href="?dev=1">Watch each step they take</a>.</p>
+      </section>
+    </main>
   </body>
 </html>

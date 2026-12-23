@@ -26,6 +26,10 @@ export class App {
     this.chapters = document.querySelector("#chapter-list");
     this.changes = document.querySelector("#change-list");
     this.currency = document.querySelector("#currency-note");
+    this.contents = document.querySelector("#contents");
+    this.page = document.querySelector("#book-page");
+    // Every section and schedule in the order of the book, for Previous and Next.
+    this.order = [];
   }
 
   /**
@@ -53,9 +57,13 @@ export class App {
     this.drawCurrency();
     this.drawChapters();
     this.drawChanges();
+    this.wireTabs();
+    this.wireBook();
     this.searchForm.addEventListener("submit", this.onSearch.bind(this));
     window.addEventListener("hashchange", this.followHash.bind(this));
     document.addEventListener("click", this.onLinkClick.bind(this));
+    this.turnTo("");
+    this.showPage("home", location.hash);
     this.followHash();
   }
 
@@ -65,8 +73,8 @@ export class App {
   drawCurrency() {
     const later = this.library.changes.map((c) => c.short);
     this.currency.textContent = later.length
-      ? `Text current to the Fifth Alteration (2023), with the ${later.join(" and ")} shown on each provision it changes.`
-      : "Text current to the Fifth Alteration (2023).";
+      ? `Up to date to the Fifth Alteration (2023), with the ${later.join(" and ")} shown on each section it changes.`
+      : "Up to date to the Fifth Alteration (2023).";
   }
 
   /**
@@ -82,6 +90,7 @@ export class App {
         all.splice(at + 1, 0, added);
       }
     }
+    this.order = [...all.map((s) => `s${s.number}`), ...this.library.schedules.map((x) => x.id)];
     for (const s of all) {
       const key = s.chapter ? s.chapter.number : "";
       if (!groups.has(key)) {
@@ -95,7 +104,6 @@ export class App {
         details.open = true;
       }
       const summary = document.createElement("summary");
-      summary.innerHTML = "";
       const num = document.createElement("span");
       num.className = "chapter-num";
       num.textContent = `Chapter ${chapter?.number || ""}`;
@@ -181,7 +189,7 @@ export class App {
         const item = document.createElement("li");
         const a = document.createElement("a");
         a.href = `#s${number}`;
-        a.textContent = `s. ${number}`;
+        a.textContent = number;
         a.title = label;
         item.append(a);
         list.append(item);
@@ -230,7 +238,7 @@ export class App {
 
     const label = document.createElement("p");
     label.className = "list-label";
-    label.textContent = `Provisions it changes (${change.affects.length}):`;
+    label.textContent = `Sections and schedules it changes (${change.affects.length})`;
     const list = document.createElement("ul");
     list.className = "inline-list";
     for (const a of change.affects) {
@@ -238,7 +246,7 @@ export class App {
       const link = document.createElement("a");
       if (a.ref.startsWith("s")) {
         link.href = `#${a.ref}`;
-        link.textContent = `s. ${a.ref.slice(1)}`;
+        link.textContent = a.ref.slice(1);
       } else {
         link.href = `#sch-${a.ref.split(" ")[0].toLowerCase()}`;
         link.textContent = a.ref;
@@ -288,7 +296,7 @@ export class App {
         a.textContent = src.title;
         span.append(a);
         if (i < group.length - 1) {
-          span.append(" · ");
+          span.append(", ");
         }
       });
       line.append(span);
@@ -332,7 +340,7 @@ export class App {
     }
     if (!found.results.length) {
       const p = document.createElement("p");
-      p.textContent = "Nothing in the Constitution matches those words. Try other words, or ask the assistant above.";
+      p.textContent = "Nothing in the Constitution matches those words. Try other words, or ask the question instead.";
       this.results.append(p);
       return;
     }
@@ -382,23 +390,173 @@ export class App {
    * :param event: The click event.
    */
   onLinkClick(event) {
-    const link = event.target.closest?.("a[href^='#s']");
-    if (link && link.getAttribute("href") === location.hash) {
+    const link = event.target.closest?.("a[href^='#']");
+    if (link && (link.getAttribute("href") === location.hash || (link.getAttribute("href") === "#" && !location.hash))) {
       this.followHash();
     }
   }
 
   /**
-   * Open the section, subsection or schedule the address names, such as #s35, #s35-4 or
-   * #sch-second.
+   * Show what the address names: a section (#s35), a subsection (#s35-4), a schedule
+   * (#sch-second), the contents (#contents), or another page (#changes, #about).
    */
   followHash() {
     const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash === "changes" || hash === "about") {
+      this.showPage(hash);
+      return;
+    }
+    const wasHome = document.body.dataset.view === "home";
+    this.showPage("home", hash);
     const place = hash.match(/^s(\d+[A-Za-z]?)(?:-(\d+[A-Za-z]?))?$/);
-    if (place) {
-      this.showSection(place[1], place[2] || "");
-    } else if (hash.startsWith("sch-")) {
-      this.showSchedule(hash);
+    const opened = place ? this.showSection(place[1], place[2] || "") : hash.startsWith("sch-") && this.showSchedule(hash);
+    if (!opened && (hash === "contents" || !wasHome || !this.reader.hidden)) {
+      this.showContents(hash === "contents");
+    }
+  }
+
+  /**
+   * Show one of the site's three pages and mark it in the menu.
+   *
+   * :param view: "home", "changes" or "about".
+   * :param hash: What the address names on the home page, if anything.
+   */
+  showPage(view, hash = "") {
+    const moved = document.body.dataset.view !== view;
+    document.body.dataset.view = view;
+    for (const page of document.querySelectorAll("[data-page]")) {
+      page.hidden = page.dataset.page !== view;
+    }
+    for (const link of document.querySelectorAll(".site-head nav a")) {
+      if (link.dataset.view === view) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+    if (view !== "home") {
+      document.body.classList.remove("reading");
+    }
+    if (moved && !hash) {
+      window.scrollTo(0, 0);
+      document.querySelector(view === "home" ? "#main" : `#${view}-heading`).focus({ preventScroll: true });
+    }
+  }
+
+  /**
+   * Switch between asking and searching, by click or with the arrow keys.
+   */
+  wireTabs() {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const choose = (tab) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+      tab.focus();
+    };
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        choose(tab);
+        if (tab.id === "tab-search") {
+          this.searchInput.focus();
+        }
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          choose(tabs[1 - tabs.indexOf(tab)]);
+        }
+      });
+    }
+  }
+
+  /**
+   * Wire up the book's Back button, for phones, and the address to copy.
+   */
+  wireBook() {
+    document.querySelector("#book-close").addEventListener("click", this.close.bind(this));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("reading")) {
+        this.close();
+      }
+    });
+    // Remember where the reader came from, to go back to the same answer or result.
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest?.("a[href^='#s']");
+      if (link && !link.closest(".book-bar, .reader")) {
+        this.from = link;
+      }
+    });
+    document.querySelector("#mcp-copy").addEventListener("click", async () => {
+      const said = document.querySelector("#mcp-said");
+      try {
+        await navigator.clipboard.writeText(document.querySelector("#mcp-url").textContent);
+        said.textContent = "Copied";
+      } catch {
+        said.textContent = "Select the address and copy it";
+      }
+    });
+  }
+
+  /**
+   * Close the section that covers a phone's screen, and return to the link that opened it.
+   */
+  close() {
+    const from = this.from;
+    history.pushState(null, "", from?.closest("#changes-page") ? "#changes" : location.pathname + location.search);
+    this.followHash();
+    from?.scrollIntoView({ block: "center" });
+    from?.focus({ preventScroll: true });
+  }
+
+  /**
+   * Show the book's table of contents.
+   *
+   * :param focus: True to move to it, when the visitor asked for it.
+   */
+  showContents(focus) {
+    this.reader.hidden = true;
+    this.contents.hidden = false;
+    document.body.classList.remove("reading");
+    this.turnTo("");
+    this.page.scrollTop = 0;
+    if (focus) {
+      document.querySelector("#contents-heading").focus({ preventScroll: true });
+      if (!window.matchMedia("(min-width: 960px)").matches) {
+        document.querySelector(".book").scrollIntoView();
+      }
+    }
+  }
+
+  /**
+   * Point Previous and Next at the neighbours of what is open.
+   *
+   * :param id: The open section's or schedule's address, such as "s35", or "" for the contents.
+   */
+  turnTo(id) {
+    const at = this.order.indexOf(id);
+    const point = (selector, neighbour, word) => {
+      const link = document.querySelector(selector);
+      if (!neighbour) {
+        link.removeAttribute("href");
+        return;
+      }
+      link.href = `#${neighbour}`;
+      const name = neighbour.startsWith("sch-") ? this.library.schedules.find((x) => x.id === neighbour).name : `Section ${neighbour.slice(1)}`;
+      link.setAttribute("aria-label", `${word}: ${name}`);
+    };
+    point("#book-prev", at > 0 ? this.order[at - 1] : "", "Previous");
+    point("#book-next", at >= 0 ? this.order[at + 1] : "", "Next");
+    const contents = document.querySelector("#book-contents");
+    document.querySelector("#book-where").textContent = !id ? "" : id.startsWith("sch-")
+      ? this.library.schedules.find((x) => x.id === id).name
+      : `Section ${id.slice(1)}`;
+    if (id) {
+      contents.removeAttribute("aria-current");
+    } else {
+      contents.setAttribute("aria-current", "true");
     }
   }
 
@@ -420,8 +578,8 @@ export class App {
     const old = this.library.byNumber.get(facts.section);
     this.reader.replaceChildren();
     const where = document.createElement("p");
-    where.className = "eyebrow";
-    where.textContent = [facts.chapter, facts.part].filter(Boolean).join(" · ");
+    where.className = "where";
+    where.textContent = [facts.chapter, facts.part].filter(Boolean).join(", ");
     const h = document.createElement("h2");
     h.id = "reader-heading";
     h.tabIndex = -1;
@@ -470,6 +628,7 @@ export class App {
     if (target) {
       target.classList.add("cited");
     }
+    this.turnTo(`s${facts.section}`);
     this.reveal(target || h);
     return true;
   }
@@ -478,11 +637,12 @@ export class App {
    * Show a schedule in the reader, beside the clauses of any later change to it.
    *
    * :param id: The schedule's id, such as "sch-second".
+   * :return: True when the schedule exists.
    */
   showSchedule(id) {
     const sch = this.library.schedules.find((x) => x.id === id);
     if (!sch) {
-      return;
+      return false;
     }
     this.reader.replaceChildren();
     const h = document.createElement("h2");
@@ -508,7 +668,9 @@ export class App {
       this.reader.append(text);
     }
     this.appendHistory(sch.alterations, this.library.pageUrl(sch.pdf_page));
+    this.turnTo(sch.id);
     this.reveal(h);
+    return true;
   }
 
   /**
@@ -543,10 +705,37 @@ export class App {
         span.textContent = p.label;
         para.append(span);
       }
-      para.append(p.text);
+      for (const piece of App.lines(p.text)) {
+        para.append(piece.item ? Object.assign(document.createElement("span"), { className: "item", textContent: piece.text }) : piece.text);
+      }
       col.append(para);
     }
     return col;
+  }
+
+  /**
+   * Split a provision before its lettered paragraphs, (a), (b) and so on, so each can start a new
+   * line. Only the layout changes: the pieces join back into the exact text.
+   *
+   * :param text: The provision's text.
+   * :return: The pieces, each with text, and item true for a lettered paragraph.
+   */
+  static lines(text) {
+    const cuts = [];
+    let next = "a";
+    for (const match of text.matchAll(/ \(([a-z])\) /g)) {
+      const before = text.slice(0, match.index);
+      // "paragraph (a) of this subsection" and "subsection (1) (a)" only refer to a paragraph.
+      if (match[1] !== next || /(paragraphs?|subsections?|sections?|\))$/i.test(before) || /^\W*(of this|of sub|of para|and \()/.test(text.slice(match.index + match[0].length))) {
+        continue;
+      }
+      cuts.push(match.index + 1);
+      next = String.fromCharCode(next.charCodeAt(0) + 1);
+    }
+    if (cuts.length < 2) {
+      return [{ text }];
+    }
+    return [{ text: text.slice(0, cuts[0]) }, ...cuts.map((at, i) => ({ text: text.slice(at, cuts[i + 1]), item: true }))];
   }
 
   /**
@@ -625,22 +814,24 @@ export class App {
       a.href = url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = "Read the Bill ↗";
+      a.textContent = "Read the Bill";
       p.append(a);
     }
     this.reader.append(p);
   }
 
   /**
-   * Show the reader, scroll to a place in it and move focus there.
+   * Show the reader, move the page to a place in it and put focus there. Only the book moves, so
+   * the answer or search that led here stays where it was.
    *
-   * :param place: The reader's heading, to show the reader from its top, or a subsection.
+   * :param place: The reader's heading, or the subsection that was cited.
    */
   reveal(place) {
+    this.contents.hidden = true;
     this.reader.hidden = false;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = place.classList.contains("cited") ? place : this.reader;
-    top.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    document.body.classList.add("reading");
+    const offset = place.getBoundingClientRect().top - this.page.getBoundingClientRect().top + this.page.scrollTop;
+    this.page.scrollTop = place.classList.contains("cited") ? Math.max(0, offset - 70) : 0;
     place.focus({ preventScroll: true });
   }
 
@@ -670,10 +861,12 @@ export class App {
     a.href = sourceUrl;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.textContent = "See this page in the source PDF ↗";
+    a.textContent = "See this page in the source PDF";
     src.append(a);
     this.reader.append(src);
   }
 }
 
-await App.start();
+if (typeof document !== "undefined") {
+  await App.start();
+}
