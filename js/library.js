@@ -723,6 +723,7 @@ export class Library {
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
       ],
+      who_can_help: "Legal Aid Finder lists free legal help in every state: https://legal-aid-finder.pages.dev/",
       not_legal_advice: "The library explains what the Constitution says. It is not a lawyer and gives no legal advice for a person's own case.",
     };
   }

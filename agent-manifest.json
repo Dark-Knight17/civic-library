@@ -15,6 +15,7 @@
       ],
       "sample_queries": [
         "Can the police detain me for days without taking me to court?",
+        "I was arrested in Lagos. Who can help me for free?",
         "Do I have to answer police questions without a lawyer?",
         "Can a state now have its own police?",
         "What did the Fifth Alteration in 2023 change?",
@@ -28,11 +29,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://legal-aid-finder.pages.dev"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only. Partner sites will be added here."
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
