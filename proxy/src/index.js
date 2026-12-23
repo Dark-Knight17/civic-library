@@ -114,6 +114,16 @@ export class GeminiProxy {
   static BUSY_MESSAGE = "The free AI model is very busy right now. Please ask again in a minute, or add your own key in ⚙ AI model settings.";
 
   /**
+   * The message when one visitor asks too often.
+   */
+  static FAST_MESSAGE = "That was a lot of questions in one minute. Please wait a minute and ask again.";
+
+  /**
+   * How long to wait when the models have reached Google's limit for the minute, in milliseconds.
+   */
+  static MINUTE_DELAY_MS = 6000;
+
+  /**
    * How long the main model may take over a whole reply before the backup is asked too, and the
    * wait before one last try when neither could answer, in milliseconds.
    */
@@ -181,7 +191,7 @@ export class GeminiProxy {
 
     const visitorAllowed = await GeminiProxy.checkVisitorLimit(request, env);
     if (!visitorAllowed) {
-      return GeminiProxy.textError(429, GeminiProxy.LIMIT_MESSAGE, corsOrigin);
+      return GeminiProxy.textError(429, GeminiProxy.FAST_MESSAGE, corsOrigin);
     }
 
     return GeminiProxy.forwardChat(request, env, corsOrigin);
@@ -379,6 +389,16 @@ export class GeminiProxy {
   }
 
   /**
+   * Tell Google's limit for the day from its limit for the minute, which soon passes.
+   *
+   * :param text: The body of a 429 reply.
+   * :return: True when the day's allowance is used up.
+   */
+  static isDaily(text) {
+    return /per\s?day/i.test(text);
+  }
+
+  /**
    * Tell whether a reply reached its end. Google's connection sometimes drops partway, and the
    * half reply looks like a whole one except that it never gives a finish reason.
    *
@@ -443,10 +463,15 @@ export class GeminiProxy {
     }
     if (!winner) {
       last = await first;
-      if (last.response?.status === 503 || (last.response && !last.whole)) {
-        await last.response.body?.cancel();
-        await new Promise((resolve) => setTimeout(resolve, GeminiProxy.LAST_TRY_DELAY_MS));
-        const again = await quiet(attempt(main, false));
+      const limited = last.response?.status === 429;
+      // Waiting would not help once the day's allowance is used up.
+      const usedUp = limited && GeminiProxy.isDaily(await last.response.clone().text());
+      if (!usedUp && (limited || last.response?.status === 503 || (last.response && !last.whole))) {
+        await new Promise((resolve) => setTimeout(resolve, limited ? GeminiProxy.MINUTE_DELAY_MS : GeminiProxy.LAST_TRY_DELAY_MS));
+        let again = await quiet(attempt(main, false));
+        if (!usable(again) && limited && backup) {
+          again = await quiet(attempt(backup, true));
+        }
         last = again.response ? again : last;
       }
       if (last.error) {
@@ -577,7 +602,9 @@ export class GeminiProxy {
     }
 
     if (upstream.status === 429) {
-      return GeminiProxy.textError(429, GeminiProxy.LIMIT_MESSAGE, corsOrigin);
+      return GeminiProxy.isDaily(await upstream.text())
+        ? GeminiProxy.textError(429, GeminiProxy.LIMIT_MESSAGE, corsOrigin)
+        : GeminiProxy.textError(503, GeminiProxy.BUSY_MESSAGE, corsOrigin);
     }
 
     const responseHeaders = new Headers(GeminiProxy.corsHeaders(corsOrigin));
