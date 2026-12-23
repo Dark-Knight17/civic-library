@@ -48,7 +48,7 @@ button:hover { background: var(--action-dark); }
 .quiet:hover { background: var(--soft); }
 .error { background: var(--notice); border-left: 4px solid var(--notice-line); padding: 10px 14px; }
 
-.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; min-height: 60px; padding: 4px 24px 0; background: var(--action-dark); color: #fff; }
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; min-height: 60px; padding: 4px max(24px, calc((100% - 1452px) / 2)) 0; background: var(--action-dark); color: #fff; }
 .name { padding: 8px 0; }
 .brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; margin-right: 10px; }
 .site-head nav { display: flex; gap: 4px; align-self: flex-end; }
@@ -73,7 +73,8 @@ button:hover { background: var(--action-dark); }
 .search label { font-weight: 700; }
 .search-row { display: flex; gap: 8px; margin: 6px 0; }
 .search input { flex: 1; min-width: 0; min-height: 48px; font: inherit; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink); }
-.results > p { margin-top: 14px; }
+.results > p, .found { margin-top: 14px; }
+.found:empty { display: none; }
 .results ol { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .results li { background: #fff; padding: 12px 16px; }
 .results li a { font-weight: 700; }
@@ -94,11 +95,11 @@ button:hover { background: var(--action-dark); }
 .contents h2 { font-size: 1.6rem; }
 .contents details { border-top: 1px solid var(--line); }
 .contents nav { margin: 14px 0; border-bottom: 1px solid var(--line); }
-.contents summary { cursor: pointer; padding: 11px 4px; font-weight: 700; }
+.contents summary { cursor: pointer; padding: 11px 4px; --arrow-top: 11px; font-weight: 700; }
 .contents summary:hover { background: var(--soft); }
 .chapter-num { font-weight: 400; color: var(--muted); margin-right: 8px; }
 .section-list { list-style: none; padding: 0 0 12px; }
-.section-list a { display: flex; gap: 10px; align-items: baseline; padding: 7px 8px 7px 18px; border-radius: 4px; }
+.section-list a { display: flex; gap: 10px; align-items: baseline; padding: 10px 8px 7px 18px; border-radius: 4px; }
 .section-list a:hover { background: var(--soft); }
 .sec-num { flex: none; min-width: 2.4em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .altered-dot { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--action); border-radius: 50%; flex: none; margin-left: 2px; }
@@ -114,7 +115,18 @@ button:hover { background: var(--action-dark); }
 /* No indent: words after the last item often belong to the whole rule, and an indent would hide that. */
 .provision .item { display: block; margin-top: 4px; }
 .sub-label { font-weight: 700; margin-right: 8px; }
-.schedule-text { white-space: pre-line; font: 1.15rem/1.5 var(--law); }
+.schedule-text { white-space: pre-line; font: 1.15rem/1.5 var(--law); max-width: 70ch; }
+.states { border-collapse: collapse; width: 100%; font: 1.1rem/1.45 var(--law); margin: 4px 0 18px; }
+.states th, .states td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
+.states thead th { font: 700 1rem var(--sans); }
+@container (max-width: 560px) {
+  .states thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .states, .states tbody, .states tr, .states tbody th, .states td { display: block; }
+  .states tbody th, .states td { border: 0; padding: 0; }
+  .states tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .states td:last-child::before { content: "Capital City: "; font-weight: 700; }
+}
+.not-found { margin-bottom: 16px; }
 .history { padding-left: 1.2em; font-size: 0.98rem; max-width: 66ch; }
 .history li { margin-top: 4px; }
 .later-warning, .status-note { background: var(--notice); padding: 10px 14px; border-left: 4px solid var(--notice-line); font-size: 0.98rem; margin: 14px 0; max-width: 72ch; }
@@ -146,7 +158,7 @@ button:hover { background: var(--action-dark); }
 .change-head strong { display: block; font-size: 1.25rem; line-height: 1.3; }
 .change-head time { color: var(--muted); }
 .change-head + p { margin-top: 8px; }
-.change summary { cursor: pointer; padding: 4px 0; font-weight: 700; }
+.change summary { cursor: pointer; padding: 10px 0; --arrow-top: 10px; font-weight: 700; }
 .change.later summary { font-weight: 400; color: var(--action); margin-top: 6px; }
 .list-label { font-weight: 700; margin-top: 12px; }
 .inline-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -156,23 +168,27 @@ button:hover { background: var(--action-dark); }
 /* Section names in answers open the book. */
 #agent-app a.cite-link { color: var(--action); font-weight: 700; }
 
-@media (min-width: 960px) {
+@media (min-width: 60em) {
   body[data-view="home"] { height: 100dvh; min-height: 620px; display: flex; flex-direction: column; overflow-x: hidden; }
   body[data-view="home"] main { flex: 1; min-height: 0; }
   .workspace { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); height: 100%; min-height: 0; max-width: 1500px; margin: 0 auto; padding-bottom: 20px; }
   .desk { display: flex; flex-direction: column; min-height: 0; }
   .panel { flex: 1; min-height: 0; overflow: auto; }
   .assistant { display: flex; flex-direction: column; }
-  #agent-app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .assistant-panels { flex: 1; min-height: 300px; grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; }
-  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: auto; min-height: 0; }
+  /* The chat takes the room there is, but never less than it needs. When the settings open, or the
+     window is short, this side scrolls instead of piling up. */
+  #agent-app { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .desk .assistant-panels { flex: 1 0 380px; display: flex; flex-direction: column; min-height: 0; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { flex: 1 1 0; height: auto; min-height: 0; display: flex; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] > .ns-chat { flex: 1; min-width: 0; min-height: 0; height: auto; }
+  [data-ns-slot="agents"] { flex: none; }
   .book { min-height: 0; }
   .page { flex: 1; min-height: 0; overflow: auto; padding: 24px 34px 36px; }
 }
-@media (max-width: 959px) {
+@media (max-width: 59.99em) {
   .site-head { padding: 4px 16px 0; }
-  .site-head nav { width: 100%; }
-  .site-head nav a { flex: 1 1 auto; justify-content: center; padding: 4px 8px; white-space: nowrap; }
+  .site-head nav { width: 100%; gap: 0; }
+  .site-head nav a { flex: 1 1 auto; justify-content: center; padding: 4px clamp(4px, 2vw, 8px); white-space: nowrap; font-size: clamp(0.95rem, 4.4vw, 1.0625rem); }
   .tagline { display: block; font-size: 0.95rem; }
   .workspace { padding: 16px; }
   /* On a phone an open section covers the desk, and Back returns to the same place. */
@@ -187,6 +203,19 @@ button:hover { background: var(--action-dark); }
 @media (prefers-reduced-motion: no-preference) {
   .provision.cited { animation: mark 600ms ease-out; }
   @keyframes mark { from { background: #fff; box-shadow: none; } }
+}
+
+/* On paper: the open section, or the page, and nothing else. */
+@media print {
+  .site-head nav, .desk, .book-bar, .skip, #mcp-copy, noscript { display: none !important; }
+  body, body[data-view="home"], body.reading { height: auto; min-height: 0; display: block; background: #fff; overflow: visible; }
+  .site-head { background: none; color: #000; padding: 0; min-height: 0; }
+  .brand { color: #000; }
+  .workspace { display: block; padding: 0; height: auto; }
+  .book, body.reading .book { position: static; border: 0; display: block; }
+  .page, body.reading .page { overflow: visible; padding: 0; height: auto; }
+  .provision { font-size: 12pt; max-width: none; }
+  .provision.cited { background: none; box-shadow: none; border-left: 3px solid #000; padding-left: 10px; }
 }
 
 /* The assistant: the challenge runtime's markup in this site's type and colours. */
@@ -204,11 +233,12 @@ button:hover { background: var(--action-dark); }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 /* The status line matters only while something is loading or wrong. */
 #assistant-status.ready { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-/* The technical parts come back with ?dev=1 (the footer link). A badge that asks for a key, or
-   reports an error, always shows. */
+/* The technical parts come back with ?dev=1 (the footer link). A badge that asks for a key always
+   shows. */
 #agent-app:not([data-dev="true"]) .ns-devtoggle,
 #agent-app:not([data-dev="true"]) .ns-action-status,
-#agent-app:not([data-dev="true"]) .ns-header:not(:has(.ns-llmbadge.error)) { display: none; }
+#agent-app:not([data-dev="true"]) .ns-header { display: none; }
+#agent-app[data-needs-key]:not([data-dev="true"]) .ns-header { display: flex; }
 /* The agents show while they work, in a strip under the chat. */
 #agent-app:not([data-dev="true"]) .assistant-panels:not(:has(.ns-inputbar[data-turn-active="true"])) [data-ns-slot="agents"] { display: none; }
 #agent-app .ns-agents { max-height: 190px; overflow: auto; }
@@ -218,18 +248,31 @@ button:hover { background: var(--action-dark); }
 #agent-app .ns-chat { background: #fff; border: 2px solid var(--ink); border-radius: 8px; }
 #agent-app .ns-msg { font-size: 1rem; line-height: 1.55; overflow-wrap: break-word; border-radius: 8px; max-width: min(92%, 62ch); }
 #agent-app .ns-msg.user { background: var(--action); color: #fff; }
-#agent-app .ns-turn-status { font-size: 0.95rem; }
-#agent-app .ns-inputbar { border-top: 2px solid var(--ink); padding: 10px; gap: 8px; }
+#agent-app .ns-turn-status-text { font-size: 1rem; white-space: normal; }
+#agent-app .ns-msg table { font-size: 1rem; }
+#agent-app .slow-note { margin: 0; padding: 0 2px; color: var(--muted); }
+#agent-app .ns-msg.trouble { background: var(--notice); white-space: normal; }
+#agent-app .ns-msg.trouble p + :is(p, ul, button) { margin-top: 10px; }
+#agent-app .ns-msg.trouble ul { margin-bottom: 0; padding-left: 1.2em; }
+#agent-app .ns-msg.trouble li { margin-top: 6px; }
+#agent-app .ns-msg.trouble button { min-height: 44px; margin-top: 12px; background: #fff; color: var(--action); border: 2px solid var(--action); border-radius: 6px; font: 700 1rem/1.3 var(--sans); }
+#agent-app .ns-inputbar { flex-wrap: nowrap; border-top: 2px solid var(--ink); padding: 10px; gap: 8px; }
 #agent-app .ns-input { font: 1rem/1.4 var(--sans); min-height: 48px; border: 1px solid var(--muted); border-radius: 6px; padding: 8px 12px; min-width: 0; }
 #agent-app .ns-inputbar button { font: 700 1rem/1.2 var(--sans); min-height: 48px; border-radius: 6px; padding: 8px 16px; white-space: nowrap; }
-#agent-app #ns-newchat { font-weight: 400 !important; padding: 8px 10px; }
-/* New chat has nothing to clear until a question has been asked. */
+/* New chat has nothing to clear until a question has been asked. Then it sits above the
+   conversation, away from Send, so nobody clears an answer by slipping. */
+#agent-app .ns-chat { position: relative; }
 #agent-app .ns-chat:not(:has(.ns-msg.user)) #ns-newchat { display: none; }
+#agent-app .ns-chat:has(.ns-msg.user)::before { content: "Your conversation"; flex: none; padding: 12px 14px; border-bottom: 1px solid var(--line); font-weight: 700; line-height: 1.5; }
+#agent-app #ns-newchat { position: absolute; top: 3px; right: 6px; min-height: 44px; padding: 4px 10px; background: transparent !important; border: 0 !important; color: var(--action) !important; font-weight: 400 !important; text-decoration: underline; text-underline-offset: 3px; }
+#agent-app #ns-newchat:hover:not(:disabled) { background: var(--soft) !important; }
 #agent-app button { margin: 0; }
 
-#agent-app .starters { display: grid; gap: 6px; padding: 0 12px 12px; }
+/* Before the first question the starters follow the greeting, and scroll if there is no room. */
+#agent-app .ns-chat:not(:has(.ns-msg.user)) .ns-msgs { flex: none; }
+#agent-app .starters { flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 2px; padding: 8px 12px 12px; }
 #agent-app .starters p { margin: 0; font-weight: 700; font-size: 0.95rem; }
-#agent-app .starters button { background: #fff; color: var(--action); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 4px; font: 400 1rem/1.35 var(--sans); text-align: left; text-decoration: underline; text-underline-offset: 3px; white-space: normal; }
+#agent-app .starters button { background: #fff; color: var(--action); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; min-height: 44px; padding: 10px 4px; font: 400 1rem/1.35 var(--sans); text-align: left; text-decoration: underline; text-underline-offset: 3px; white-space: normal; }
 #agent-app .starters button:hover { background: var(--soft); }
 #agent-app .ns-chat:has(.ns-msg.user) .starters { display: none; }
 @media (max-width: 560px) { #agent-app .starters button:nth-of-type(n+4) { display: none; } }
@@ -241,6 +284,7 @@ button:hover { background: var(--action-dark); }
 #agent-app .ns-consent-req::before { content: "It will be sent: "; font-weight: 700; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }
 #agent-app .ns-consent-actions button { font: 700 1rem var(--sans); min-height: 44px; border-radius: 6px; white-space: nowrap; }
+#agent-app .ns-consent-actions button[data-d="always"] { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
 #agent-app .ns-consent-actions button.ghost { color: var(--ink); border: 1px solid var(--ink); }
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 #agent-app .cut-notice { background: var(--notice); border-left: 4px solid var(--notice-line); padding: 8px 12px; margin: 0; font-size: 0.95rem; }
@@ -249,7 +293,22 @@ button:hover { background: var(--action-dark); }
 #agent-app .phone-unknown { background: var(--notice); }
 
 #agent-app .ns-settings { border: 0; background: none; }
-#agent-app .ns-settings > summary, .privacy > summary { font: 400 0.95rem var(--sans); color: var(--muted); padding: 8px 0; }
+#agent-app .ns-settings > summary, .privacy > summary { font: 400 0.95rem/1.5 var(--sans); color: var(--muted); padding-top: 11px; padding-bottom: 11px; --arrow-top: 11px; }
+/* The runtime sets its forms in 11 to 13 pixels. */
+#agent-app .ns-settings-body { background: #fff; border: 1px solid var(--muted); border-radius: 8px; padding: 16px; font-size: 1rem; }
+#agent-app .ns-settings-body :is(label, span, div, p, summary, input, select, a), #agent-app .ns-widget :is(div, span, label, legend, input, select, textarea, button) { font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+#agent-app :is(.ns-settings-body, .ns-widget) :is(input:not([type="radio"], [type="checkbox"]), select, textarea) { min-height: 44px; border: 1px solid var(--muted); border-radius: 6px; background-color: #fff; color: var(--ink); }
+#agent-app .ns-settings-body button { font: 700 1rem/1.3 var(--sans); min-height: 44px; border-radius: 6px; margin: 4px 0; }
+#agent-app .ns-settings-body button:not(#ns-apply) { background: #fff; color: var(--action); border: 2px solid var(--action); }
+#agent-app .ns-settings-body button:not(#ns-apply):hover { background: var(--soft); }
+#agent-app .ns-widget button { min-height: 44px; }
+/* While they work, the agents are a row of names. */
+#agent-app:not([data-dev="true"]) .ns-agents :is(.ns-arole, .ns-aaddr) { display: none; }
+#agent-app:not([data-dev="true"]) .ns-agents { gap: 6px; padding: 8px 12px; border-color: var(--muted); border-radius: 8px; }
+#agent-app:not([data-dev="true"]) #ns-anodes { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+#agent-app:not([data-dev="true"]) .ns-anode { margin: 0; padding: 2px 0; border: 0; box-shadow: none; gap: 8px; cursor: default; }
+#agent-app:not([data-dev="true"]) .ns-anode.idle { opacity: 0.65; }
+#agent-app:not([data-dev="true"]) .ns-aname { font-size: 1rem; }
 .privacy { font-size: 0.95rem; }
 .privacy p { margin: 0 0 8px; max-width: 68ch; }
 #agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
@@ -258,8 +317,23 @@ button:hover { background: var(--action-dark); }
 #agent-app .ns-w-label { font-family: inherit; }
 #agent-app .ns-widget label { margin: 0; }
 #agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
-#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-w-choice { color: var(--action); background: #fff; border: 1px solid var(--muted); border-radius: 6px; }
+#agent-app .ns-w-choice:hover:not(:disabled) { background: var(--soft); }
+#agent-app .ns-w-csub { color: var(--muted); }
 #agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+/* Press, disabled and touch states, the same for every control on the site. */
+a, button, summary, label, select { -webkit-tap-highlight-color: rgb(0 0 0 / 12%); }
+button:active:not(:disabled), .call:active, #agent-app button:active:not(:disabled) { transform: translateY(1px); filter: brightness(0.9); }
+button:disabled { cursor: default; opacity: 0.55; }
+/* A field being typed in shows a dark edge. The amber ring stays for buttons and links. */
+:is(input:not([type="radio"], [type="checkbox"]), select, textarea):focus-visible { outline: 3px solid var(--action); outline-offset: 0; }
+/* One arrow for everything that opens, with its text lined up beside it. */
+summary { list-style: none; position: relative; padding-left: 24px !important; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; position: absolute; left: 6px; top: calc(var(--arrow-top, 8px) + 0.75em - 6px); border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
+details[open] > summary::before { transform: rotate(90deg); }
+noscript p { background: var(--notice); border-left: 4px solid var(--notice-line); margin: 0; padding: 12px 16px; }
+
 body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--sans); }
 body > dialog button { margin-right: 8px; }
 .assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 2px solid var(--ink); border-radius: 8px; padding: 24px; font: 1rem var(--sans); }
