@@ -171,3 +171,21 @@ test("the partner is named the same in the manifest, the network and the headers
     assert.match(headers, new RegExp(`${rule} [^;]*https://${PartnerNumbers.HOST}`));
   }
 });
+
+test("a quote that is not word for word is noticed", () => {
+  const right = 'Section 34(1)(a): "no person shall be subject to torture or to inhuman or degrading treatment". It is "a period of one day ... within a radius of forty kilometres".';
+  assert.deepEqual(AnswerNotice.wrongQuotes(right, library), []);
+  const wrong = 'It says "accordingly no person shall be subjected to torture or to inhuman or degrading treatment."';
+  assert.equal(AnswerNotice.wrongQuotes(wrong, library).length, 1);
+});
+
+test("an agent's first step must look something up, and later steps may answer", () => {
+  const tool = (name) => ({ type: "function", function: { name } });
+  const tools = [tool("website_get_section"), tool("render_cruse")];
+  const body = (role, list = tools) => GeminiProxy.buildUpstreamBody({ messages: [{ role, content: "x" }], tools: list, tool_choice: "auto" }, "m", 10);
+  assert.equal(body("user").tool_choice, "required");
+  assert.deepEqual(body("user").tools.map((t) => t.function.name), ["website_get_section"]);
+  assert.equal(body("tool").tool_choice, "auto");
+  assert.equal(body("tool").tools.length, 2);
+  assert.equal(body("user", [tool("render_cruse")]).tool_choice, "auto");
+});
