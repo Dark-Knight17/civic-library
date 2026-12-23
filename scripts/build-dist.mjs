@@ -21,6 +21,8 @@ export class DistBuilder {
     "index.html",
     "styles.css",
     "favicon.svg",
+    "social.png",
+    "404.html",
     "_headers",
     "agent-manifest.json",
     "civic_library.network.json",
