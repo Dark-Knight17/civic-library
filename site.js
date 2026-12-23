@@ -6,6 +6,7 @@
 import { Library } from "./js/library.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
+import { AgentSteps } from "./js/agent-steps.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -59,6 +60,7 @@ export class AssistantMount {
         StarterQuestions.show(booted.engine);
       }
       AnswerNotice.watch(booted.engine, library);
+      new AgentSteps();
       AssistantMount.renameUnsaved();
       new ChatManners(([question]) => MatchingSections.list(library, question));
       CitationLinks.watch(document.querySelector("#agent-app"));
