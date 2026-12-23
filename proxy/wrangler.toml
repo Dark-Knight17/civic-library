@@ -7,7 +7,8 @@ compatibility_date = "2026-12-01"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 # Answers when GEMINI_MODEL is overloaded, slow or out of quota. It has its own free quota.
 GEMINI_BACKUP_MODEL = "gemini-3.1-flash-lite"
-ALLOWED_ORIGINS = "https://civic-library.pages.dev,http://localhost:8090"
+# This site, Legal Aid Finder (which uses the same free default), and local copies of both.
+ALLOWED_ORIGINS = "https://civic-library.pages.dev,https://legal-aid-finder.pages.dev,http://localhost:8090,http://localhost:8091"
 MAX_TOKENS = "4096"
 MAX_BODY_BYTES = "131072"
 DAILY_LIMIT = "450"
