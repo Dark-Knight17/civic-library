@@ -13,6 +13,11 @@ export class App {
   static page = null;
 
   /**
+   * The width from which the book sits beside the desk, as in styles.css.
+   */
+  static WIDE = "(min-width: 60em)";
+
+  /**
    * Find the page's elements.
    *
    * :param library: The loaded Library.
@@ -28,6 +33,7 @@ export class App {
     this.currency = document.querySelector("#currency-note");
     this.contents = document.querySelector("#contents");
     this.page = document.querySelector("#book-page");
+    this.title = document.title;
     // Every section and schedule in the order of the book, for Previous and Next.
     this.order = [];
   }
@@ -45,6 +51,8 @@ export class App {
       return App.page;
     } catch (error) {
       document.querySelector("#load-error").hidden = false;
+      document.querySelector("#contents").hidden = true;
+      document.querySelector("#search-form").hidden = true;
       console.error("The library could not load", error);
       return null;
     }
@@ -311,7 +319,43 @@ export class App {
    */
   onSearch(event) {
     event.preventDefault();
+    if (!window.matchMedia(App.WIDE).matches) {
+      // Put the phone's keyboard away, so it does not cover the results.
+      this.searchInput.blur();
+    }
+    const number = this.searchInput.value.trim().match(/^(?:sections?|sec|s)?[.\s]*(\d{1,3}[a-z]?)$/i);
+    if (number) {
+      this.showNumber(number[1].toUpperCase());
+      return;
+    }
     this.showResults(this.search(this.searchInput.value), this.searchInput.value);
+  }
+
+  /**
+   * Answer a search for a section's number with that section.
+   *
+   * :param number: The number, such as "35".
+   */
+  showNumber(number) {
+    const section = this.library.getSection(number);
+    this.say(section.ok ? "1 section found" : `There is no section ${number}. The Constitution ends at section ${this.library.sections.at(-1).number}.`);
+    this.results.replaceChildren();
+    if (section.ok) {
+      const list = document.createElement("ol");
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("a"), { href: `#s${section.section}`, textContent: `Section ${section.section}: ${section.title}` }));
+      list.append(li);
+      this.results.append(list);
+    }
+  }
+
+  /**
+   * Say above the results what the search found.
+   *
+   * :param text: The words.
+   */
+  say(text) {
+    document.querySelector("#found").textContent = text;
   }
 
   /**
@@ -333,17 +377,14 @@ export class App {
   showResults(found, query) {
     this.results.replaceChildren();
     if (!found.ok) {
-      const p = document.createElement("p");
-      p.textContent = found.reason;
-      this.results.append(p);
+      this.say(found.reason);
       return;
     }
     if (!found.results.length) {
-      const p = document.createElement("p");
-      p.textContent = "Nothing in the Constitution matches those words. Try other words, or ask the question instead.";
-      this.results.append(p);
+      this.say("Nothing in the Constitution matches those words. Try other words, or ask the question instead.");
       return;
     }
+    this.say(found.results.length === 1 ? "1 match" : `The ${found.results.length} closest matches`);
     const list = document.createElement("ol");
     for (const r of found.results) {
       const li = document.createElement("li");
@@ -410,8 +451,14 @@ export class App {
     this.showPage("home", hash);
     const place = hash.match(/^s(\d+[A-Za-z]?)(?:-(\d+[A-Za-z]?))?$/);
     const opened = place ? this.showSection(place[1], place[2] || "") : hash.startsWith("sch-") && this.showSchedule(hash);
-    if (!opened && (hash === "contents" || !wasHome || !this.reader.hidden)) {
-      this.showContents(hash === "contents");
+    const missing = !opened && (place || hash.startsWith("sch-"));
+    const note = document.querySelector("#not-found");
+    note.hidden = !missing;
+    if (missing) {
+      note.textContent = `There is no ${place ? `section ${place[1]}` : "such schedule"} in the Constitution. Choose from the contents below.`;
+    }
+    if (!opened && (missing || hash === "contents" || !wasHome || !this.reader.hidden)) {
+      this.showContents(hash === "contents" || Boolean(missing));
     }
   }
 
@@ -434,6 +481,7 @@ export class App {
         link.removeAttribute("aria-current");
       }
     }
+    document.title = view === "home" ? this.title : `${document.querySelector(`#${view}-heading`).textContent} | Civic Library`;
     if (view !== "home") {
       document.body.classList.remove("reading");
     }
@@ -494,6 +542,9 @@ export class App {
       try {
         await navigator.clipboard.writeText(document.querySelector("#mcp-url").textContent);
         said.textContent = "Copied";
+        setTimeout(() => {
+          said.textContent = "";
+        }, 4000);
       } catch {
         said.textContent = "Select the address and copy it";
       }
@@ -521,10 +572,11 @@ export class App {
     this.contents.hidden = false;
     document.body.classList.remove("reading");
     this.turnTo("");
+    document.title = this.title;
     this.page.scrollTop = 0;
     if (focus) {
       document.querySelector("#contents-heading").focus({ preventScroll: true });
-      if (!window.matchMedia("(min-width: 960px)").matches) {
+      if (!window.matchMedia(App.WIDE).matches) {
         document.querySelector(".book").scrollIntoView();
       }
     }
@@ -629,6 +681,7 @@ export class App {
       target.classList.add("cited");
     }
     this.turnTo(`s${facts.section}`);
+    document.title = `${h.textContent} | Civic Library`;
     this.reveal(target || h);
     return true;
   }
@@ -653,6 +706,9 @@ export class App {
     const text = document.createElement("div");
     text.className = "schedule-text";
     text.textContent = sch.text;
+    if (sch.id === "sch-first") {
+      App.drawStates(text);
+    }
     const later = this.library.laterChanges(sch.name).filter((c) => c.clauses);
     if (later.length) {
       const col = document.createElement("div");
@@ -669,8 +725,41 @@ export class App {
     }
     this.appendHistory(sch.alterations, this.library.pageUrl(sch.pdf_page));
     this.turnTo(sch.id);
+    document.title = `${sch.name} | Civic Library`;
     this.reveal(h);
     return true;
+  }
+
+  /**
+   * Draw the First Schedule's list of states as the table it is in print. If the table cannot
+   * load, the plain text stays.
+   *
+   * :param text: The element that holds the schedule's text.
+   */
+  static async drawStates(text) {
+    try {
+      const response = await fetch(new URL("../data/states.json", import.meta.url));
+      const { before, rows, after } = await response.json();
+      const table = document.createElement("table");
+      table.className = "states";
+      const cells = (tag, scope, words) => words.map((word, i) => {
+        const cell = document.createElement(i ? tag : "th");
+        if (cell.tagName === "TH") {
+          cell.scope = scope;
+        }
+        cell.textContent = word;
+        return cell;
+      });
+      const head = table.createTHead().insertRow();
+      head.append(...cells("th", "col", ["State", "Local Government Areas", "Capital City"]));
+      const body = table.createTBody();
+      for (const row of rows) {
+        body.insertRow().append(...cells("td", "row", [row.state, row.areas, row.capital]));
+      }
+      text.replaceChildren(before, table, after);
+    } catch (error) {
+      console.warn("The table of states could not load", error);
+    }
   }
 
   /**
