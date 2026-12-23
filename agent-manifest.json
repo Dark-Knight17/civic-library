@@ -5,18 +5,19 @@
       "name": "civic_library",
       "front_man": "civic_librarian",
       "hocon": "./civic_library.network.json",
-      "description": "Ask what Nigeria's 1999 Constitution says about your rights, how government works and what has changed. Answers quote the text and name the section.",
+      "description": "Ask what Nigeria's 1999 Constitution says about your rights and how government works, and what the consumer protection law says about things you buy. Answers quote the text and name the section.",
       "tags": [
         "agentified-website",
         "civic",
         "nigeria",
         "constitution",
+        "consumer-rights",
         "rights"
       ],
       "sample_queries": [
         "Can the police detain me for days without taking me to court?",
         "I was arrested in Lagos. Who can help me for free?",
-        "Do I have to answer police questions without a lawyer?",
+        "A shop sold me a fake phone. Can I get a refund?",
         "Can a state now have its own police?",
         "What did the Fifth Alteration in 2023 change?",
         "What does the Police Act say about stop and search?"
@@ -82,7 +83,9 @@
       "get_section",
       "get_schedule",
       "list_changes",
-      "get_library_info"
+      "get_library_info",
+      "search_acts",
+      "get_act_section"
     ]
   }
 }
