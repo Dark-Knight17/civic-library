@@ -5,6 +5,7 @@
 // this file does not import the page script.
 import { Library } from "./js/library.js";
 import { PhoneLinks } from "./js/phone-links.js";
+import { ChatManners } from "./js/chat-manners.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -37,6 +38,7 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      const library = await Library.load();
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
@@ -48,6 +50,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.classList.toggle("ready", !needsKey);
+      document.querySelector("#agent-app").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant connected to this page.";
@@ -55,16 +58,17 @@ export class AssistantMount {
         AssistantMount.greet();
         StarterQuestions.show(booted.engine);
       }
-      AnswerNotice.watch(booted.engine, await Library.load().catch(() => null));
+      AnswerNotice.watch(booted.engine, library);
       AssistantMount.renameUnsaved();
-      AssistantMount.labelInput();
+      new ChatManners(([question]) => MatchingSections.list(library, question));
       CitationLinks.watch(document.querySelector("#agent-app"));
       const partner = new PartnerNumbers(booted.engine);
       PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => (partner.loaded ? null : partner.loading));
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still search and read the Constitution.";
+      status.textContent = "The assistant could not load. Reload the page to try again.";
+      document.querySelector("#agent-app").hidden = true;
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -92,23 +96,6 @@ export class AssistantMount {
     if (first) {
       first.textContent = AssistantMount.GREETING;
     }
-  }
-
-  /**
-   * Name the message box and say what to type in it. The runtime puts its own general words
-   * back after each turn.
-   */
-  static labelInput() {
-    const input = document.querySelector("#ns-input");
-    const bar = document.querySelector("#agent-app .ns-inputbar");
-    input.setAttribute("aria-label", "Your question");
-    const label = () => {
-      if (bar.dataset.turnActive === "false") {
-        input.placeholder = "Type your question";
-      }
-    };
-    label();
-    new MutationObserver(label).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
   }
 
   /**
@@ -363,23 +350,10 @@ export class StarterQuestions {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = question;
-      button.addEventListener("click", StarterQuestions.ask.bind(null, question));
+      button.addEventListener("click", ChatManners.ask.bind(ChatManners, question));
       group.append(button);
     }
     bar.before(group);
-  }
-
-  /**
-   * Send a question as if the visitor had typed it.
-   *
-   * :param question: The question.
-   */
-  static ask(question) {
-    const input = document.querySelector("#ns-input");
-    input.value = question;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    document.querySelector("#ns-send").click();
-    input.focus();
   }
 }
 
@@ -493,6 +467,37 @@ export class AnswerNotice {
     note.setAttribute("role", "status");
     note.textContent = text;
     answer.after(note);
+  }
+}
+
+/**
+ * What the library can offer without the AI: the sections its own search finds for a question.
+ */
+export class MatchingSections {
+  /**
+   * How many sections to offer.
+   */
+  static COUNT = 4;
+
+  /**
+   * List the sections that match a question.
+   *
+   * :param library: The loaded Library.
+   * :param question: The visitor's question.
+   * :return: The elements to show, or none when nothing matches.
+   */
+  static list(library, question) {
+    const found = library.search(question, MatchingSections.COUNT);
+    if (!found.ok || !found.results.length) {
+      return [];
+    }
+    const list = document.createElement("ul");
+    for (const { link, cite, title } of found.results) {
+      const item = document.createElement("li");
+      item.append(Object.assign(document.createElement("a"), { className: "cite-link", href: link, textContent: cite }), `: ${title}`);
+      list.append(item);
+    }
+    return [Object.assign(document.createElement("p"), { textContent: "These sections match your words. Open one to read it:" }), list];
   }
 }
 
