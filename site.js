@@ -3,6 +3,7 @@
 // The page needs the mount markup from assistant-section.html.
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
+import { Library } from "./js/library.js";
 import { PhoneLinks } from "./js/phone-links.js";
 
 /**
@@ -53,11 +54,11 @@ export class AssistantMount {
         AssistantMount.greet();
         StarterQuestions.show(booted.engine);
       }
-      AnswerNotice.watch(booted.engine);
+      AnswerNotice.watch(booted.engine, await Library.load().catch(() => null));
       AssistantMount.renameUnsaved();
       CitationLinks.watch(document.querySelector("#agent-app"));
       const partner = new PartnerNumbers(booted.engine);
-      PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => partner.loading);
+      PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => (partner.loaded ? null : partner.loading));
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -363,8 +364,8 @@ export class StarterQuestions {
 }
 
 /**
- * Adds what an answer leaves out: that it stopped early, because half a rule can mislead, or
- * where its Sixth Alteration wording comes from. A model can
+ * Adds what an answer leaves out: that it stopped early, because half a rule can mislead, that a
+ * quote is not the exact wording, or where its Sixth Alteration wording comes from. A model can
  * stop at its length limit, at a provider's filter on long quotes, or when the connection drops.
  */
 export class AnswerNotice {
@@ -373,14 +374,16 @@ export class AnswerNotice {
    */
   static COMPLETE = new Set(["stop", "tool_calls"]);
   static TEXT = "This answer stopped early, so part of it is missing. Open the sections it names to read them in full, or ask again.";
+  static QUOTE_TEXT = "Some words in quotation marks here are not exactly what the Constitution says. Open the section to read the real wording before you rely on it.";
   static SOURCE_TEXT = "The Sixth Alteration wording here is from the Bill as sent to the State Houses of Assembly. We have not yet seen the Act as published in the Official Gazette.";
 
   /**
    * Check each answer when its turn ends.
    *
    * :param engine: The runtime's engine, whose trace reports each model reply.
+   * :param library: The loaded Library, to check quotes against, or null.
    */
-  static watch(engine) {
+  static watch(engine, library = null) {
     const bar = document.querySelector("#agent-app .ns-inputbar");
     if (!bar || !engine.trace?.addEventListener) {
       return;
@@ -399,6 +402,9 @@ export class AnswerNotice {
         }
         if (AnswerNotice.needsSource(answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.SOURCE_TEXT);
+        }
+        if (library && AnswerNotice.wrongQuotes(answer.textContent, library).length) {
+          AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
         last = undefined;
       }
@@ -426,6 +432,31 @@ export class AnswerNotice {
    */
   static needsSource(text) {
     return /Sixth Alteration/i.test(text) && !/gazett/i.test(text);
+  }
+
+  /**
+   * Find the quotes in an answer that are not in the Constitution word for word. The agents are
+   * told to copy the text, but a model can quote from memory. Short quotes are skipped, because
+   * people also put quotation marks around single terms.
+   *
+   * :param text: The answer's text.
+   * :param library: The loaded Library.
+   * :return: The quotes that do not match.
+   */
+  static wrongQuotes(text, library) {
+    const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes]))} `;
+    const wrong = [];
+    for (const [, quote] of text.matchAll(/["“]([^"“”]+)["”]/g)) {
+      // Words in square brackets are the writer's own, and "..." marks a cut.
+      for (const piece of quote.split(/\.{3}|…|\[[^\]]*\]/)) {
+        const words = plain(piece);
+        if (words.split(" ").length >= 6 && !AnswerNotice.corpus.includes(` ${words} `)) {
+          wrong.push(piece.trim());
+        }
+      }
+    }
+    return wrong;
   }
 
   /**
@@ -527,7 +558,7 @@ export class CitationLinks {
 
 /**
  * Reads Legal Aid Finder's own list of phone numbers once its assistant has answered, so that
- * PhoneLinks can mark a number that either assistant got wrong. Nothing is read before the
+ * PhoneLinks can remove a number that either assistant got wrong. Nothing is read before the
  * visitor has agreed to contact that site.
  */
 export class PartnerNumbers {
@@ -545,6 +576,7 @@ export class PartnerNumbers {
   constructor(engine) {
     this.numbers = new Set();
     this.loading = null;
+    this.loaded = false;
     engine.trace?.addEventListener?.("event", (event) => {
       if (!this.loading && event.detail.kind === "agent_result" && event.detail.origin === PartnerNumbers.HOST) {
         this.loading = this.load();
@@ -553,7 +585,7 @@ export class PartnerNumbers {
   }
 
   /**
-   * Read the numbers. When a file cannot be read, its numbers stay marked as unchecked.
+   * Read the numbers. When a file cannot be read, no number can be checked, so PhoneLinks removes them all.
    */
   async load() {
     try {
@@ -565,9 +597,10 @@ export class PartnerNumbers {
       for (const match of files.join("\n").matchAll(/"(\d{3,11})"/g)) {
         this.numbers.add(match[1]);
       }
+      this.loaded = true;
     } catch (error) {
       console.warn("Could not read Legal Aid Finder's numbers", error);
-      this.loading = null;
+      this.loaded = true;
     }
   }
 }

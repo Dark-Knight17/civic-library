@@ -113,7 +113,7 @@ button:hover { background: var(--green-dark); }
 /* Citations the assistant writes become links to the reader (site.js). */
 #agent-app a.cite-link { color: var(--green); font-weight: 600; text-decoration: underline; }
 
-/* Phone numbers from Legal Aid Finder: linked when it sent them, marked when it did not (site.js). */
+/* Phone numbers from Legal Aid Finder: linked when its directory has them, removed when not (js/phone-links.js). */
 #agent-app a.phone-link { font-weight: 700; white-space: nowrap; }
 #agent-app .phone-unknown { background: var(--warn-bg); border-bottom: 2px solid var(--warn-line); }
 
