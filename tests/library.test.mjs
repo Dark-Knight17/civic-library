@@ -232,3 +232,12 @@ test("the table of states holds every letter of the First Schedule's list, in it
   assert.equal(rows.length, 36);
   assert.match(rows.find((r) => r.state === "Akwa Ibom").areas, /^Abak, .*, Uyo$/);
 });
+
+test("quotation marks come off a section's name, and stay on the Constitution's words", () => {
+  const same = (text) => assert.equal(CitationLinks.unquoted(text), text);
+  assert.equal(CitationLinks.unquoted('under "Section 28(1)". See “Section 28(2)”.'), "under Section 28(1). See Section 28(2).");
+  assert.equal(CitationLinks.unquoted('"Sections 35(4) and (5)", "Section 35(7)(a)," and "Section 35 and Section 36"'), "Sections 35(4) and (5), Section 35(7)(a), and Section 35 and Section 36");
+  same('"subject to section 28(1) of this Constitution"');
+  same('Section 35(4): "a reasonable time" under Section 35(5) means "one day"');
+  same('"Section 35 of this Constitution applies"');
+});

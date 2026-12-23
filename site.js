@@ -513,6 +513,27 @@ export class CitationLinks {
   static PATTERN = /\b(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
 
   /**
+   * Quotation marks around nothing but citations, such as "Section 28(1)" or "Sections 35 and 36".
+   */
+  static QUOTED = (() => {
+    const part = String.raw`\([0-9A-Za-z]{1,4}\)`;
+    const cite = String.raw`(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
+    const more = String.raw`(?:,\s*(?:and\s+)?|\s+(?:and|or|to)\s+)(?:${cite}|${part}|\d{1,3}[A-Z]?(?:\s*${part})*)`;
+    return new RegExp(`["“](${cite}(?:${more})*[.,;]?)["”]`, "g");
+  })();
+
+  /**
+   * Take the quotation marks off citations. They belong around the Constitution's words, and a
+   * model sometimes puts them around a section's name.
+   *
+   * :param text: The answer's text.
+   * :return: The text without them.
+   */
+  static unquoted(text) {
+    return text.replace(CitationLinks.QUOTED, "$1");
+  }
+
+  /**
    * The page address a citation opens. "Section 35(7)(a)" opens subsection (7), because
    * paragraphs have no address of their own.
    *
@@ -566,6 +587,7 @@ export class CitationLinks {
     }
     for (const node of nodes) {
       const fragment = document.createDocumentFragment();
+      node.nodeValue = CitationLinks.unquoted(node.nodeValue);
       let end = 0;
       for (const match of node.nodeValue.matchAll(CitationLinks.PATTERN)) {
         fragment.append(node.nodeValue.slice(end, match.index));
