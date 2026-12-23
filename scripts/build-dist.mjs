@@ -38,6 +38,7 @@ export class DistBuilder {
     "data",
     "runtime",
     "bridge",
+    "fonts",
     ".well-known",
   ];
 
