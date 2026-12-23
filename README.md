@@ -1,7 +1,7 @@
 # Civic Library
 
-Nigeria's 1999 Constitution (as altered to 2023), searchable in plain words, with a change log and an
-assistant that answers from the text and names the section. An open agentic website for the Open
+Nigeria's 1999 Constitution (as altered to 2023) and its consumer protection law, searchable in plain
+words, with a change log and an assistant that answers from the text and names the section. An open agentic website for the Open
 Agentic Web Challenge.
 
 ## Layout
@@ -9,13 +9,18 @@ Agentic Web Challenge.
 - `index.html`, `styles.css`, `favicon.svg`: the page.
 - `js/library.js`: the data and rules (search, sections, schedules, changes). The page, the assistant's
   actions and the bridge all use it.
+- `js/acts.js`: the Acts beside the Constitution, with the same search and reading.
 - `js/app.js`: the page's search, reader, chapter list and change log.
-- `site-actions.js`: the five read-only actions the agents call as `website_*` tools.
+- `site-actions.js`: the seven read-only actions the agents call as `website_*` tools.
 - `site.js`: boots the assistant; turns "Section 35(4)" in answers into links to the reader.
 - `civic_library.hocon`: the agent network (source). `civic_library.network.json` is built from it.
 - `agent-manifest.json`, `links.json`: public agent files.
 - `bridge/bridge-actions.js`: the reads other agentic sites may call.
 - `data/constitution.json`, `data/changes.json`: the text and the later-changes log.
+- `data/acts.json`: the Acts. Now the consumer parts of the Federal Competition and Consumer Protection
+  Act, 2018 (FCCPA): sections 1, 2, 114 to 155 and some definitions of section 167.
+- `tools/build_acts.py`: builds `data/acts.json` from `tools/sources/`, which holds the text typed out
+  from the gazette's scan, misprints included.
 - `tools/parse_constitution.py`: rebuilds `data/constitution.json` from the PLAC PDF.
 - `tools/check_constitution.py`: fails if any word of the PDF's text is missing from
   `data/constitution.json`, or was added to it. Run it after every rebuild.
@@ -44,12 +49,14 @@ Any assistant that supports custom Model Context Protocol (MCP) connectors (Stre
 
 - **URL:** `https://civic-library-proxy.civic-library.workers.dev/mcp`
 - **Access:** Read-only, stateless, public text, CORS open to any origin (`*`), rate-limited per IP.
-- **Tools** (the same five read-only tools used by this page, backed by `js/library.js`):
+- **Tools** (the same seven read-only tools used by this page, backed by `js/library.js`):
   - `search_constitution` — Search Nigeria's 1999 Constitution (as altered to 2023) and Sixth Alteration (2026) substitutions/insertions by plain words.
   - `get_section` — Read the exact current text of a section or subsection, including `old_wording` and `later_changes` where altered.
   - `get_schedule` — Read any of the seven Schedules (optionally filtered by keywords), with later changes.
   - `list_changes` — List the First to Fifth Alterations (2010–2023) and later changes such as the Sixth Alteration (2026).
   - `get_library_info` — Read what the library holds and does not hold, edition, currency, and the non-legal-advice notice.
+  - `search_acts` — Search the Acts, such as the FCCPA on refunds, faulty goods, prices and complaints.
+  - `get_act_section` — Read the exact text of a section or subsection of an Act.
 
 ## Build, serve, check
 
