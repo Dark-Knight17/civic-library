@@ -424,14 +424,14 @@ export class AnswerNotice {
   }
 
   /**
-   * Tell whether an answer uses Sixth Alteration wording without saying where it comes from. The
+   * Tell whether an answer quotes or cites Sixth Alteration wording without saying where it comes from. The
    * agents are told to say it, but a model can forget, and the reader must know.
    *
    * :param text: The answer's text.
    * :return: True when the note is missing.
    */
   static needsSource(text) {
-    return /Sixth Alteration/i.test(text) && !/gazett/i.test(text);
+    return /Sixth Alteration/i.test(text) && /["“]|clause \d/i.test(text) && !/gazett/i.test(text);
   }
 
   /**

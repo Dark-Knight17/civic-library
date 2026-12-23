@@ -85,6 +85,7 @@ test("an answer with Sixth Alteration wording must say where it comes from", () 
   assert.equal(AnswerNotice.needsSource("Section 214(3) (Sixth Alteration Bill, 2026, clause 16)"), true);
   assert.equal(AnswerNotice.needsSource("The Sixth Alteration... the gazetted Act has not been seen."), false);
   assert.equal(AnswerNotice.needsSource("Section 35(4)"), false);
+  assert.equal(AnswerNotice.needsSource("Hello! I can explain the Sixth Alteration on state police."), false);
 });
 
 test("a rename shows only on a subsection that uses the renamed words", () => {
