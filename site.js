@@ -4,6 +4,7 @@
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
 import { Library } from "./js/library.js";
+import { Act } from "./js/acts.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
@@ -19,7 +20,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask about your rights or how government works. I answer from the Constitution and name each section, so you can open it and check. I'm not a lawyer.";
+  static GREETING = "Ask about your rights, how government works, or something you bought. I answer from the law and name each section, so you can open it and check. I'm not a lawyer.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -63,6 +64,7 @@ export class AssistantMount {
       new AgentSteps();
       AssistantMount.renameUnsaved();
       new ChatManners(([question]) => MatchingSections.list(library, question));
+      CitationLinks.acts = library.acts;
       CitationLinks.watch(document.querySelector("#agent-app"));
       const partner = new PartnerNumbers(booted.engine);
       PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => (partner.loaded ? null : partner.loading));
@@ -370,7 +372,7 @@ export class AnswerNotice {
    */
   static COMPLETE = new Set(["stop", "tool_calls"]);
   static TEXT = "This answer stopped early, so part of it is missing. Open the sections it names to read them in full, or ask again.";
-  static QUOTE_TEXT = "Some words in quotation marks here are not exactly what the Constitution says. Open the section to read the real wording before you rely on it.";
+  static QUOTE_TEXT = "Some words in quotation marks here are not exactly what the law says. Open the section to read the real wording before you rely on it.";
   static SOURCE_TEXT = "The Sixth Alteration wording here is from the Bill as sent to the State Houses of Assembly. We have not yet seen the Act as published in the Official Gazette.";
 
   /**
@@ -443,7 +445,7 @@ export class AnswerNotice {
    */
   static wrongQuotes(text, library) {
     const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-    AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes]))} `;
+    AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes, library.acts.map((a) => a.sections)]))} `;
     const wrong = [];
     // A section's name in quotation marks is not a quote.
     for (const [, quote] of CitationLinks.unquoted(text).matchAll(/["“]([^"“”]+)["”]/g)) {
@@ -490,12 +492,14 @@ export class MatchingSections {
    * :return: The elements to show, or none when nothing matches.
    */
   static list(library, question) {
-    const found = library.search(question, MatchingSections.COUNT);
-    if (!found.ok || !found.results.length) {
+    const books = [library, ...library.acts];
+    const results = (Act.CONSUMER.test(question) ? books.reverse() : books)
+      .map((book) => book.search(question, MatchingSections.COUNT)).find((found) => found.ok && found.results.length)?.results;
+    if (!results) {
       return [];
     }
     const list = document.createElement("ul");
-    for (const { link, cite, title } of found.results) {
+    for (const { link, cite, title } of results) {
       const item = document.createElement("li");
       item.append(Object.assign(document.createElement("a"), { className: "cite-link", href: link, textContent: cite }), `: ${title}`);
       list.append(item);
@@ -513,14 +517,45 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
    */
-  static PATTERN = /\b(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
+  static PATTERN = /\b(?:(FCCPA)\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
+
+  /**
+   * The Acts the library holds, whose sections have the same numbers as the Constitution's.
+   */
+  static acts = [];
+
+  /**
+   * Which law a citation is from. "FCCPA Section 122" and "Section 122 of the FCCPA" say so.
+   * In a list such as "FCCPA Section 122 and Section 132", the name covers them all.
+   * Without a name, it is the Constitution's, unless the message only speaks of an Act.
+   *
+   * :param match: A match of PATTERN.
+   * :param message: The whole message's text.
+   * :return: The Act, null for the Constitution, or undefined for a law the library does not hold.
+   */
+  static lawOf(match, message) {
+    const after = match.input.slice(match.index + match[0].length, match.index + match[0].length + 90);
+    const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w']*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
+    const listed = match.input.slice(0, match.index).match(/\b([A-Z]{4,})\s+[Ss]ections?\s[^.;:A-Z]*(?:[Ss]ections?[^.;:A-Z]*)*$/)?.[1];
+    const act = CitationLinks.acts.find((a) => match[1] === a.short || (!named && listed === a.short) || named === a.short || (named.length > 3 && a.name.startsWith(named)));
+    if (act) {
+      return act;
+    }
+    if (named.endsWith("Act") && named !== "Act" && !named.includes("Alteration")) {
+      return undefined;
+    }
+    if (named === "Constitution" || /Constitution/.test(message)) {
+      return null;
+    }
+    return CitationLinks.acts.find((a) => message.includes(a.short) || message.includes(a.name.split(",")[0])) || null;
+  }
 
   /**
    * Quotation marks around nothing but citations, such as "Section 28(1)" or "Sections 35 and 36".
    */
   static QUOTED = (() => {
     const part = String.raw`\([0-9A-Za-z]{1,4}\)`;
-    const cite = String.raw`(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
+    const cite = String.raw`(?:FCCPA\s+)?(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
     const more = String.raw`(?:,\s*(?:and\s+)?|\s+(?:and|or|to)\s+)(?:${cite}|${part}|\d{1,3}[A-Z]?(?:\s*${part})*)`;
     // The clause of a later Bill can follow, as in "Section 214(3) (Sixth Alteration Bill, 2026, clause 16)".
     const bill = String.raw`(?:\s*\([^()"“”]*(?:Alteration|clause)[^()"“”]*\))?`;
@@ -544,11 +579,12 @@ export class CitationLinks {
    *
    * :param section: The section number, such as "35".
    * :param rest: What follows it, such as "(7)(a)", or "".
+   * :param act: The Act it is from, or null for the Constitution.
    * :return: The address, such as "#s35-7".
    */
-  static target(section, rest) {
+  static target(section, rest, act = null) {
     const subsection = (rest || "").match(/^\((\d+[A-Z]?)\)/);
-    return `#s${section}${subsection ? `-${subsection[1]}` : ""}`;
+    return `#${act ? `${act.id}-` : "s"}${section}${subsection ? `-${subsection[1]}` : ""}`;
   }
 
   /**
@@ -595,10 +631,14 @@ export class CitationLinks {
       node.nodeValue = CitationLinks.unquoted(node.nodeValue);
       let end = 0;
       for (const match of node.nodeValue.matchAll(CitationLinks.PATTERN)) {
+        const act = CitationLinks.lawOf(match, element.textContent);
+        if (act === undefined || (act && !act.section(match[2]))) {
+          continue;
+        }
         fragment.append(node.nodeValue.slice(end, match.index));
         const a = document.createElement("a");
         a.className = "cite-link";
-        a.href = CitationLinks.target(match[1], match[2]);
+        a.href = CitationLinks.target(match[2], match[3], act);
         a.textContent = match[0];
         a.title = `Open ${match[0]} in the reader`;
         fragment.append(a);

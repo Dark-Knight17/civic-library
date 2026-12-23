@@ -9,7 +9,7 @@ import { PhoneLinks } from "../js/phone-links.js";
 import { GeminiProxy } from "../proxy/src/index.js";
 
 const read = (file) => JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url)));
-const library = new Library(read("constitution.json"), read("changes.json"));
+const library = new Library(read("constitution.json"), read("changes.json"), read("acts.json"));
 const cites = (list) => (list || []).map((x) => x.cite);
 
 test("a subsection comes with the subsections that limit or define it", () => {
@@ -70,7 +70,7 @@ test("highlighting marks the matching words and keeps the text", () => {
 });
 
 test("citations link to the subsection they name", () => {
-  const link = (text) => [...text.matchAll(CitationLinks.PATTERN)].map((m) => CitationLinks.target(m[1], m[2]));
+  const link = (text) => [...text.matchAll(CitationLinks.PATTERN)].map((m) => CitationLinks.target(m[2], m[3]));
   assert.deepEqual(link("Section 35, Section 35(4), Section 35(7)(a) and Section 317A(7)"), ["#s35", "#s35-4", "#s35-7", "#s317A-7"]);
 });
 
@@ -243,4 +243,49 @@ test("quotation marks come off a section's name, and stay on the Constitution's 
   same('"subject to section 28(1) of this Constitution"');
   same('Section 35(4): "a reasonable time" under Section 35(5) means "one day"');
   same('"Section 35 of this Constitution applies"');
+});
+
+test("the consumer Act keeps the shape and the words of the gazette", () => {
+  const act = library.act("FCCPA");
+  assert.equal(act.sections.length, 45);
+  assert.deepEqual(act.sections.map((s) => s.number), ["1", "2", ...Array.from({ length: 42 }, (_, i) => String(114 + i)), "167"]);
+  for (const s of act.sections) {
+    assert.ok(s.title && s.pdf_page && s.subsections.every((p) => p.text), s.number);
+  }
+  assert.match(act.section("132").text, /Within three months after the delivery of any goods to a consumer/);
+  assert.match(act.section("167").text, /undertaking/);
+});
+
+test("consumer questions find the sections on refunds, prices and complaints", () => {
+  const found = (q) => library.searchActs(q).laws[0].results.map((r) => r.cite);
+  const fake = found("A shop sold me a fake phone and won't refund me");
+  assert.equal(fake[0], "FCCPA Section 122");
+  assert.ok(fake.includes("FCCPA Section 132(2)"));
+  assert.match(found("They charged me more than the displayed price")[0], /^FCCPA Section 115/);
+  assert.match(found("How do I complain?")[0], /^FCCPA Section 146/);
+  assert.equal(library.searchActs("").ok, false);
+});
+
+test("a section of the Act is read with the Act's own citation, address and gazette page", () => {
+  const read = library.getActSection("FCCPA", "132", "2");
+  assert.equal(read.cite, "FCCPA Section 132(2)");
+  assert.equal(read.link, "#fccpa-132-2");
+  assert.match(read.source_page, /FCCPA-2018\.pdf#page=\d+$/);
+  assert.equal(library.getActSection("FCCPA", "60").ok, false);
+  assert.equal(library.getActSection("CAMA", "1").ok, false);
+});
+
+test("a citation links to the law it names", () => {
+  CitationLinks.acts = library.acts;
+  const link = (text) => [...text.matchAll(CitationLinks.PATTERN)].map((m) => {
+    const act = CitationLinks.lawOf(m, text);
+    return act === undefined ? "" : CitationLinks.target(m[2], m[3], act);
+  });
+  assert.deepEqual(link("FCCPA Section 122 and Section 132(2). Section 36(1) of the Constitution."), ["#fccpa-122", "#fccpa-132-2", "#s36-1"]);
+  assert.deepEqual(link("Section 122 of the Federal Competition and Consumer Protection Act, 2018"), ["#fccpa-122"]);
+  assert.deepEqual(link("The FCCPA protects you. See Section 131(1)."), ["#fccpa-131-1"]);
+  assert.deepEqual(link("Section 35(4)"), ["#s35-4"]);
+  assert.deepEqual(link("Section 66 of the Police Act"), [""]);
+  assert.equal(CitationLinks.unquoted('See "FCCPA Section 122".'), "See FCCPA Section 122.");
+  CitationLinks.acts = [];
 });
