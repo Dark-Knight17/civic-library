@@ -133,7 +133,11 @@ test("the backup model answers when the main one cannot, and only then", async (
   // Neither can: one last try, then the main model's own status.
   assert.deepEqual(await models({ main: [{ status: 503 }, { status: 200 }], backup: [{ status: 503 }] }), [200, "main", "main backup* main"]);
   assert.deepEqual(await models({ main: [{ status: 503 }, { status: 503 }], backup: [{ status: 503 }] }), [503, "main", "main backup* main"]);
-  assert.deepEqual(await models({ main: [{ status: 429 }], backup: [{ status: 429 }] }), [429, "main", "main backup*"]);
+  // Out of quota for the minute: wait, then ask both again.
+  GeminiProxy.MINUTE_DELAY_MS = 0;
+  assert.deepEqual(await models({ main: [{ status: 429 }, { status: 429 }], backup: [{ status: 429 }, { status: 200 }] }), [200, "backup", "main backup* main backup*"]);
+  assert.equal(GeminiProxy.isDaily("GenerateRequestsPerDayPerProjectPerModel-FreeTier"), true);
+  assert.equal(GeminiProxy.isDaily("GenerateRequestsPerMinutePerProjectPerModel-FreeTier"), false);
 });
 
 test("a refused signature is replaced, and the visitor's messages stay as they were", async () => {
@@ -217,4 +221,14 @@ test("a reply that breaks off is asked for again, and never passed on when a who
 test("an answer that ends mid-sentence is noticed even when the model says it finished", () => {
   assert.equal(AnswerNotice.isCut("stop", "call toll-free on 0800 647 2428 or"), true);
   assert.equal(AnswerNotice.isCut("stop", "Call 0803 532 0951"), false);
+});
+
+test("the table of states holds every letter of the First Schedule's list, in its state's row", () => {
+  const { before, rows, after } = JSON.parse(readFileSync(new URL("../data/states.json", import.meta.url), "utf8"));
+  const letters = (text) => [...text.toLowerCase().replace(/[^a-z0-9]/g, "")].sort().join("");
+  const schedule = library.schedules.find((x) => x.id === "sch-first").text;
+  const table = rows.map((r) => r.state + r.areas + r.capital).join("");
+  assert.equal(letters(`${before}State Local Government Areas Capital City${table}${after}`), letters(schedule));
+  assert.equal(rows.length, 36);
+  assert.match(rows.find((r) => r.state === "Akwa Ibom").areas, /^Abak, .*, Uyo$/);
 });
