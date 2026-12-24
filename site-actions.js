@@ -174,7 +174,7 @@ class SiteActions {
   static searchActsAction() {
     return {
       name: "search_acts",
-      description: "Search the Acts the library holds beside the Constitution. Now: the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons and complaints about officers; and the Anti-Torture Act, 2017. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'Police Act Section 35(2)', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it.",
+      description: "Search the Acts the library holds beside the Constitution. Now: the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons and complaints about officers; the Anti-Torture Act, 2017; and the Labour Act, on pay, deductions, notice, sacking, leave, maternity, hours, redundancy, apprentices, child labour and domestic workers. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'Police Act Section 35(2)', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it. who_it_covers says who an Act protects when that is not everyone.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -197,14 +197,14 @@ class SiteActions {
   static actSectionAction() {
     return {
       name: "get_act_section",
-      description: "Read the exact text of one section of an Act, or one subsection. FCCPA sections most asked about: 122 (return goods for a full refund), 132 (three months to return faulty goods), 131 (right to good quality), 130 (bad service), 115 (displayed price), 118 (receipt), 120 (cancel a booking), 125 (misleading claims), 127 and 129 (unfair terms), 136 (injury or damage), 145 (the seller must prove), 146 (how to complain), 167 (definitions). Police Act: 32 (no arrest over a debt or contract), 34 (handcuffs), 35 (rights on arrest), 36 (no arrest in place of someone else), 37 (humane treatment), 38 (arrest without a warrant), 43 (taken to a station), 49 to 51 and 54 (stop and search), 59 (search warrant), 60 (statements), 62 to 64 (bail), 83 (protests), 90 (missing persons), 131 and 133 (complaints about officers). Anti-Torture Act: 2 (what torture is), 4 (forced confessions), 5 and 6 (complaints), 7 (doctor), 9 (penalties).",
+      description: "Read the exact text of one section of an Act, or one subsection. FCCPA sections most asked about: 122 (return goods for a full refund), 132 (three months to return faulty goods), 131 (right to good quality), 130 (bad service), 115 (displayed price), 118 (receipt), 120 (cancel a booking), 125 (misleading claims), 127 and 129 (unfair terms), 136 (injury or damage), 145 (the seller must prove), 146 (how to complain), 167 (definitions). Police Act: 32 (no arrest over a debt or contract), 34 (handcuffs), 35 (rights on arrest), 36 (no arrest in place of someone else), 37 (humane treatment), 38 (arrest without a warrant), 43 (taken to a station), 49 to 51 and 54 (stop and search), 59 (search warrant), 60 (statements), 62 to 64 (bail), 83 (protests), 90 (missing persons), 131 and 133 (complaints about officers). Anti-Torture Act: 2 (what torture is), 4 (forced confessions), 5 and 6 (complaints), 7 (doctor), 9 (penalties). Labour Act: 5 (deductions), 7 (written terms), 11 (notice), 13 (hours and rest), 15 (when pay is due), 16 (sick leave), 18 (annual leave), 20 (redundancy), 54 (maternity), 59 (children), 73 (forced labour), 81 (complaints), 91 (who is a worker).",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["act", "section"],
         properties: {
-          act: { type: "string", enum: ["FCCPA", "Police Act", "Anti-Torture Act"], description: "Which Act." },
+          act: { type: "string", enum: ["FCCPA", "Police Act", "Anti-Torture Act", "Labour Act"], description: "Which Act." },
           section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '122'." },
           subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '2'." },
         },
