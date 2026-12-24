@@ -13,6 +13,7 @@
    "holds": "The parts that protect consumers: sections 1 and 2, Parts XV to XVII (sections 114 to 155) and the definitions they use from section 167. The parts on competition, mergers and running the Commission are not here.",
    "open": "XV",
    "topic": "goods",
+   "next": "To complain, see FCCPA Section 146.",
    "sections": [
     {
      "number": "1",
@@ -1057,6 +1058,7 @@
    "holds": "The parts on what the police must do and may do: sections 1 to 5, 31 to 90, 96 to 104, 131 to 137, 141 and 142. They cover arrest, search, statements, bail, warrants, found property, offences and complaints about officers. The parts on running the Police Force are not here.",
    "open": "VII",
    "topic": "police",
+   "next": "To complain about an officer, see Police Act Sections 131 and 133.",
    "sections": [
     {
      "number": "1",
@@ -3085,6 +3087,7 @@
    "holds": "The whole Act, 14 sections. The scan cuts off the section numbers, so they follow the order of the sections, which matches the published Act. Some writers use the Bill's numbers, which are one lower from section 5 on.",
    "open": "",
    "topic": "torture",
+   "next": "To complain, see Anti-Torture Act Sections 5 and 6.",
    "sections": [
     {
      "number": "1",
@@ -4647,6 +4650,7 @@
    "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
    "open": "I",
    "topic": "violence",
+   "next": "To ask a court for protection, see VAPP Act Section 28. For the help a victim is owed, see VAPP Act Section 38.",
    "sections": [
     {
      "number": "1",
@@ -6049,6 +6053,7 @@
    },
    "open": "I",
    "topic": "work",
+   "next": "To complain to a court, see Labour Act Section 81(1).",
    "sections": [
     {
      "number": "1",
@@ -7579,6 +7584,7 @@
    },
    "open": "",
    "topic": "records",
+   "next": "You can ask in writing or by speaking to an official, who must write it down: FOI Act Section 3(4). If the body refuses, or does not answer in time, you can go to court within 30 days: FOI Act Section 20.",
    "sections": [
     {
      "number": "1",
@@ -8351,6 +8357,7 @@
    "holds": "The parts on people's rights over their personal data, what those who hold it must do, and complaints: sections 1 to 3, 24 to 40, 46 to 53, 63 and 65. The parts on running the Commission, sending data abroad and registration are not here.",
    "open": "VI",
    "topic": "data",
+   "next": "To complain to the Nigeria Data Protection Commission, see Data Protection Act Section 46. To claim damages, see Data Protection Act Section 51.",
    "sections": [
     {
      "number": "1",

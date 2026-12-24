@@ -25,6 +25,7 @@ ACTS = [{
     "sections": 45,
     "open": "XV",
     "topic": "goods",
+    "next": "To complain, see FCCPA Section 146.",
 }, {
     "id": "police",
     "short": "Police Act",
@@ -40,6 +41,7 @@ ACTS = [{
     "sections": 83,
     "open": "VII",
     "topic": "police",
+    "next": "To complain about an officer, see Police Act Sections 131 and 133.",
 }, {
     "id": "torture",
     "short": "Anti-Torture Act",
@@ -55,6 +57,7 @@ ACTS = [{
     "sections": 14,
     "open": "",
     "topic": "torture",
+    "next": "To complain, see Anti-Torture Act Sections 5 and 6.",
 }, {
     "id": "child",
     "short": "Child's Rights Act",
@@ -98,6 +101,7 @@ ACTS = [{
     "sections": 48,
     "open": "I",
     "topic": "violence",
+    "next": "To ask a court for protection, see VAPP Act Section 28. For the help a victim is owed, see VAPP Act Section 38.",
 }, {
     "id": "labour",
     "short": "Labour Act",
@@ -119,6 +123,7 @@ ACTS = [{
     "sections": 55,
     "open": "I",
     "topic": "work",
+    "next": "To complain to a court, see Labour Act Section 81(1).",
 }, {
     "id": "foi",
     "short": "FOI Act",
@@ -140,6 +145,7 @@ ACTS = [{
     "sections": 32,
     "open": "",
     "topic": "records",
+    "next": "You can ask in writing or by speaking to an official, who must write it down: FOI Act Section 3(4). If the body refuses, or does not answer in time, you can go to court within 30 days: FOI Act Section 20.",
 }, {
     "id": "ndpa",
     "short": "Data Protection Act",
@@ -155,6 +161,7 @@ ACTS = [{
     "sections": 30,
     "open": "VI",
     "topic": "data",
+    "next": "To complain to the Nigeria Data Protection Commission, see Data Protection Act Section 46. To claim damages, see Data Protection Act Section 51.",
 }]
 
 
@@ -212,7 +219,7 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
-        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic") if k in act}, "sections": sections})
+        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic", "next") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

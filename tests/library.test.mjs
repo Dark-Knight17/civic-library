@@ -399,6 +399,14 @@ test("the Violence Against Persons Act is whole, says where it applies, and says
   assert.ok(library.booksFor("police beat my husband").some((b) => b.id === "police"));
 });
 
+test("each Act's next step names sections it has", () => {
+  for (const act of library.acts.filter((a) => a.next)) {
+    const cited = [...act.next.matchAll(/Sections? (\d+)(?:\(\d+\))?(?: and (\d+))?/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean);
+    assert.ok(cited.length && cited.every((n) => act.section(n)), act.short);
+    assert.equal(act.search("complain").what_next, act.next);
+  }
+});
+
 test("questions about the police find the rule, and only the laws on the subject", () => {
   const found = (q) => library.searchActs(q).laws.map(({ law, results }) => [law, results.map((r) => r.cite)]);
   const first = (q, law = "Nigeria Police Act, 2020") => found(q).find(([name]) => name === law)[1];

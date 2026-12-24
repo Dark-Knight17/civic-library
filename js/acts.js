@@ -123,7 +123,7 @@ export class Act {
    * :param data: One entry of data/acts.json.
    */
   constructor(data) {
-    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, scope: data.scope, urgent: data.urgent, open: data.open, topic: data.topic });
+    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, scope: data.scope, urgent: data.urgent, next: data.next, open: data.open, topic: data.topic });
     this.sections = data.sections.map((s) => ({
       ...s, chapter: s.part, part: null, subheading: null, alterations: [],
       text: s.subsections.map((p) => `${p.label} ${p.text}`.trim()).join(" "),
@@ -216,7 +216,7 @@ export class Act {
     if (!found.ok) {
       return found;
     }
-    return { ok: true, law: this.name, ...(this.scope ? { who_it_covers: this.scope.text } : {}), ...(this.urgent ? { urgent: this.urgent } : {}), query, results: found.results.map(({ chapter, version, score, later_changes: _, ...r }) => this.own({
+    return { ok: true, law: this.name, ...(this.scope ? { who_it_covers: this.scope.text } : {}), ...(this.urgent ? { urgent: this.urgent } : {}), ...(this.next ? { what_next: this.next } : {}), query, results: found.results.map(({ chapter, version, score, later_changes: _, ...r }) => this.own({
       ...r, part: Act.partName(this.section(r.section)), link: this.link(r.section, r.subsection),
     }, false)) };
   }
