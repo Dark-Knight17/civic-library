@@ -51,6 +51,10 @@ const PLAIN_WORDS = {
   lawyer: ["practitioner", "counsel"],
   trial: ["trial", "hearing", "court", "tribunal"],
   torture: ["torture", "inhuman", "degrading", "dignity"],
+  beat: ["torture", "inhuman", "degrading", "dignity"],
+  beaten: ["torture", "inhuman", "degrading", "dignity"],
+  slap: ["torture", "inhuman", "degrading", "dignity"],
+  confess: ["torture", "silent"],
   slavery: ["slavery", "servitude", "forced", "labour"],
   kill: ["life", "death", "force"],
   death: ["life", "death", "sentence"],
@@ -241,6 +245,8 @@ export class Library {
   constructor(constitution, changes, acts = {}) {
     this.acts = (acts.acts || []).map((data) => new Act(data));
     this.source = constitution.source;
+    // An Act's own meanings for everyday words, before PLAIN_WORDS. An empty one leaves the word out.
+    this.plainWords = new Map(Object.entries(constitution.plainWords || {}).map(([word, meanings]) => [stem(word), meanings]));
     this.sections = constitution.sections;
     this.schedules = constitution.schedules;
     this.changes = (changes.changes || []).map((c) => ({ ...c, short: Library.shortName(c) }));
@@ -345,22 +351,24 @@ export class Library {
    */
   queryGroups(query) {
     const groups = [];
+    const common = [];
     const seen = new Set();
     for (const w of tokens(query)) {
       if (seen.has(w)) {
         continue;
       }
       seen.add(w);
+      const mine = this.plainWords.get(w);
       const group = new Map([[w, 1]]);
-      for (const extra of PLAIN_WORDS[w] || []) {
+      for (const extra of mine || (Object.hasOwn(PLAIN_WORDS, w) ? PLAIN_WORDS[w] : [])) {
         const s = stem(extra);
         if (!group.has(s)) {
-          group.set(s, 0.6);
+          group.set(s, mine ? 0.9 : 0.6);
         }
       }
-      groups.push(group);
+      (mine && !mine.length ? common : groups).push(group);
     }
-    return groups;
+    return groups.length ? groups : common;
   }
 
   /**
@@ -738,18 +746,32 @@ export class Library {
    * :return: The Act, or undefined.
    */
   act(id) {
-    return this.acts.find((a) => a.id === String(id).toLowerCase());
+    const name = String(id).toLowerCase();
+    return this.acts.find((a) => a.id === name || a.short.toLowerCase() === name);
   }
 
   /**
-   * Search every Act.
+   * The laws to look in for a question, the first to answer it first. An Act counts when the
+   * question is about its subject.
+   *
+   * :param query: The question.
+   * :return: The Library and the Acts, each with search().
+   */
+  booksFor(query) {
+    const about = this.acts.filter((a) => a.covers(query));
+    return [...about.filter((a) => a.leads), this, ...about.filter((a) => !a.leads)];
+  }
+
+  /**
+   * Search the Acts on the question's subject, or every Act when it names none of their subjects.
    *
    * :param query: The question or keywords.
    * :param limit: How many results to return from each.
    * :return: {ok, laws}, each law with its results, or {ok: false, reason}.
    */
   searchActs(query, limit = 5) {
-    const laws = this.acts.map((a) => a.search(query, limit));
+    const about = this.acts.filter((a) => a.covers(query));
+    const laws = (about.length ? about : this.acts).map((a) => a.search(query, limit));
     return laws.every((l) => l.ok) ? { ok: true, laws: laws.map(({ law, results }) => ({ law, results })) } : laws.find((l) => !l.ok);
   }
 
@@ -782,8 +804,8 @@ export class Library {
       later_changes: this.changes.map(Library.changeSummary),
       source_copy: this.source.copy_url,
       does_not_hold: [
-        "Other Acts of the National Assembly, such as the Police Act or the Electoral Act",
-        "State laws and bye-laws",
+        "Other Acts of the National Assembly, such as the Labour Act or the Electoral Act",
+        "State laws and bye-laws, such as a state's own criminal procedure law",
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
       ],
