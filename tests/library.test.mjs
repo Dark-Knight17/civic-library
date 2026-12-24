@@ -285,7 +285,37 @@ test("a citation links to the law it names", () => {
   assert.deepEqual(link("Section 122 of the Federal Competition and Consumer Protection Act, 2018"), ["#fccpa-122"]);
   assert.deepEqual(link("The FCCPA protects you. See Section 131(1)."), ["#fccpa-131-1"]);
   assert.deepEqual(link("Section 35(4)"), ["#s35-4"]);
-  assert.deepEqual(link("Section 66 of the Police Act"), [""]);
+  assert.deepEqual(link("Section 66 of the Labour Act"), [""]);
+  assert.deepEqual(link("Police Act Section 35(2) and Section 62(1), then Anti-Torture Act Section 7(1)."), ["#police-35-2", "#police-62-1", "#torture-7-1"]);
+  assert.deepEqual(link("Section 36 of the Nigeria Police Act, 2020 and Section 35(4) of the Constitution"), ["#police-36", "#s35-4"]);
+  assert.deepEqual(link("The Police Act says so in Section 35(2). The Anti-Torture Act adds Section 7(1)."), ["#police-35-2", "#torture-7-1"]);
+  for (const act of library.acts) {
+    assert.deepEqual(link(`${act.short} Section 2`), [`#${act.id}-2`]);
+  }
   assert.equal(CitationLinks.unquoted('See "FCCPA Section 122".'), "See FCCPA Section 122.");
   CitationLinks.acts = [];
+});
+
+test("the Police Act and the Anti-Torture Act keep the shape and the words of the certified copies", () => {
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+  const police = library.act("Police Act");
+  assert.deepEqual(police.sections.map((s) => s.number), [...range(1, 5), ...range(31, 90), ...range(96, 104), ...range(131, 137), "141", "142"]);
+  assert.equal(police.section("36").text, "A person shall not be arrested in place of a suspect.");
+  assert.equal(police.section("32").subsections[1].text, "A person shall not be arrested merely on a civil wrong or breach of contract.");
+  const torture = library.act("Anti-Torture Act");
+  assert.deepEqual(torture.sections.map((s) => s.number), range(1, 14));
+  assert.match(torture.section("9").text, /not exceeding 25 years/);
+  assert.equal(library.getActSection("Anti-Torture Act", "5", "1").part, "");
+});
+
+test("questions about the police find the rule, and only the laws on the subject", () => {
+  const found = (q) => library.searchActs(q).laws.map(({ law, results }) => [law, results.map((r) => r.cite)]);
+  const first = (q, law = "Nigeria Police Act, 2020") => found(q).find(([name]) => name === law)[1];
+  assert.ok(first("Can the police arrest my brother in place of me?").includes("Police Act Section 36"));
+  assert.ok(first("Police arrested me because I owe money on a contract").includes("Police Act Section 32(2)"));
+  assert.ok(first("How do I complain about a police officer?").some((c) => /Section 13[134]/.test(c)));
+  assert.ok(first("Police beat me to confess", "Anti-Torture Act, 2017").some((c) => /Section [24]/.test(c)));
+  assert.deepEqual(found("The shop refused a refund").map(([law]) => law), ["Federal Competition and Consumer Protection Act, 2018"]);
+  assert.deepEqual(library.booksFor("arrested by police").map((b) => b.id || "constitution"), ["constitution", "police"]);
+  assert.deepEqual(library.booksFor("fake phone refund").map((b) => b.id || "constitution"), ["fccpa", "constitution"]);
 });

@@ -4,7 +4,6 @@
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
 import { Library } from "./js/library.js";
-import { Act } from "./js/acts.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
@@ -511,10 +510,11 @@ export class MatchingSections {
    * :return: The elements to show, or none when nothing matches.
    */
   static list(library, question) {
-    const books = [library, ...library.acts];
-    const results = (Act.CONSUMER.test(question) ? books.reverse() : books)
-      .map((book) => book.search(question, MatchingSections.COUNT)).find((found) => found.ok && found.results.length)?.results;
-    if (!results) {
+    // The best of each law in turn, so that a question about the police shows both the
+    // Constitution and the Police Act.
+    const lists = library.booksFor(question).map((book) => book.search(question, MatchingSections.COUNT)).map((found) => found.results || []);
+    const results = Array.from({ length: MatchingSections.COUNT }, (_, i) => lists.map((l) => l[i])).flat().filter(Boolean).slice(0, MatchingSections.COUNT);
+    if (!results.length) {
       return [];
     }
     const list = document.createElement("ul");
@@ -536,10 +536,11 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
    */
-  static PATTERN = /\b(?:(FCCPA)\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
+  static PATTERN = /\b(?:(FCCPA|Police Act|Anti-Torture Act)(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
 
   /**
-   * The Acts the library holds, whose sections have the same numbers as the Constitution's.
+   * The Acts the library holds, whose sections have the same numbers as the Constitution's. PATTERN
+   * and unquoted() have their short names, and tests/library.test.mjs checks that none is missing.
    */
   static acts = [];
 
@@ -554,9 +555,9 @@ export class CitationLinks {
    */
   static lawOf(match, message) {
     const after = match.input.slice(match.index + match[0].length, match.index + match[0].length + 90);
-    const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w']*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
-    const listed = match.input.slice(0, match.index).match(/\b([A-Z]{4,})\s+[Ss]ections?\s[^.;:A-Z]*(?:[Ss]ections?[^.;:A-Z]*)*$/)?.[1];
-    const act = CitationLinks.acts.find((a) => match[1] === a.short || (!named && listed === a.short) || named === a.short || (named.length > 3 && a.name.startsWith(named)));
+    const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w'-]*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
+    const listed = match.input.slice(0, match.index).match(/\b(FCCPA|Police Act|Anti-Torture Act)(?:, \d{4},?)?\s+[Ss]ections?\s[^.;:A-Z]*(?:[Ss]ections?[^.;:A-Z]*)*$/)?.[1];
+    const act = CitationLinks.acts.find((a) => match[1] === a.short || (!match[1] && !named && listed === a.short) || named === a.short || (named.length > 3 && a.name.startsWith(named)));
     if (act) {
       return act;
     }
@@ -566,7 +567,11 @@ export class CitationLinks {
     if (named === "Constitution" || /Constitution/.test(message)) {
       return null;
     }
-    return CitationLinks.acts.find((a) => message.includes(a.short) || message.includes(a.name.split(",")[0])) || null;
+    // The Act named last before the citation, or else the first one named after it.
+    const before = message.slice(0, message.indexOf(match[0]));
+    const at = (text, a) => Math.max(text.lastIndexOf(a.short), text.lastIndexOf(a.name.split(",")[0]));
+    const mentioned = CitationLinks.acts.filter((a) => at(message, a) >= 0);
+    return mentioned.sort((a, b) => at(before, b) - at(before, a))[0] || null;
   }
 
   /**
@@ -574,7 +579,7 @@ export class CitationLinks {
    */
   static QUOTED = (() => {
     const part = String.raw`\([0-9A-Za-z]{1,4}\)`;
-    const cite = String.raw`(?:FCCPA\s+)?(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
+    const cite = String.raw`(?:(?:FCCPA|Police Act|Anti-Torture Act)\s+)?(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
     const more = String.raw`(?:,\s*(?:and\s+)?|\s+(?:and|or|to)\s+)(?:${cite}|${part}|\d{1,3}[A-Z]?(?:\s*${part})*)`;
     // The clause of a later Bill can follow, as in "Section 214(3) (Sixth Alteration Bill, 2026, clause 16)".
     const bill = String.raw`(?:\s*\([^()"“”]*(?:Alteration|clause)[^()"“”]*\))?`;
