@@ -1,7 +1,7 @@
 # Civic Library
 
-Nigeria's 1999 Constitution (as altered to 2023), Police Act, Anti-Torture Act and consumer protection
-law, searchable in plain words, with a change log and an assistant that answers from the text and names the section. An open agentic website for the Open
+Nigeria's 1999 Constitution (as altered to 2023), Police Act, Labour Act, Anti-Torture Act and
+consumer protection law, searchable in plain words, with a change log and an assistant that answers from the text and names the section. An open agentic website for the Open
 Agentic Web Challenge.
 
 ## Layout
@@ -18,8 +18,8 @@ Agentic Web Challenge.
 - `bridge/bridge-actions.js`: the reads other agentic sites may call.
 - `data/constitution.json`, `data/changes.json`: the text and the later-changes log.
 - `data/acts.json`: the Acts. Now the consumer parts of the Federal Competition and Consumer Protection
-  Act, 2018 (FCCPA), the main parts of the Nigeria Police Act, 2020, and the Anti-Torture Act, 2017. Each
-  entry says which sections it has.
+  Act, 2018 (FCCPA), the main parts of the Nigeria Police Act, 2020, the Anti-Torture Act, 2017, and the main
+  parts of the Labour Act. Each entry says which sections it has.
 - `tools/build_acts.py`: builds `data/acts.json` from `tools/sources/`, which holds the text typed out
   from the official scans, misprints included.
 - `tools/parse_constitution.py`: rebuilds `data/constitution.json` from the PLAC PDF.
