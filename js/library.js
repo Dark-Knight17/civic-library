@@ -747,7 +747,7 @@ export class Library {
    */
   act(id) {
     const name = String(id).toLowerCase().replace(/’/g, "'");
-    return this.acts.find((a) => a.id === name || a.short.toLowerCase() === name || a.name.toLowerCase().split(",")[0] === name);
+    return this.acts.find((a) => a.id === name || a.short.toLowerCase() === name || a.shelf.toLowerCase() === name || a.name.toLowerCase().split(",")[0] === name);
   }
 
   /**

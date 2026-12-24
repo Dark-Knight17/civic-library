@@ -103,6 +103,7 @@ button:hover { background: var(--action-dark); }
 
 .law-name { white-space: pre; }
 .scope { margin: 12px 0; padding: 10px 14px; background: var(--soft); border-left: 4px solid var(--action); max-width: 68ch; }
+.scope.urgent { background: var(--notice); border-left-color: var(--notice-line); }
 @media (max-width: 59.99em) { .law-name { display: none; } }
 #book-loading { min-height: min(420px, 60vh); }
 .contents h2 { font-size: 1.6rem; }

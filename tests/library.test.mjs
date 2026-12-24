@@ -293,6 +293,7 @@ test("a citation links to the law it names", () => {
     assert.deepEqual(link(`${act.short} Section 2`), [`#${act.id}-2`]);
   }
   assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
+  assert.deepEqual(link("VAPP Act Section 19(1) and Section 28 of the Violence Against Persons (Prohibition) Act"), ["#vapp-19-1", "#vapp-28"]);
   assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
   assert.equal(CitationLinks.unquoted('See "FCCPA Section 122".'), "See FCCPA Section 122.");
   CitationLinks.acts = [];
@@ -374,6 +375,28 @@ test("the Data Protection Act keeps its words, and finds the right that fits", (
   assert.equal(first("how do I get a company to delete my data")[0], "34");
   assert.equal(first("can I sue for a data breach")[0], "51");
   assert.equal(first("who do I complain to about my personal data")[0], "46");
+});
+
+test("the Violence Against Persons Act is whole, says where it applies, and says whom to call", () => {
+  const vapp = library.act("VAPP Act");
+  assert.deepEqual(vapp.sections.map((s) => s.number), Array.from({ length: 48 }, (_, i) => String(i + 1)));
+  assert.match(vapp.section("1").text, /\(b\) in all other cases, to a minimum of 12 years imprisonment without an option of fine/);
+  assert.match(vapp.section("19").subsections[0].text, /not exceeding 3 years or to a fine not exceeding N200,000\.00 or both\.$/);
+  assert.match(vapp.section("24").text, /not exceeding N1,000,000\.00 or both/);
+  assert.equal(vapp.section("47").text, "This Act applies only to the Federal Capital Territory, Abuja.");
+  assert.match(vapp.pageUrl(vapp.section("32")), /556d5eb14\.pdf#page=15$/);
+  assert.match(vapp.pageUrl(vapp.section("33")), /556d5f574\.pdf#page=1$/);
+  assert.match(library.getActSection("VAPP Act", "19").who_it_covers, /only in the Federal Capital Territory/);
+  const search = (q) => library.searchActs(q).laws;
+  const first = (q) => search(q).find((l) => l.law.startsWith("Violence")).results.map((r) => r.section);
+  assert.match(search("my husband beats me")[0].urgent, /call 112/);
+  assert.deepEqual(search("my husband beats me").map((l) => l.law), [vapp.name]);
+  assert.equal(first("my husband beats me")[0], "19");
+  assert.equal(first("my husband threw me out of the house")[0], "9");
+  assert.equal(first("how do I get a protection order")[0], "28");
+  assert.equal(first("does the VAPP act apply in Lagos")[0], "47");
+  assert.ok(first("my ex keeps following me and calling me").includes("17"));
+  assert.ok(library.booksFor("police beat my husband").some((b) => b.id === "police"));
 });
 
 test("questions about the police find the rule, and only the laws on the subject", () => {

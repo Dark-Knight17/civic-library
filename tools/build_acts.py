@@ -70,11 +70,34 @@ ACTS = [{
     "scope": {
         "text": "This is a federal Act. In a state it applies through the state's own version. Nearly every state has passed one, and it can differ from this text, so check your state's law.",
     },
+    "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
     # The source has no full stop here.
     "unended": ["7(1)", "25(1)", "156"],
     "sections": 55,
     "open": "II",
     "topic": "children",
+}, {
+    "id": "vapp",
+    "short": "VAPP Act",
+    "name": "Violence Against Persons (Prohibition) Act, 2015",
+    "shelf": "Violence Against Persons Act",
+    "file": "violence-against-persons-act-2015.txt",
+    "source": {
+        "edition": "The copy of the Act certified by the Clerk to the National Assembly, May 2015",
+        "publisher": "Refworld, the UN Refugee Agency's law library",
+        "url": "https://www.refworld.org/sites/default/files/legacy-pdf/en/2015-5/556d5eb14.pdf",
+        "rest": {"from": 33, "url": "https://www.refworld.org/sites/default/files/attachments/556d5f574.pdf"},
+    },
+    "holds": "The whole Act, 48 sections, on violence at home and in public: rape, battery, threats, stalking, harmful traditional practices, protection orders and victims' rights. The Schedule, with the court forms, is not here.",
+    "scope": {
+        "text": "This Act applies only in the Federal Capital Territory, Abuja. Nearly every state has passed its own version or a similar law, so check your state's law. In May 2026 Kano was reported as the only state without one.",
+        "link": "Read where it applies",
+        "section": "47",
+    },
+    "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
+    "sections": 48,
+    "open": "I",
+    "topic": "violence",
 }, {
     "id": "labour",
     "short": "Labour Act",
@@ -169,7 +192,7 @@ def check(act, sections):
         if labels != [f"({n})" for n in range(1, len(labels) + 1)] or not s["subsections"]:
             raise SystemExit(f"{act['short']} section {s['number']}: subsections {labels}")
         for p in s["subsections"]:
-            letters = [m for m in re.findall(r"(?:[—:] |[;,.] (?:and |or )?)\(([a-z])\) ", p["text"])]
+            letters = [m for m in re.findall(r"(?:[—:] |[;,.] (?:and |or )?|\d{4} )\(([a-z])\) ", p["text"])]
             want = "a"
             for letter in letters:
                 want = chr(ord(want) + 1) if letter == want else want
@@ -189,7 +212,7 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
-        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "open", "topic") if k in act}, "sections": sections})
+        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

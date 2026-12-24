@@ -496,7 +496,8 @@ export class App {
       this.say("The closest matches");
     }
     if (parts.length > 1 || !inConstitution.length) {
-      this.results.replaceChildren(...parts.flat());
+      const urgent = inConstitution.length && books.find((book) => book.urgent);
+      this.results.replaceChildren(...(urgent ? [App.urgentNote(urgent)] : []), ...parts.flat());
     }
   }
 
@@ -796,21 +797,36 @@ export class App {
   }
 
   /**
-   * A note on who an Act covers, when that is not everyone, with a link to its definition.
+   * Whom to call in danger, with a link that dials the number.
+   *
+   * :param act: An Act with an urgent line.
+   * :return: The note.
+   */
+  static urgentNote(act) {
+    const note = Object.assign(document.createElement("p"), { className: "scope urgent" });
+    const [before, after] = act.urgent.split("112");
+    note.append(before, Object.assign(document.createElement("a"), { href: "tel:112", textContent: "112" }), after);
+    return note;
+  }
+
+  /**
+   * What to read first: whom to call in danger, and who an Act covers when that is not everyone, with
+   * a link to its definition.
    *
    * :param act: The Act.
    * :param number: The open section, or "" for the contents.
-   * :return: The note, or none.
+   * :return: The notes, or none.
    */
   static scopeNote(act, number = "") {
+    const urgent = act.urgent ? [App.urgentNote(act)] : [];
     if (!act.scope || (number && number === act.scope.section)) {
-      return [];
+      return urgent;
     }
     const note = Object.assign(document.createElement("p"), { className: "scope", textContent: `${act.scope.text} ` });
     if (act.scope.section) {
       note.append(Object.assign(document.createElement("a"), { href: act.link(act.scope.section), textContent: act.scope.link }));
     }
-    return [note];
+    return [...urgent, note];
   }
 
   /**
