@@ -5,7 +5,7 @@
       "name": "civic_library",
       "front_man": "civic_librarian",
       "hocon": "./civic_library.network.json",
-      "description": "Ask what Nigeria's 1999 Constitution says about your rights, how government works, what the police may and may not do, and what protects you at work and when you buy things. Answers quote the text and name the section.",
+      "description": "Ask what Nigerian law says about your rights: the 1999 Constitution, the police, your job, things you buy, children, public records and your personal data. Answers quote the text and name the section.",
       "tags": [
         "agentified-website",
         "civic",
@@ -14,6 +14,9 @@
         "consumer-rights",
         "police",
         "labour",
+        "children",
+        "freedom-of-information",
+        "data-protection",
         "rights"
       ],
       "sample_queries": [
@@ -23,7 +26,9 @@
         "I was sacked without notice. What does the law say?",
         "Can a state now have its own police?",
         "What did the Fifth Alteration in 2023 change?",
-        "What does the Police Act say about stop and search?"
+        "What does the Police Act say about stop and search?",
+        "How do I ask my local government how it spent public money?",
+        "A loan app is texting my contacts. Is that allowed?"
       ]
     }
   ],
