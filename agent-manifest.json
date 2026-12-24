@@ -5,13 +5,14 @@
       "name": "civic_library",
       "front_man": "civic_librarian",
       "hocon": "./civic_library.network.json",
-      "description": "Ask what Nigeria's 1999 Constitution says about your rights and how government works, and what the consumer protection law says about things you buy. Answers quote the text and name the section.",
+      "description": "Ask what Nigeria's 1999 Constitution says about your rights, how government works, what the police may and may not do, and what protects you when you buy things. Answers quote the text and name the section.",
       "tags": [
         "agentified-website",
         "civic",
         "nigeria",
         "constitution",
         "consumer-rights",
+        "police",
         "rights"
       ],
       "sample_queries": [
