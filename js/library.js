@@ -746,8 +746,8 @@ export class Library {
    * :return: The Act, or undefined.
    */
   act(id) {
-    const name = String(id).toLowerCase();
-    return this.acts.find((a) => a.id === name || a.short.toLowerCase() === name);
+    const name = String(id).toLowerCase().replace(/’/g, "'");
+    return this.acts.find((a) => a.id === name || a.short.toLowerCase() === name || a.name.toLowerCase().split(",")[0] === name);
   }
 
   /**

@@ -803,11 +803,13 @@ export class App {
    * :return: The note, or none.
    */
   static scopeNote(act, number = "") {
-    if (!act.scope || number === act.scope.section) {
+    if (!act.scope || (number && number === act.scope.section)) {
       return [];
     }
     const note = Object.assign(document.createElement("p"), { className: "scope", textContent: `${act.scope.text} ` });
-    note.append(Object.assign(document.createElement("a"), { href: act.link(act.scope.section), textContent: "Read who counts" }));
+    if (act.scope.section) {
+      note.append(Object.assign(document.createElement("a"), { href: act.link(act.scope.section), textContent: act.scope.link }));
+    }
     return [note];
   }
 
@@ -828,7 +830,8 @@ export class App {
     const where = Object.assign(document.createElement("p"), { className: "where", textContent: [act.name, Act.partName(section)].filter(Boolean).join(", ") });
     const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
     const note = act.noteFor(number);
-    const aside = note ? [Object.assign(document.createElement("p"), { className: "scope", textContent: note })] : [];
+    const aside = note ? [Object.assign(document.createElement("p"), { className: "scope", textContent: `${note.text} ` })] : [];
+    aside[0]?.append(Object.assign(document.createElement("a"), { href: `#${note.see.id}-${note.see.section}`, textContent: `Read ${note.see.act} Section ${note.see.section}` }));
     this.reader.replaceChildren(where, h, ...App.scopeNote(act, number), ...aside, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
     this.appendHistory([], act.pageUrl(section));
     this.reader.querySelector(".sources a").textContent = "See this page in the official copy";

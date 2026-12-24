@@ -1,6 +1,6 @@
 """Build data/acts.json from the typed copies of Acts in tools/sources, and check each one's shape.
 
-The gazettes are scans, so their text is typed from the page images, not read by a program. Each
+The older gazettes are scans, so their text is typed from the page images, not read by a program. Each
 copy keeps the gazette's own misprints. This file only turns a copy into data: it never changes a word.
 
 Usage: python3 tools/build_acts.py data/acts.json
@@ -56,6 +56,26 @@ ACTS = [{
     "open": "",
     "topic": "torture",
 }, {
+    "id": "child",
+    "short": "Child's Rights Act",
+    "name": "Child's Rights Act, 2003",
+    "shelf": "Child's Rights Act",
+    "file": "childs-rights-act-2003.txt",
+    "source": {
+        "edition": "Cap. C50, Laws of the Federation of Nigeria, 2004",
+        "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+        "url": "https://placng.org/lawsofnigeria/laws/C50.pdf",
+    },
+    "holds": "The parts on a child's rights, child marriage, work, abuse, custody and children accused of an offence: sections 1 to 34, 69, 155 to 158, 204, 205, 209 to 217, 221 to 223, 274 and 277. The parts on care orders, adoption, fostering and children's homes are not here. PLAC typed out this copy, and its typing slips are kept.",
+    "scope": {
+        "text": "This is a federal Act. In a state it applies through the state's own version. Nearly every state has passed one, and it can differ from this text, so check your state's law.",
+    },
+    # The source has no full stop here.
+    "unended": ["7(1)", "25(1)", "156"],
+    "sections": 55,
+    "open": "II",
+    "topic": "children",
+}, {
     "id": "labour",
     "short": "Labour Act",
     "name": "Labour Act",
@@ -69,12 +89,49 @@ ACTS = [{
     "holds": "The parts on pay, contracts, notice, hours, leave, redundancy, apprentices, women, young people, domestic workers, forced labour and complaints: sections 1 to 22, 49 to 65, 71 to 74, 80 to 89, 91 and 92. The parts on recruiting, registration, records and labour officers are not here.",
     "scope": {
         "text": "Most of this Act protects only a \"worker\": someone employed to do manual or clerical work. It leaves out people whose work is administrative, executive, technical or professional, members of the employer's family, and some others. Their rights are mostly in their contract.",
+        "link": "Read who counts",
         "section": "91",
         "term": "worker",
     },
     "sections": 55,
     "open": "I",
     "topic": "work",
+}, {
+    "id": "foi",
+    "short": "FOI Act",
+    "name": "Freedom of Information Act, 2011",
+    "shelf": "Freedom of Information Act",
+    "file": "freedom-of-information-act-2011.txt",
+    "source": {
+        "edition": "The copy of the Act signed by the Clerk to the National Assembly, May 2011, and the Central Bank of Nigeria's copy for the page it lacks",
+        "publisher": "Central Bank of Nigeria",
+        "url": "https://www.cbn.gov.ng/FOI/Freedom%20Of%20Information%20Act.pdf",
+    },
+    "holds": "The whole Act, 32 sections, from the copy signed by the Clerk to the National Assembly. That copy has lost a page, so the end of section 3 and sections 4 to 6 come from the Central Bank's copy. The links to the source open the Central Bank's copy.",
+    "scope": {
+        "text": "This Act covers federal, state and local government bodies, and private bodies that provide public services or use public money. The Supreme Court ruled on 11 April 2025 that it applies in every state.",
+        "link": "Read which bodies it covers",
+        "section": "31",
+        "term": "public institution",
+    },
+    "sections": 32,
+    "open": "",
+    "topic": "records",
+}, {
+    "id": "ndpa",
+    "short": "Data Protection Act",
+    "name": "Nigeria Data Protection Act, 2023",
+    "shelf": "Data Protection Act",
+    "file": "data-protection-act-2023.txt",
+    "source": {
+        "edition": "Act No. 37 of 2023, in the Federal Republic of Nigeria Official Gazette No. 119, Vol. 110, 1 July 2023",
+        "publisher": "Nigerian Communications Commission",
+        "url": "https://ncc.gov.ng/media/801/view",
+    },
+    "holds": "The parts on people's rights over their personal data, what those who hold it must do, and complaints: sections 1 to 3, 24 to 40, 46 to 53, 63 and 65. The parts on running the Commission, sending data abroad and registration are not here.",
+    "sections": 30,
+    "open": "VI",
+    "topic": "data",
 }]
 
 
@@ -118,7 +175,8 @@ def check(act, sections):
                 want = chr(ord(want) + 1) if letter == want else want
             if letters and want == "b":
                 raise SystemExit(f"{act['short']} section {s['number']}{p['label']}: only one lettered paragraph")
-            if re.search(r"\s[;:,.]|\s\s", p["text"]) or not re.search(r"([.;:—]|; and)$", p["text"]):
+            if re.search(r"\s[;:,.]|\s\s", p["text"]) or (
+                    not re.search(r"([.;:—]|[;,] and)$", p["text"]) and s["number"] + p["label"] not in act.get("unended", [])):
                 raise SystemExit(f"{act['short']} section {s['number']}{p['label']}: spacing or ending")
 
 

@@ -19,7 +19,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask about your rights, how government works, your job, or something you bought. I answer from the law and name each section, so you can open it and check. I'm not a lawyer.";
+  static GREETING = "Ask about your rights, your job, your children, or something you bought. I answer from the law and name each section, so you can open it and check. I'm not a lawyer.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -536,7 +536,7 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
    */
-  static NAMES = "FCCPA|Police Act|Anti-Torture Act|Labour Act";
+  static NAMES = "FCCPA|Police Act|Anti-Torture Act|Child['’]?s Rights? Act|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
   static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**
@@ -561,9 +561,11 @@ export class CitationLinks {
    */
   static lawOf(match, message) {
     const after = match.input.slice(match.index + match[0].length, match.index + match[0].length + 90);
-    const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w'-]*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
+    const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w'’-]*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
     const listed = match.input.slice(0, match.index).match(CitationLinks.LISTED)?.[1];
-    const act = CitationLinks.acts.find((a) => match[1] === a.short || (!match[1] && !named && listed === a.short) || named === a.short || (named.length > 3 && a.name.startsWith(named)));
+    const tidy = (text) => text.replace(/’/g, "'").replace("Child's Right Act", "Child's Rights Act");
+    const is = (name, a) => Boolean(name) && (tidy(name) === a.short || (name.length > 3 && a.name.includes(tidy(name))));
+    const act = CitationLinks.acts.find((a) => is(match[1], a) || (!match[1] && !named && is(listed, a)) || is(named, a));
     if (act) {
       return act;
     }
@@ -575,7 +577,7 @@ export class CitationLinks {
     }
     // The Act named last before the citation, or else the first one named after it.
     const before = message.slice(0, message.indexOf(match[0]));
-    const at = (text, a) => Math.max(text.lastIndexOf(a.short), text.lastIndexOf(a.name.split(",")[0]));
+    const at = (text, a) => Math.max(...[a.short, a.name.split(",")[0]].map((name) => tidy(text).lastIndexOf(name)));
     const mentioned = CitationLinks.acts.filter((a) => at(message, a) >= 0);
     return mentioned.sort((a, b) => at(before, b) - at(before, a))[0] || null;
   }

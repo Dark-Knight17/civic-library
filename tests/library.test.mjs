@@ -292,6 +292,8 @@ test("a citation links to the law it names", () => {
   for (const act of library.acts) {
     assert.deepEqual(link(`${act.short} Section 2`), [`#${act.id}-2`]);
   }
+  assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
+  assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
   assert.equal(CitationLinks.unquoted('See "FCCPA Section 122".'), "See FCCPA Section 122.");
   CitationLinks.acts = [];
 });
@@ -319,7 +321,8 @@ test("the Labour Act keeps its words, and says who it covers", () => {
   assert.match(library.searchActs("I was sacked without notice").laws[0].who_it_covers, /manual or clerical work/);
   assert.match(library.getActSection("Labour Act", "59").note, /Child's Rights Act/);
   assert.equal(library.getActSection("Labour Act", "11").note, undefined);
-  assert.equal(labour.noteFor("91"), "");
+  assert.equal(labour.noteFor("91"), undefined);
+  assert.match(library.getActSection("Labour Act", "59").note, /See Child's Rights Act Section 28\.$/);
   assert.match(library.getActSection("Labour Act", "91").definition, /^“worker” means .*technical or professional functions/);
   const first = (q) => library.searchActs(q).laws[0].results.map((r) => r.section);
   assert.equal(first("I was sacked without notice")[0], "11");
@@ -327,6 +330,50 @@ test("the Labour Act keeps its words, and says who it covers", () => {
   assert.ok(first("maternity leave when pregnant").includes("54"));
   assert.ok(first("sick leave").includes("16"));
   assert.ok(first("can my employer deduct money from my salary").includes("5"));
+});
+
+test("the Child's Rights Act keeps its words, and says the state's own version applies", () => {
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+  const child = library.act("Child’s Rights Act");
+  assert.deepEqual(child.sections.map((s) => s.number), [...range(1, 34), "69", ...range(155, 158), "204", "205", ...range(209, 217), ...range(221, 223), "274", "277"]);
+  assert.match(child.section("21").text, /^No person under the age of 18 years is capable of contracting a valid marriage/);
+  assert.match(child.section("28").text, /\(d\) employed as a domestic help outside his own home or family environment\./);
+  assert.match(child.section("277").text, /“child” means, a person under the age of eighteen years;/);
+  assert.match(library.getActSection("Child's Rights Act", "21").who_it_covers, /check your state's law\.$/);
+  const first = (q) => library.searchActs(q).laws.find((l) => l.law.startsWith("Child")).results.map((r) => r.section);
+  assert.equal(first("child marriage of a 15 year old girl")[0], "21");
+  assert.ok(first("house help is 12 years old").slice(0, 3).includes("28"));
+  assert.ok(first("my son was arrested by police he is 14").includes("211"));
+  assert.ok(first("who gets custody after divorce").includes("69"));
+  assert.ok(first("girl expelled from school because she is pregnant").includes("15"));
+  assert.equal(library.booksFor("Is my child a Nigerian citizen")[0], library);
+});
+
+test("the Freedom of Information Act is whole, with the page the signed copy lacks", () => {
+  const foi = library.act("FOI Act");
+  assert.deepEqual(foi.sections.map((s) => s.number), Array.from({ length: 32 }, (_, i) => String(i + 1)));
+  assert.match(foi.section("4").text, /within 7 days after the application is received/);
+  assert.match(foi.section("20").text, /within 30 days after the public institution denies/);
+  assert.match(foi.section("27").text, /\(a\) a violation of any law, rule or regulation/);
+  assert.match(library.getActSection("FOI Act", "1").who_it_covers, /applies in every state/);
+  const first = (q) => library.searchActs(q).laws[0].results.map((r) => r.section);
+  assert.ok(first("how long do they have to answer my FOI request").includes("4"));
+  assert.ok(first("what does an FOI request cost").includes("8"));
+  assert.ok(first("ministry refused my request for documents").includes("7"));
+});
+
+test("the Data Protection Act keeps its words, and finds the right that fits", () => {
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+  const data = library.act("Data Protection Act");
+  assert.deepEqual(data.sections.map((s) => s.number), [...range(1, 3), ...range(24, 40), ...range(46, 53), "63", "65"]);
+  assert.equal(data.section("26").subsections[2].text, "Silence or inactivity of the data subject shall not constitute consent.");
+  assert.match(data.section("40").text, /within 72 hours of becoming aware of a breach/);
+  assert.ok(!data.sections.some((s) => /No\. 37 A|A 7\d\d/.test(s.text)));
+  const first = (q) => library.searchActs(q).laws[0].results.map((r) => r.section);
+  assert.equal(first("stop spam messages")[0], "36");
+  assert.equal(first("how do I get a company to delete my data")[0], "34");
+  assert.equal(first("can I sue for a data breach")[0], "51");
+  assert.equal(first("who do I complain to about my personal data")[0], "46");
 });
 
 test("questions about the police find the rule, and only the laws on the subject", () => {

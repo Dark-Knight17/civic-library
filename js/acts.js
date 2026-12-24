@@ -4,9 +4,12 @@
 import { Library } from "./library.js";
 
 /**
- * The note on children's work.
+ * The note on children's work, and the section it points to.
  */
-const CHILDREN = "The Child's Rights Act, 2003, which this library does not hold, is stricter on children's work, and most states have passed their own version of it. Do not read this section as permission for a child to work.";
+const CHILDREN = {
+  text: "The Child's Rights Act is stricter on children's work, and nearly every state has passed its own version of it. Do not read this section as permission for a child to work.",
+  see: { act: "Child's Rights Act", id: "child", section: "28" },
+};
 
 /**
  * One Act: the same search and reading as the Constitution's, over the Act's own sections.
@@ -18,7 +21,10 @@ export class Act {
   static TOPICS = {
     work: /\b(?:jobs?|employ\w*|workers?|workplace|at work|working (?:hours|days?)|my work|wages?|salar(?:y|ies)|unpaid|sack(?:ed|ing)?|fired|dismiss\w*|resign\w*|retrench\w*|redundan\w*|lay ?offs?|laid off|boss|oga|madam|(?:sick|maternity|annual|casual) leave|on leave|maternity|pregnan\w*|overtime|apprentic\w*|house ?(?:helps?|girls?|boys?|maids?)|maids?|nann(?:y|ies)|domestic (?:staff|servants?|workers?)|child labour|forced labour|trade unions?|labour|gratuity|notice pay|probation)\b/i,
     goods: /\b(?:consumers?|customers?|refunds?|refunded|return(?:ed|ing)? (?:it|the|my|goods|item)|fake|faulty|defective|damaged (?:goods|product|item)|expired|receipts?|warrant(?:y|ies)|guarantees?|overcharg\w*|sold me|(?:i|we) (?:bought|ordered|paid for)|shops?|shopkeepers?|sellers?|supermarkets?|vendors?|products?|goods|advert\w*|price tags?|displayed price|hidden charges?|bad service|deliver(?:y|ed))\b/i,
-    police: /\b(?:police\w*|polis|officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
+    police: /\b(?:police\w*|polis|officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody(?!.*(?:divorce|child))|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
+    children: /^(?!.*citizen).*(?:\b(?:child(?:ren|hood)?|kids?|minors?|juveniles?|under-?age|teen\w*|toddlers?|my (?:son|daughter|baby)|schools?|pupils?|custody (?:after|of)|divorc\w*|hawk(?:ing|ers?)|betroth\w*|immuni[sz]\w*|guardians?|borstal)\b|\b(?:[1-9]|1[0-7])[- ]?years?[- ]olds?\b)/i,
+    records: /\b(?:freedom of information|foia?|official secrets?|classified|whistle ?blow\w*|transparency|public (?:records?|information|documents?|funds?)|access (?:to )?(?:information|records)|(?:request|ask|apply|application|want)\w* (?:\w+ ){0,3}(?:information|records?|documents?)|(?:information|records?|documents?) (?:from|held by) (?:\w+ ){0,3}(?:government|ministry|agency|council|office|institution)|(?:government|ministry|council|agency|state|public|project) (?:records?|documents?|contracts?|spending|information|expenditure)|how (?:much )?(?:\w+ ){1,5}(?:spent|spends?)|refuse\w* (?:\w+ ){0,3}(?:information|records?|documents?))\b/i,
+    data: /\b(?:personal (?:data|information|details)|data (?:protection|privacy|breach\w*|subjects?|controllers?)|my (?:personal )?(?:data|bvn|nin|photos?|pictures?|phone number|number|contacts|details|information|medical records?)|bvn|privacy|leak(?:ed|ing|s)?|hacked|loan apps?|spam|unsubscribe|(?:promotional|marketing|unwanted) (?:messages?|texts?|sms|calls?|emails?)|track(?:ing|s|ed)? (?:me|my)|cookies|ndpc|facial recognition)\b/i,
     torture: /\b(?:tortur\w*|beat(?:en|ing)?|slapp?\w*|brutal\w*|confess\w*|electric shock\w*|blindfold\w*|solitary|strip(?:ped)? naked|degrading|inhuman\w*|maltreat\w*|ill-treat\w*|sars)\b/i,
   };
 
@@ -37,6 +43,32 @@ export class Act {
       child: ["child", "young"], children: ["child", "young"], kid: ["child", "young"], age: ["age"], old: ["age"], school: ["technical", "schools"], maid: ["domestic"], nanny: ["domestic"], househelp: ["domestic"], housegirl: ["domestic"], houseboy: ["domestic"], housemaid: ["domestic"], help: [], house: ["domestic"],
       letter: ["written", "statement"], offer: ["written", "statement"], contract: ["contract"], write: ["written", "statement"], complain: ["complaint"], report: ["complaint"], sue: ["complaint", "court"], court: ["court", "complaint"],
       manager: ["administrative", "professional"], professional: ["administrative", "professional"], teacher: ["administrative", "professional"], banker: ["administrative", "professional"], agent: ["agency"], woman: ["woman", "women"], women: ["woman", "women"], injure: ["injuries", "injury"], accident: ["injuries", "injury"], force: ["forced"], join: ["union"],
+    },
+    children: {
+      child: [], children: [], kid: [], minor: [], person: [], people: [], old: ["age"], year: [], law: [], right: [], rights: [], son: [], daughter: [], my: [],
+      marry: ["marriage", "betroth"], marriage: ["marriage", "betrothal"], wedding: ["marriage"], married: ["marriage", "betroth"], husband: ["marriage"], bride: ["marriage"],
+      work: ["labour", "employed"], job: ["labour", "employed"], maid: ["domestic", "employed", "help"], househelp: ["domestic", "employed", "help"], housegirl: ["domestic", "employed", "help"], houseboy: ["domestic", "employed", "help"], house: ["domestic", "employed"], nanny: ["domestic", "employed", "help"], labour: ["labour"], factory: ["industrial"],
+      sell: ["hawking", "sell"], hawk: ["hawking"], hawker: ["hawking"], street: ["hawking", "streets"], beg: ["begging"], almajiri: ["begging"], traffic: ["trafficking", "sell"],
+      school: ["school"], fee: ["free", "education"], teacher: ["school", "education"], pregnant: ["pregnant", "education"], expel: ["education", "pregnant"],
+      beat: ["dignity", "injury", "abuse"], flog: ["dignity", "corporal", "subjected"], flogg: ["dignity", "corporal", "subjected"], beaten: ["dignity", "injury", "abuse"], cane: ["dignity", "corporal", "subjected"], punish: ["punishment", "corporal"], abuse: ["abuse", "abuses"], rape: ["rape", "intercourse"], defile: ["rape", "intercourse"], sex: ["intercourse", "sexual"], molest: ["sexual", "abuses"], touch: ["sexual", "abuses"],
+      police: ["apprehension", "detention"], arrest: ["apprehension", "detention"], detain: ["detention"], cell: ["detention"], prison: ["imprisoned", "punishment"], jail: ["imprisoned", "punishment"], steal: ["offence", "offender"], court: ["court"], lawyer: ["legal", "counsel"],
+      custody: ["custody"], divorce: ["custody"], father: ["father", "custody"], mother: ["mother", "custody"], maintain: ["maintenance"], support: ["maintenance"], upkeep: ["maintenance"], abandon: ["maintenance", "care"], money: ["maintenance"],
+      vaccine: ["immunisation", "immunised"], vaccination: ["immunisation", "immunised"], immunise: ["immunisation"], immunize: ["immunisation"], hospital: ["health"], sick: ["health"], doctor: ["health"], kidnap: ["remove", "abduction"], take: ["remove", "custody"], tattoo: ["tattoo"], mark: ["mark"], drug: ["narcotic"], soldier: ["armed", "recruited"], phone: ["privacy"], photo: ["photograph", "publish"], picture: ["photograph", "publish"], loan: ["contract", "loan"], contract: ["contract"], inherit: ["estate", "intestate"],
+    },
+    records: {
+      government: [], public: [], institution: [], information: [], record: ["records"], document: ["records"], request: ["application", "applied"], want: ["interest", "demonstrate"], need: ["interest", "demonstrate"], ask: ["request", "application"], apply: ["application"], get: ["access"], see: ["access"], act: [], freedom: [], foi: [], foia: [], right: ["right"],
+      long: ["days", "within"], time: ["days", "within"], day: ["days", "within"], reply: ["days", "within"], respond: ["days", "within"], answer: ["days", "within"], ignore: ["deemed", "refused", "within"], silent: ["deemed", "refused"], delay: ["deemed", "within"],
+      refuse: ["refuses", "refusal", "denial"], reject: ["refuses", "refusal", "denial"], deny: ["denied", "denial"], sue: ["court", "review"], court: ["court", "review"], appeal: ["court", "review"], complain: ["court", "review"],
+      cost: ["fees", "duplication"], fee: ["fees", "duplication"], pay: ["fees"], charge: ["fees"], money: ["expenditure"], spend: ["expenditure"], spent: ["expenditure"], budget: ["expenditure"], contract: ["contract", "grants"], project: ["contract", "expenditure"], salary: ["salaries"], state: ["public"], council: ["public"],
+      reason: ["specific", "interest"], why: ["specific", "interest"], write: ["oral", "writing"], letter: ["application", "writing"], read: ["illiterate"], oral: ["oral"], destroy: ["destroy"], fake: ["alter", "doctor"], secret: ["secrets", "classification"], classified: ["classified", "classification"], security: ["defence", "classification"], whistleblower: ["discloses", "faith"], leak: ["discloses", "faith"], punishment: ["fine", "offence"], fine: ["fine"], personal: ["personal"], private: ["private", "personal"], company: ["private", "services"],
+    },
+    data: {
+      data: [], personal: [], information: [], person: [], people: [], act: [], my: [], number: [], phone: [], detail: [], bvn: [], nin: [], company: ["controller"], app: ["controller"], bank: ["controller"], website: ["controller"],
+      sell: ["consent", "disclosed", "recipients"], sold: ["consent", "disclosed", "recipients"], share: ["consent", "disclosed", "recipients"], give: ["consent"], use: ["consent", "purposes", "lawful"], collect: ["collects", "inform"], permission: ["consent"], agree: ["consent"], without: ["consent"], contact: ["consent", "lawful"], loan: ["consent", "lawful", "object"], shame: ["consent", "damages"],
+      delete: ["erasure", "erase"], remove: ["erasure", "erase"], wrong: ["correction", "inaccurate"], correct: ["correction"], copy: ["copy", "confirmation"], see: ["confirmation", "copy"], know: ["confirmation", "inform"], hold: ["confirmation", "storing"], stop: ["object", "withdraw"], withdraw: ["withdraw"], unsubscribe: ["object", "marketing"], spam: ["marketing", "object"], message: ["marketing", "object"], text: ["marketing", "object"], call: ["marketing", "object"], email: ["marketing", "object"], promotional: ["marketing", "object"], advert: ["marketing", "object"],
+      leak: ["breach", "breaches"], hack: ["breach", "breaches"], hacked: ["breach", "breaches"], steal: ["breach"], stolen: ["breach"], lose: ["breach"], lost: ["breach"], breach: ["breach", "breaches"],
+      complain: ["complaint", "aggrieved"], report: ["complaint", "aggrieved"], sue: ["damages", "civil"], money: ["damages", "compensation"], compensation: ["damages", "compensation"], fine: ["penalty", "maximum"], punishment: ["penalty", "maximum"], penalty: ["penalty", "maximum"],
+      health: ["sensitive", "health"], medical: ["sensitive", "health"], hospital: ["sensitive", "medical"], religion: ["sensitive", "religious"], fingerprint: ["sensitive", "biometric"], face: ["biometric"], child: ["child"], son: ["child"], daughter: ["child"], photo: ["consent", "lawful"], picture: ["consent", "lawful"], post: ["consent", "disclosed"], family: ["household"], friend: ["household"], privacy: ["privacy", "confidentiality"], computer: ["automated"], robot: ["automated"], ai: ["automated"], reject: ["automated"], secure: ["security"],
     },
     police: {
       police: [], officer: [], suspect: [], people: [], person: [], station: ["station"],
@@ -57,13 +89,13 @@ export class Act {
   };
 
   /**
-   * Notes to give with certain sections, by the Act's topic, when a stricter law that the library
-   * does not hold covers the same thing. Each has the first and last section it goes with.
+   * Notes to give with certain sections, by the Act's topic, when a stricter law covers the same
+   * thing. Each has the first and last section it goes with, and the section to see instead.
    */
   static NOTES = {
     work: [
-      { sections: [49, 53], text: CHILDREN },
-      { sections: [59, 65], text: CHILDREN },
+      { sections: [49, 53], ...CHILDREN },
+      { sections: [59, 65], ...CHILDREN },
     ],
   };
 
@@ -92,11 +124,11 @@ export class Act {
   }
 
   /**
-   * Whether the Act answers a question before the Constitution does, as on things bought and on
-   * jobs. The Constitution comes first on the police, where its own rights are the main rule.
+   * Whether the Act answers a question before the Constitution does, as on things bought,
+   * jobs, children, public records and personal data. The Constitution comes first on the police, where its own rights are the main rule.
    */
   get leads() {
-    return ["goods", "work"].includes(this.topic);
+    return ["goods", "work", "children", "records", "data"].includes(this.topic);
   }
 
   /**
@@ -190,13 +222,13 @@ export class Act {
   }
 
   /**
-   * The note to give with a section, when a law the library does not hold is stricter.
+   * The note to give with a section, when another law is stricter.
    *
    * :param number: The section number.
-   * :return: The note, or "".
+   * :return: The note, with its text and the section to see, or undefined.
    */
   noteFor(number) {
-    return (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +number >= from && +number <= to)?.text || "";
+    return (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +number >= from && +number <= to);
   }
 
   /**
@@ -216,11 +248,11 @@ export class Act {
     }
     const note = this.noteFor(result.section);
     if (note) {
-      out.note = note;
+      out.note = `${note.text} See ${note.see.act} Section ${note.see.section}.`;
     }
     if (scope && this.scope) {
-      out.who_it_covers = `${this.scope.text} See ${this.cite(`Section ${this.scope.section}`)}.`;
-      if (result.section === this.scope.section) {
+      out.who_it_covers = this.scope.text + (this.scope.section ? ` See ${this.cite(`Section ${this.scope.section}`)}.` : "");
+      if (this.scope.section && result.section === this.scope.section) {
         // The section is too long to give whole, and this is the definition that matters.
         out.definition = this.section(result.section).subsections.find((p) => p.text.startsWith(`“${this.scope.term}”`)).text;
       }

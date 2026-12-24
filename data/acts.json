@@ -3357,6 +3357,1273 @@
    ]
   },
   {
+   "id": "child",
+   "short": "Child's Rights Act",
+   "name": "Child's Rights Act, 2003",
+   "shelf": "Child's Rights Act",
+   "source": {
+    "edition": "Cap. C50, Laws of the Federation of Nigeria, 2004",
+    "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+    "url": "https://placng.org/lawsofnigeria/laws/C50.pdf"
+   },
+   "holds": "The parts on a child's rights, child marriage, work, abuse, custody and children accused of an offence: sections 1 to 34, 69, 155 to 158, 204, 205, 209 to 217, 221 to 223, 274 and 277. The parts on care orders, adoption, fostering and children's homes are not here. PLAC typed out this copy, and its typing slips are kept.",
+   "scope": {
+    "text": "This is a federal Act. In a state it applies through the state's own version. Nearly every state has passed one, and it can differ from this text, so check your state's law."
+   },
+   "open": "II",
+   "topic": "children",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Best interest of a Child to be of paramount consideration in all actions",
+     "part": {
+      "number": "I",
+      "title": "Best interest of a child to be of paramount consideration in all actions"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In every action concerning a child, whether undertaken by an individual, public or private body, institutions or service, court of law, or administrative or legislative authority, the best interest of the child shall be the primary consideration."
+      }
+     ]
+    },
+    {
+     "number": "2",
+     "title": "A child to be given protection and care necessary for his well-being",
+     "part": {
+      "number": "I",
+      "title": "Best interest of a child to be of paramount consideration in all actions"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A child shall be given such protection and care as is necessary for the well-being of the child, taking into account the rights and duties of the child’s parents, legal guardians, or other individuals, institutions, services, agencies, organisations or bodies legally responsible for the child."
+      },
+      {
+       "label": "(2)",
+       "text": "Every person, institution, service, agency, organization and body responsible for the care or protection of children shall conform with the standards established by the appropriate authorities, particularly in the areas of safety, health, welfare, number and suitability of their staff and competent supervision."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Application of Chapter IV of 1999 Constitution, etc",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The provisions in Chapter IV of the Constitution of the Federal Republic of Nigeria 1999, or any successive constitutional provisions relating to Fundamental Rights, shall apply as if those provisions are expressly stated in this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "In addition to the rights guaranteed under Chapter IV of the Constitution of the Federal Republic of Nigeria, 1999, or under any successive constitutional provisions, every child has the rights set out in this Part of the Act."
+      }
+     ]
+    },
+    {
+     "number": "4",
+     "title": "Right to survival and development",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Every child has a right to survival and development."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Right to name",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child has a right to a name and, accordingly, shall be given a name on his birth or on such other date as is dictated by the culture of his parents or guardian."
+      },
+      {
+       "label": "(2)",
+       "text": "The birth of every child shall be registered in accordance with the provisions of the Birth, Death, etc. (Compulsory Registration) Act, 1992."
+      }
+     ]
+    },
+    {
+     "number": "6",
+     "title": "Freedom of association and peaceful assembly",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Every child has a right to freedom of association and peaceful assembly in conformity with the law and in accordance with the necessary guidance and directions of his parents or guardians."
+      }
+     ]
+    },
+    {
+     "number": "7",
+     "title": "Freedom of thought, conscience and religion",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child has a right to freedom of thought, conscience and religion,"
+      },
+      {
+       "label": "(2)",
+       "text": "Parents and, where applicable, legal guardians shall provide guidance and direction in the exercise of these rights having regard to the evolving capacities and best interest of the child."
+      },
+      {
+       "label": "(3)",
+       "text": "The duty of parents and, where applicable, legal guardians to provide guidance and direction in the enjoyment of the right in subsection (1) of this section by their child or ward shall be respected by all persons, bodies, institutions and authorities."
+      },
+      {
+       "label": "(4)",
+       "text": "Whenever the fostering, custody, guardianship or adoption of a child is in issue, the right of the child to be brought up in and to practice his religions shall be a paramount consideration."
+      }
+     ]
+    },
+    {
+     "number": "8",
+     "title": "Right to private and family life",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child is entitled to his privacy, family life, home, correspondence, telephone conversation and telegraphic communications, except as provided in subsection (3) of this section."
+      },
+      {
+       "label": "(2)",
+       "text": "No child shall be subjected to any interference with his right in subsection (1) of this section, except as provided in subsection (3) of this section."
+      },
+      {
+       "label": "(3)",
+       "text": "Nothing in the provision of subsections (1) and (2) of this section shall affect the rights of parents and, where applicable, legal guardians, to exercise reasonable supervision and control over the conduct of their children and wards."
+      }
+     ]
+    },
+    {
+     "number": "9",
+     "title": "Right to freedom of movement",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child is entitled to freedom of movement subject to parental control which is not harmful to the child."
+      },
+      {
+       "label": "(2)",
+       "text": "Nothing in subsection (1) of this section shall affect the right of a parent, and where applicable, a legal guardian or other appropriate authority to exercise control over the movement of the child in the interest of the education, safety and welfare of the child."
+      }
+     ]
+    },
+    {
+     "number": "10",
+     "title": "Right to freedom from discrimination",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A child shall not be subjected to any form of discrimination merely by reason of his belonging to a particular community or ethnic group or by reason of his place of origin, sex, religion or political opinion."
+      },
+      {
+       "label": "(2)",
+       "text": "No child shall be subjected to any disability or deprivation merely by reason of the circumstances of his birth."
+      }
+     ]
+    },
+    {
+     "number": "11",
+     "title": "Right to dignity of the child",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Every child is entitled to respect for the dignity of his person, and accordingly, no child shall be— (a) subjected to physical, mental or emotional injury, abuse, neglect or maltreatment, including sexual abuse; (b) subjected to torture, inhuman or degrading treatment or punishment; (c) subjected to attacks upon his honor or reputation; or (d) held in slavery or servitude, while in the care of a parent, legal guardian or school authority or any other person or authority having the care of the child."
+      }
+     ]
+    },
+    {
+     "number": "12",
+     "title": "Right to leisure, recreation and cultural activities",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child is entitled to rest and leisure and to engage in play, sports and recreational activities appropriate to his age."
+      },
+      {
+       "label": "(2)",
+       "text": "Every child is entitled to participate fully in the cultural and artistic activities of the Nigerian, African and world communities."
+      },
+      {
+       "label": "(3)",
+       "text": "Every Government, person, institution, service, agency, organisation and body, responsible for the care and welfare of a child shall, at all times, ensure adequate opportunities for the child in the enjoyment of the rights provided for the child in subsections (1) and (2) of this section."
+      }
+     ]
+    },
+    {
+     "number": "13",
+     "title": "Right to health and health services",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child is entitled to enjoy the best attainable state of physical, mental and spiritual health."
+      },
+      {
+       "label": "(2)",
+       "text": "Every Government, parent, guardian, institution, service, agency, organisation or body responsible for the care of a child shall endeavour to provide for the child the best attainable state of health."
+      },
+      {
+       "label": "(3)",
+       "text": "Every Government in Nigeria shall— (a) endeavour to reduce infant and child mortality rate; (b) ensure the provision of necessary medical assistance and health care services to all children with emphasis on the development of primary health care; (c) ensure the provision of adequate nutrition and safe drinking water; (d) ensure the provision of good hygiene and environmental sanitation; (e) combat disease and malnutrition within the framework of primary health care through the application of appropriate technology; (f) ensure appropriate health care for expectant and nursing mothers; and (g) support, through technical and financial means, the mobilisation of national and local community resources in the development of primary health care for children;"
+      },
+      {
+       "label": "(4)",
+       "text": "Every parent guardian or person having the care and custody of a child under the age of two years shall ensure that the child is provided with full immunisation."
+      },
+      {
+       "label": "(5)",
+       "text": "Every parent, guardian or person having the care of a child who fails in the duty imposed on him under subsection (4) of this section commits an offence and is liable on conviction for— (a) a first offence, to a fine not exceeding five thousand naira; and (b) second or any subsequent offence, whether in respect of that child or any other child, to imprisonment for a term not exceeding one month."
+      },
+      {
+       "label": "(6)",
+       "text": "The Court may make, in substitution for or addition to any penalty stipulated under subsection (5) of this section, an order compelling the parent or guardian of a child to get the child immunised."
+      }
+     ]
+    },
+    {
+     "number": "14",
+     "title": "Right to parental care, protection and maintenance",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child has a right to parental care and protection, and accordingly, no child shall be separated from his parents against the wish of the child except— (a) for the purpose of his education and welfare; or (b) in the exercise of a judicial determination in accordance with the provisions of this Act, in the best interest of the child."
+      },
+      {
+       "label": "(2)",
+       "text": "Every child has the right to maintenance by his parents or guardians in accordance with the extent of their means, and the child has the right, in appropriate circumstances, to enforce this right in the Family Court."
+      }
+     ]
+    },
+    {
+     "number": "15",
+     "title": "Right of a child to free, compulsory and universal primary education, etc.",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child has the right to free, compulsory and universal basic education and it shall be the duty of the Government in Nigeria to provide such education."
+      },
+      {
+       "label": "(2)",
+       "text": "Every parent or guardian shall ensure that his child or ward attends and completes his— (a) primary school education; and (b) junior secondary education."
+      },
+      {
+       "label": "(3)",
+       "text": "Every parent, guardian or person who has the care and custody of a child who has completed his basic education, shall endeavour to send the child to a senior secondary school, except as provided for in subsection (4) of this section."
+      },
+      {
+       "label": "(4)",
+       "text": "Where a child to whom subsection (3) of this section applies is not sent to senior secondary school, the child shall be encouraged to learn an appropriate trade and the employer of the child shall provide the necessaries for learning the trade."
+      },
+      {
+       "label": "(5)",
+       "text": "A female child who becomes pregnant, before completing her education shall be given the opportunity, after delivery, to continue with her education, on the basis of her individual ability."
+      },
+      {
+       "label": "(6)",
+       "text": "Where a parent, guardian or person who has care and custody of a child, fails in the duty imposed on him under subsection (2) of this section, commits an offence and is liable— (a) on first conviction to be reprimanded and ordered to undertake community service; (b) on second conviction to a fine of two thousand naira or imprisonment for a term not exceeding one month or to both such fine and imprisonment; and (c) on any subsequent conviction to a fine not exceeding five thousand naira or imprisonment for a term not exceeding two months or to both such fine and imprisonment."
+      },
+      {
+       "label": "(7)",
+       "text": "The provisions of this section shall not apply to children with mental disabilities."
+      }
+     ]
+    },
+    {
+     "number": "16",
+     "title": "Right of a child in need of special protection measure",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child who is in need of special protection measures has the right to such measure of protection as is appropriate to his physical, social, economic, emotional and mental needs and under conditions which ensure his dignity, promote his self-reliance and active participation in the affairs of the community."
+      },
+      {
+       "label": "(2)",
+       "text": "Every person, authority, body or institution that has the care or the responsibility for ensuring the care of a child in need of special protection measures shall endeavour, within the available resources, to provide the child with such assistance and facilities which are necessary for his education, training, preparation for employment, rehabilitation, and recreational opportunities in a manner conducive to his achieving the fullest possible social integration and individual development and his cultural and moral development."
+      }
+     ]
+    },
+    {
+     "number": "17",
+     "title": "Right of the unborn child to protection against harm, etc.",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A child may bring an action for damages against a person for harm or injury caused to the child willfully, recklessly, negligently or through neglect before, during or after the birth of that child."
+      },
+      {
+       "label": "(2)",
+       "text": "Where the father of an unborn child dies intestate, the unborn child is entitled, if he was conceived during the lifetime of his father, to be considered in the distribution of the estate of the deceased father."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the mother of an unborn child dies intestate before the child is delivered, the unborn child is entitled, if he survives his mother, to be considered in the distribution of the estate of the deceased mother."
+      }
+     ]
+    },
+    {
+     "number": "18",
+     "title": "Contractual rights of a child",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No child shall enter into a contract, except as provided in this section."
+      },
+      {
+       "label": "(2)",
+       "text": "Any contract, except a contact for necessaries, entered into by a child for repayment of money lent or for payment of goods supplied to the child, shall be void."
+      },
+      {
+       "label": "(3)",
+       "text": "Accordingly— (a) no action shall be brought against a child by a person after the child has attained the age of majority, to pay a debt contracted before majority or ratified on majority or any promise of contract made by the child before majority, whether or not there was new consideration for the promises or ratification after the child attained majority; (b) if a child who has entered into a contract for a loan which is void agrees after majority to pay the loan, the agreement in whatever form it may be, shall be void so far as it relates to money which is payable in respect of the loan."
+      }
+     ]
+    },
+    {
+     "number": "19",
+     "title": "Responsibilities of a child and parent",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every child has responsibilities towards his family and society, the Federal Republic of Nigeria and other legally recognized communities, nationally and internationally."
+      },
+      {
+       "label": "(2)",
+       "text": "A child shall, subject to his age and ability and such other limitations as may be contained in this Act and any other law, to— (a) work towards the cohesion of his family and community; (b) respect his parents, superiors and elders at all times and assist them in case of need; (c) serve the Federal Republic of Nigeria by placing his physical and intellectual abilities at his service; (d) contribute to the moral well-being of the society; (e) preserve am strengthen social and national solidarity; (f) preserve and strengthen the independence and integrity of Federal Republic of Nigeria; (g) respect the ideals of democracy, freedom, equality, humaneness, honesty and justice for all persons; (h) relate with other members of the society, with different cultural values in the spirit of tolerance, dialogue and consultation; (i) contribute to the best of his abilities at all times and at all levels, to the promotion and achievement of Nigerian, African and world unity; and (j) contribute to the best of his abilities. at all times and at all levels, to the solidarity of the African people and the human race."
+      }
+     ]
+    },
+    {
+     "number": "20",
+     "title": "Parent, etc. to provide guidance with respect to child’s responsibilities",
+     "part": {
+      "number": "II",
+      "title": "Rights and responsibilities of a child"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Every parent, guardian, institution, person and authority responsible for the care, maintenance, upbringing, education, training, socialisation, employment and rehabilitation of a child has the duty to provide the necessary guidance, discipline, education and training for the child in his or its care such as will equip the child to secure his assimilation, appreciation and observance of the responsibilities set out in this Part of the Act."
+      }
+     ]
+    },
+    {
+     "number": "21",
+     "title": "Prohibition of child marriage",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "No person under the age of 18 years is capable of contracting a valid marriage, and accordingly a marriage so contracted is null and void and of no effect whatsoever."
+      }
+     ]
+    },
+    {
+     "number": "22",
+     "title": "Prohibition of child betrothal",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No parent, guardian or any other person shall betroth a child to any person."
+      },
+      {
+       "label": "(2)",
+       "text": "A betrothal in contravention of subsection (1) of this section is null and void."
+      }
+     ]
+    },
+    {
+     "number": "23",
+     "title": "Punishment for child marriage and betrothal",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person— (a) who marries a child; or (b) to whom a child is betrothed; or (c) who promotes the marriage of a child; or (d) who betroths a child, commits an offence and is liable on conviction to a fine of N500,000; or imprisonment for a term of five years or to both such fine and imprisonment."
+      }
+     ]
+    },
+    {
+     "number": "24",
+     "title": "Tattoos and skin marks",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall tattoo or make a skin mark or cause any tattoo or skin mark to be made on a child."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who tattoos or makes a skin mark on a child commits an offence under this Act and is liable on conviction to a fine not exceeding five thousand naira or imprisonment for a term not exceeding one month or to both such fine and imprisonment."
+      }
+     ]
+    },
+    {
+     "number": "25",
+     "title": "Exposure to use, production and trafficking of narcotic drugs, etc.",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall— (a) expose or involve a child in the use of narcotic drugs and psycho tropic substances; or (b) expose or involve a child in the production or trafficking of narcotic drugs or psychotopic substances; or"
+      },
+      {
+       "label": "(2)",
+       "text": "A person who contravenes the provisions of subsection (1) or (2) of this section commits an offence and is liable on conviction to imprisonment for life."
+      }
+     ]
+    },
+    {
+     "number": "26",
+     "title": "Use of children in other criminal activities",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall employ, use or involve a child in any activity involving or leading to the commission of any other offence not already specified in this Part of the Act."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who contravenes the provisions of subsection (1) of this section commits an offence and is liable on conviction to imprisonment for a term of fourteen years."
+      }
+     ]
+    },
+    {
+     "number": "27",
+     "title": "Abduction, removal and transfer from lawful custody",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall remove or take a child out of the custody or protection of his father or mother, guardian or such other person having lawful care or charge of the child against the will of the father, mother, guardian or other person."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who contravenes the provisions of subsection (1) of this section commits an offence and is liable on conviction— (a) where the child is unlawfully removed or taken out of Federal Republic of Nigeria— (i) with intention to return the child to Nigeria, to imprisonment for a term of fifteen years; or (ii) with no intention to return the child to Nigeria, to imprisonment for a term of twenty years; (b) where the child is unlawfully removed or taken out of the State in which the father, mother, guardian or such other person who has lawful care of the child is ordinarily resident, to imprisonment for a term of ten years; or (c) in any case, to imprisonment for a term of seven years."
+      }
+     ]
+    },
+    {
+     "number": "28",
+     "title": "Prohibition of exploitative labour",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to this Act, no child shall be— (a) subjected to any forced or exploitative labour; or (b) employed to work in any capacity except where he is employed by a member of his family on light work of an agricultural, horticultural or domestic character; or (c) required, in any case, to lift, carry or move anything so heavy as to be likely to adversely affect his physical, mental, spiritual, moral or social development; or (d) employed as a domestic help outside his own home or family environment."
+      },
+      {
+       "label": "(2)",
+       "text": "No child shall be employed or work in an industrial undertaking and nothing in this subsection shall apply to work done by children in technical schools or similar approved institutions if the work is supervised by the appropriate authority."
+      },
+      {
+       "label": "(3)",
+       "text": "Any person who contravenes any provision of subsection (1) or (2) of this section commits an offence and is liable on conviction to a fine not exceeding fifty thousand naira or imprisonment for a term of five years or to both such fine and imprisonment."
+      },
+      {
+       "label": "(4)",
+       "text": "Where an offence under this section is committed by a body corporate, any person who at the time of the commission of the offence was a proprietor, director, general manager or other similar officer, servant or agent of the body corporate shall be deemed to have jointly and severally committed the offence and may be liable on conviction to a fine of two hundred and fifty thousand naira."
+      }
+     ]
+    },
+    {
+     "number": "29",
+     "title": "Application of Labour Act",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The provisions relating to young persons in sections 58, 59, 60, 61, 62 and 63 of the Labour Act shall apply to children under this Act."
+      }
+     ]
+    },
+    {
+     "number": "30",
+     "title": "Prohibition of buying, selling, hiring or otherwise dealing in children for the purpose of hawking or begging for alms or prostitution, etc.",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 25,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall buy, sell, hire, let on hire, dispose of or obtain possession of or otherwise deal in a child."
+      },
+      {
+       "label": "(2)",
+       "text": "A child shall not be used— (a) for the purpose of begging for alms, guiding beggars, prostitution, domestic or sexual labour or for any unlawful or immoral purpose; or (b) as a slave or for practices similar to slavery such as sale or trafficking of the child, debt bondage or serfdom and forced or compulsory labour; (c) for hawking of goods or services on main city streets, brothels or highways; (d) for any purpose that deprives the child of the opportunity to attend and remain in school as provided for under the Compulsory, Free Universal Basic Education Act; (e) procured or offered for prostitution or for the production of pornography or for any pornographic performance; and (f) procured or offered for any activity in the production or trafficking of illegal drugs and any other activity relating to illicit drugs as specified in the National Drug Law Enforcement Agency Act."
+      },
+      {
+       "label": "(3)",
+       "text": "A person who contravenes the provisions of subsection (1) of this section commits an offence and is liable on conviction to imprisonment for a term of ten years."
+      }
+     ]
+    },
+    {
+     "number": "31",
+     "title": "Unlawful sexual intercourse with a child, etc.",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 25,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall have sexual intercourse with a child."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who contravenes the provision of Subsection (1) of this section commits an offence of rape and is liable on conviction to imprisonment for life."
+      },
+      {
+       "label": "(3)",
+       "text": "Where a person is charged with an offence under this section, it is immaterial that— (a) the offender believed the person to be of or above the age of eighteen years; or (b) the sexual intercourse was with the consent of the child."
+      }
+     ]
+    },
+    {
+     "number": "32",
+     "title": "Forms of sexual abuse and exploitation",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who sexually abuses or sexually exploits a child in any manner not already mentioned under this Part of this Act commits an offence."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who commits an offence under subsection (1) of this section is liable on conviction to imprisonment for a term of fourteen years."
+      }
+     ]
+    },
+    {
+     "number": "33",
+     "title": "Other forms of exploitation",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who exploits a child in any other form or way not already mentioned in this Part of this Act which is prejudicial to the welfare of the child commits an offence."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who commits an offence under subsection (1) of this section is liable on conviction to a fine of five hundred thousand naira or imprisonment to a term of five years, or to both such fine and imprisonment."
+      }
+     ]
+    },
+    {
+     "number": "34",
+     "title": "Prohibition of recruitment of children into the Armed Forces",
+     "part": {
+      "number": "III",
+      "title": "Protection of the rights of a child"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No child shall be recruited into any of the branches of the armed forces of the Federal Republic of Nigeria."
+      },
+      {
+       "label": "(2)",
+       "text": "The Government or any other relevant agency or body shall ensure that no child is directly involved in any military operation or hostilities."
+      }
+     ]
+    },
+    {
+     "number": "69",
+     "title": "Power of the Court to make order in respect to custody or rights of access to a child",
+     "part": {
+      "number": "VIII",
+      "title": "Possession and custody of children"
+     },
+     "pdf_page": 62,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Court may— (a) on the application of the father or mother of a child make such order as it may deem fit with respect to the custody of the child and the right of access to the child of either parent, having regard to— (i) the welfare of the child and the conduct of the parent; and (ii) the wishes of the mother and Father of the child, (b) alter, vary or discharge an order made under paragraph (a) of this subsection on the application of— (i) the father or mother of the child, or (ii) the guardian of the child, after the death of the rather or mother of the child; and (c) in every case, make such order with respect to costs as it may think just."
+      },
+      {
+       "label": "(2)",
+       "text": "The power of the Court under subsection (1) of this section to make an order as to the custody or a child and the right of access to the child may be exercised notwithstanding that the mother of the child is at that time not residing with the father of the child."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the Court makes an order under subsection (1) of this section giving the custody of the child to the mother the Court may further order that the father shall pay to the mother towards the maintenance of the child such weekly or other periodical sum as the Court, may, having regard to the means of the father think reasonable."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the Court makes an order under Subsection (1) or this section giving custody of child to the father the Court may further order that the mother shall pay to the father towards the maintenance of the child such weekly or other periodical sum as the Court, may, having regard to the means of the mother think reasonable."
+      },
+      {
+       "label": "(5)",
+       "text": "Subject to this section; no order whether for custody or maintenance shall be enforceable and no liability thereunder shall accrue while the mother of the, child resides with the father, and any such order shall cease to have effect if for a period of three months after it is made, the mother of the child continues to reside with the father."
+      },
+      {
+       "label": "(6)",
+       "text": "An order made under this section may, on the application of the father or mother of the child, be varied or discharged by a subsequent order."
+      }
+     ]
+    },
+    {
+     "number": "155",
+     "title": "Right to counsel, etc.",
+     "part": {
+      "number": "XIII",
+      "title": "The Family Court"
+     },
+     "pdf_page": 97,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A child has the right to be represented by a legal practitioner and to free legal aid in the hearing and determination of any matter concerning the child in the Court."
+      }
+     ]
+    },
+    {
+     "number": "156",
+     "title": "Exclusion of persons from attending court",
+     "part": {
+      "number": "XIII",
+      "title": "The Family Court"
+     },
+     "pdf_page": 97,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "No person, other than— (a) the members and officers of the Court; (b) the parties to the case, their solicitors and counsel; (c) parents or guardian of the child; and (d) other persons directly concerned in the case, shall be allowed to attend the Court, and, accordingly, member of the press are excluded from attending a Court"
+      }
+     ]
+    },
+    {
+     "number": "157",
+     "title": "Prohibition of publication of child’s name, etc.",
+     "part": {
+      "number": "XIII",
+      "title": "The Family Court"
+     },
+     "pdf_page": 97,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No person shall publish the name, address, school, photograph, or anything likely to lead to the identification of a child whose matter is before the Court except in so far as is required by the provisions of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who acts in contravention of the provisions of this section commits an offence and is liable on conviction to a fine of fifty thousand naira or imprisonment for a term of five years or to both such fine and imprisonment."
+      }
+     ]
+    },
+    {
+     "number": "158",
+     "title": "Proceedings to be in the interest of the child",
+     "part": {
+      "number": "XIII",
+      "title": "The Family Court"
+     },
+     "pdf_page": 97,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The proceedings in the Court shall be conducive to the best interest of the child and shall be conducted in atmosphere of understanding; allowing the child to express himself and participate in the proceedings."
+      }
+     ]
+    },
+    {
+     "number": "204",
+     "title": "Child to be subjected to only child justice system and processes",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 140,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "No child shall be subjected to the criminal justice process or to criminal sanctions, but a child alleged to have committed an act which would constitute a criminal offence if he were an adult shall be subjected only to the child justice system and processes set out in this Act."
+      }
+     ]
+    },
+    {
+     "number": "205",
+     "title": "Protection of privacy",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 141,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The right of the child to privacy specified in section 8 of this Act shall be respected at all stages of child justice administration in order to avoid harm being caused to the child by undue publicity or by the process of labeling."
+      },
+      {
+       "label": "(2)",
+       "text": "Accordingly no information that may lead to the identification of a child offender shall be published."
+      },
+      {
+       "label": "(3)",
+       "text": "Records of a child offender shall— (a) be kept strictly confidential and closed to third parties; (b) made accessible only to persons directly concerned with the disposition of the case at hand or other duly authorised persons; and (c) not be used in adult proceedings subsequent cases involving the same child offender."
+      }
+     ]
+    },
+    {
+     "number": "209",
+     "title": "Disposal of case without resort to formal trial",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 142,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The police, prosecutor or any other person dealing with a case involving a child offender shall— (a) have the power to dispose of the case without resorting to formal trial by using other means of settlement, including supervision, guidance, restitution and compensation of victims; and (b) encourage the parties involved in the case to settle the case, as provided in paragraph (a) of this section."
+      },
+      {
+       "label": "(2)",
+       "text": "The police, prosecutor or other person referred to in subsection (1) of this section may exercise the power conferred under that Subsection if the offence involved is of a non-serious nature and— (a) there is need for reconciliation; or (b) the family, the school or oilier institution involved has reacted or is likely to react in an appropriate or constructive manner; or (c) where, in any other circumstance, the police, prosecutor or oilier person deems it necessary or appropriate in the interest of the child offender and parties involved to exercise the power."
+      },
+      {
+       "label": "(3)",
+       "text": "Police investigation and adjudication before the court shall be used only as measures of last resort."
+      }
+     ]
+    },
+    {
+     "number": "210",
+     "title": "Report of the legal status and rights of the child",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 143,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The legal status and fundamental rights of the child set out in Part II of this Act, and in particular— (a) the presumption of innocence; (b) the right to be notified of the charges; (c) the right to remain silent; (d) the right to the presence of a parent or guardian; (e) the right to legal representation and free legal aid, shall be respected in the administration of the child justice system set out in this Act."
+      }
+     ]
+    },
+    {
+     "number": "211",
+     "title": "Initial contact with the child",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 143,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "On the apprehension of a child— (a) the parents or guardian of the child shall— (i) be immediately notified; or (ii) where immediate notification is not possible, be notified within the shortest time possible after the apprehension, of the apprehension; (b) the Court or police, as the case may be, shall, without delay, consider the, issue of release; (c) contracts between the police and the child shall be managed in such a way as to— (i) respect the legal status of the child; (ii) promote the best interest and well-being of the child; (iii) avoid harm to the child, having due regard to the situation of the child and the circumstances of the case."
+      },
+      {
+       "label": "(2)",
+       "text": "In this section— “harm” includes the use of harsh language, physical violence, exposure to the environment and any consequential physical, psychological or emotional injury or hurt."
+      }
+     ]
+    },
+    {
+     "number": "212",
+     "title": "Detention pending trial",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 144,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Detention pending trial shall— (a) be used only as a measure of last resort and for the shortest possible period of time; (b) wherever possible, be replaced by alternative measures, including close supervision, care by and placement with a family or in an educational setting or home."
+      },
+      {
+       "label": "(2)",
+       "text": "While in detention, a child shall be given care, protection any necessary assistance including social, educational, vocational, psychological, medical and physical assistance, that he may require having regard to his age, sex and personality."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the Court authorises an apprehended child to be kept in police detention the Court shall unless it certifies— (a) that, by reason of such circumstances as specified in the certificate, it Is impracticable for him to do so; or (b) in the case of an apprehended child who has attained the age of fifteen years, that no secure accommodation is available and that keeping him in some other authority’s accommodation would not be adequate to protect the public from serious harm from the child, secure that the apprehended child is moved to a State Government accommodation."
+      },
+      {
+       "label": "(4)",
+       "text": "Classification in the place of detention pending trial shall take account of the social, educational, medical and physical characteristics and condition of the child, including his age, sex and personality."
+      }
+     ]
+    },
+    {
+     "number": "213",
+     "title": "Jurisdiction of Court to try child offenders",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 144,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A child who is accused of having committed an act such as is contemplated in Section 209 of this Act shall be tried in the Court."
+      },
+      {
+       "label": "(2)",
+       "text": "The terms “conviction” and “sentence” shall not be used in relation to a child dealt with in the Court and any reference in any enactment or other law to a person convicted, a conviction or a sentence shall, in the case of child be construed as including a reference to a person found guilty of an offence, or to a finding of guilt or to an order made upon such a finding, as the case may be."
+      }
+     ]
+    },
+    {
+     "number": "214",
+     "title": "Rights to fair hearing and compliance with due process",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 144,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "In the trial of a child under this Act, the observance of his rights to fair hearing, and compliance with due process shall be observed."
+      },
+      {
+       "label": "(2)",
+       "text": "The procedures established by the child justice system under this Act shall, in relation to the trial of the child offender, as during the initial contact with the child under section 216 of this Act— (a) respect the legal status of the child; (b) promote the best interest and well-being of the child; and (c) avoid harm to the child, having due regard to the situation of the child and the circumstances of the case."
+      }
+     ]
+    },
+    {
+     "number": "215",
+     "title": "Guiding principles in adjudication",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 145,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a child offender is brought before the Court, the court shall ensure that-. (a) the proceedings is conducive to the best interests of the child and is conducted in an atmosphere of understanding which allows the child to participate therein and express himself freely; (b) the reaction taken is always in proportion not only to the circumstances and the gravity of the offence but also to the circumstances and needs of the child and the needs of the society; (c) the personal liberty of the child is restricted only ’after careful consideration of the case, including the use of alternative methods of dealing with the child, and the restriction is limited to the possible minimum; (d) the child is not deprived of his personal liberty unless he is found guilty of— (i) a serious offence involving violence against another person; or (ii) persistence in committing other serious offences, and there is no other appropriate response that will protect the public safety; (e) the well-being of the child is the guiding factor in the consideration of his case."
+      },
+      {
+       "label": "(2)",
+       "text": "The Court has the power to discontinue any proceedings at any time if circumstances arise which make discontinuation of the proceedings the best way to dispose of the case."
+      },
+      {
+       "label": "(3)",
+       "text": "The Court shall handle each case brought before it expeditiously without unnecessary delay."
+      }
+     ]
+    },
+    {
+     "number": "216",
+     "title": "Parents, guardians to attend Court",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 145,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The parents or guardian of a child offender who is charged before the Court for an act which constitutes a criminal offence, shall attend all stages of the proceedings and shall be entitled to participate in the proceedings."
+      },
+      {
+       "label": "(2)",
+       "text": "The Court may, where necessary, make an order to enforce the attendance of a parent or guardian before it."
+      },
+      {
+       "label": "(3)",
+       "text": "Notwithstanding subsection (1) of this section, where in the opinion of the Court, it is not in the interest of a child that his parent or guardian should attend, the Court shall, by order, exclude the parent or guardian from so attending."
+      }
+     ]
+    },
+    {
+     "number": "217",
+     "title": "Child justice procedure in Court",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 146,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a child is brought before the Court, the Court shall, as soon as possible, explain to him and his parents or guardian in a language the child and the child’s parent or guardian understands, the substance of the alleged offence."
+      },
+      {
+       "label": "(2)",
+       "text": "Subject to the provisions of section 152 (4) (b) (i) of this Act, where a child is brought before the Court for an offence, the case shall be finally disposed of in the Court, and it shall not be necessary to ask the parent or guardian of the child whether he consents that the child be dealt with in the Court."
+      },
+      {
+       "label": "(3)",
+       "text": "If the child does not admit the facts of an alleged offence, the Court shall proceed to hear the evidence of the witnesses in support of the facts and at the close of the evidence of each witness, the Court shall ask the child or if the Court sees fit, the parent or guardian of the child, whether he or she wishes to put any questions to the witnesses."
+      },
+      {
+       "label": "(4)",
+       "text": "If the child, instead of asking questions, wishes to make a statement, the child shall be allowed to do so and it shall be the duty of the Court to put to the witnesses such of the questions as appear to be necessary and the Court may put to the child such questions as may be necessary to explain anything in the statement of the child."
+      },
+      {
+       "label": "(5)",
+       "text": "If it appears to the Court that a prima facie case is made out against the child, the evidence of the witnesses for the defence shall be heard, and the child shall be allowed to give evidence or to make any statement."
+      },
+      {
+       "label": "(6)",
+       "text": "If a child admits the offence or the Court is satisfied that the offence is proved, the Court shall then ask the child if he desires to say anything in explanation of the reason or reasons for his conduct, and, before deciding on how to deal with him, the Court— (a) shall obtain such information as to his general conduct, home surroundings, school record, including the social inquiry reports referred to in section 224 of this Act and medical history, as may enable it deal with the case in the best interests of the child; and (b) may put to the child any question arising out of such information."
+      },
+      {
+       "label": "(7)",
+       "text": "For the purposes of obtaining an information under Subsection (6) of this section or for special medical examination or observation, the Court may from time to time, remand the child on bail or to a place of detention."
+      },
+      {
+       "label": "(8)",
+       "text": "If a child admits the offence or the Court is satisfied that the offence is proved, and the Court decides that a remand is necessary for purposes of inquiry or observation, the Court may cause an entry to be made in the Court records that the charge is proved and that the child has been remanded for enquiry or observation."
+      },
+      {
+       "label": "(9)",
+       "text": "The Court before which a child who has been remanded is brought may, without further proof of the Commission of the offence, make any order in respect of the child which could have been made by the Court which remanded the child."
+      }
+     ]
+    },
+    {
+     "number": "221",
+     "title": "Restriction on punishment",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 149,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No child shall be ordered lo be— (a) imprisoned; or (b) subjected to corporal punishment or (c) subjected to the death penalty or, have the death penalty recorded against him."
+      },
+      {
+       "label": "(2)",
+       "text": "No expectant mother or nursing mother shall be subjected to the death penalty or have the death penalty recorded against her."
+      },
+      {
+       "label": "(3)",
+       "text": "A court shall, on sentencing an expectant or a nursing mother, consider the imposition of a non-institutional sentence as an alternative measure to imprisonment."
+      },
+      {
+       "label": "(4)",
+       "text": "Where institutional sentence is mandatory or desirable, an expectant or a nursing mother shall be committed to and be held or detained at a Special Mothers Centre."
+      },
+      {
+       "label": "(5)",
+       "text": "No mother and child shall be held or detained at a Special Mothers Centre for a period longer than the time the child would have attained the age of six years."
+      },
+      {
+       "label": "(6)",
+       "text": "Where— (a) a mother is released from a Special Mothers Centre due to the age of her child being six years before she has completed her sentence; or (b) a child dies while with the mother at a Special Mothers Centre, the mother Shall be brought before the court which passed the original sentence to review the case and deal with her as appropriate, having regard to all the circumstances of the case."
+      },
+      {
+       "label": "(7)",
+       "text": "Where a mother is further given a sentence of imprisonment as a result of a review under Subsection (6) of this section, the child shall be treated as a child in need for purposes of section 178 of this Act and may be committed to the care of either— (a) his father; or (b) a fit and proper person, by a committal order."
+      }
+     ]
+    },
+    {
+     "number": "222",
+     "title": "Detention in case of certain crimes",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 150,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Notwithstanding anything in this Act to the contrary, where a child is found to have attempted to commit treason, murder, robbery or manslaughter, or wounded another person with intent to do grievous harm, the Court may order the child to be detained for such period as may be specified in the order."
+      },
+      {
+       "label": "(2)",
+       "text": "Where an order is made under subsection (1) of this section, the child shall, during that period, notwithstanding anything in the other provisions of this Act, be liable to be detained in such place and on such conditions as the Court may direct, and the child whilst so detained shah be deemed to be in legal custody."
+      }
+     ]
+    },
+    {
+     "number": "223",
+     "title": "Methods of dealing with child offender",
+     "part": {
+      "number": "XX",
+      "title": "Child justice administration"
+     },
+     "pdf_page": 150,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a child charged with an offence is tried by a court and the Court is satisfied that the child actually committed the offence, the Court shall take into consideration the manner in which under the provisions of this Act, the case should be dealt with, namely, by— (a) dismissing the charge; or (b) discharging the child offender on his entering into a recognisance; or (c) placing the child under care order, guidance order and supervision order, including— (i) discharging the child offender and placing him under the supervision of a supervision officer; or (ii) committing the child offender by means of a corrective order to the care of a guardian and supervision of a relative or any other fit person; or (iii) sending the child offender by means of a corrective order to an approved accommodation or approved institution; or (d) ordering the child offender to— (i) participate in group counseling and similar activities; (ii) pay a fine, damages, compensation or costs; or (iii) undertake community service under supervision; or (e) ordering the parent or guardian of the child offender to— (i) pay a fine, damages, compensation or costs; or (ii) give security of his good behaviour; or (iii) enter into a recognisance to take proper care of him and exercise proper control over him; or (f) committing the child offender to custody in a place of detention provided under this Act; or (g) making a hospital order or an order prescribing some other form of intermediate treatment; or (h) making an order concerning foster care, guardianship, living in a community or other educational setting; or (i) dealing with the case in any other manner in which it may be legally dealt with under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "The placement of a child m an approved accommodation or Government institution shall— (a) be a disposition of last resort; and (b) not be ordered unless there is no other way of dealing with the child, and the Court shall state, in writing, the reason or reasons for making the order."
+      },
+      {
+       "label": "(3)",
+       "text": "Where an order under this section is made by the Court, the order shall, for the purpose of— (a) reverting or restoring stolen property; and (b) enabling the Court to make orders as to the restitution or delivery of property to the owner and as to the payment of money upon or in connection with the restitution or delivery, have the like effect as a restitution order upon a conviction of an adult offender, subject however to any protection provided for the child offender under this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "A court shall not make an institutional order in respect of a child unless it is satisfied that there is a vacancy in the approved institution to which it intends to commit the child."
+      },
+      {
+       "label": "(5)",
+       "text": "An approved institution may refuse to accept or admit a child where there is no vacancy in the institution for the child notwithstanding an order of a Court committing the child to that institution."
+      }
+     ]
+    },
+    {
+     "number": "274",
+     "title": "Suspension and inconsistency",
+     "part": {
+      "number": "XXIV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 175,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The provisions of this Act supercede the provisions of all enactments relating to— (a) children; (b) adoption, fostering, guardianship and wardship; (c) approved institutions, remand centres and borstal institutions; and (d) any other matter pertaining to children already provided for in this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Accordingly, where any provision of this Act is inconsistent with that of any of the enactments specified in Subsection (1) of this Section, the provision of this Act shall prevail and that other provision shall, to the extent of its inconsistency, be void."
+      }
+     ]
+    },
+    {
+     "number": "277",
+     "title": "Interpretation",
+     "part": {
+      "number": "XXIV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 175,
+     "extract": true,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act—"
+      },
+      {
+       "label": "",
+       "text": "“age of majority” means the age at which a person attains the age of eighteen years;"
+      },
+      {
+       "label": "",
+       "text": "“child in need of special protection measures” includes a child who is mentally or physically disabled and a street child;"
+      },
+      {
+       "label": "",
+       "text": "“child” means, a person under the age of eighteen years;"
+      },
+      {
+       "label": "",
+       "text": "“court” means the Family court established under section 149 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“guardian of a child” means a guardian (other than a guardian of the estate of a child) appointed in accordance with the provisions of section 85 (1) of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“parental responsibility” means— (a) all the rights duties, powers, responsibilities and authority which by law a parent of a child has in relation to the child and his property; and (b) the rights, powers and duties which a guardian of the estate of the child appointed, before the commencement of this Act to act generally would have had in relation to the child and his property, and includes, in particular, the right of the guardian to recover or receive in his own name or the benefit of the child, property of whatever description and wherever situated which the child is entitled to receive or recover;"
+      },
+      {
+       "label": "",
+       "text": "“relative” in relation to a child, means a grandparent, brother, sister, uncle, niece or nephew aunt whether of the full blood or half blood or by affinity or step-parent;"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "labour",
    "short": "Labour Act",
    "name": "Labour Act",
@@ -3369,6 +4636,7 @@
    "holds": "The parts on pay, contracts, notice, hours, leave, redundancy, apprentices, women, young people, domestic workers, forced labour and complaints: sections 1 to 22, 49 to 65, 71 to 74, 80 to 89, 91 and 92. The parts on recruiting, registration, records and labour officers are not here.",
    "scope": {
     "text": "Most of this Act protects only a \"worker\": someone employed to do manual or clerical work. It leaves out people whose work is administrative, executive, technical or professional, members of the employer's family, and some others. Their rights are mostly in their contract.",
+    "link": "Read who counts",
     "section": "91",
     "term": "worker"
    },
@@ -4880,6 +6148,1624 @@
       {
        "label": "",
        "text": "This Act may be cited as the Labour Act."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foi",
+   "short": "FOI Act",
+   "name": "Freedom of Information Act, 2011",
+   "shelf": "Freedom of Information Act",
+   "source": {
+    "edition": "The copy of the Act signed by the Clerk to the National Assembly, May 2011, and the Central Bank of Nigeria's copy for the page it lacks",
+    "publisher": "Central Bank of Nigeria",
+    "url": "https://www.cbn.gov.ng/FOI/Freedom%20Of%20Information%20Act.pdf"
+   },
+   "holds": "The whole Act, 32 sections, from the copy signed by the Clerk to the National Assembly. That copy has lost a page, so the end of section 3 and sections 4 to 6 come from the Central Bank's copy. The links to the source open the Central Bank's copy.",
+   "scope": {
+    "text": "This Act covers federal, state and local government bodies, and private bodies that provide public services or use public money. The Supreme Court ruled on 11 April 2025 that it applies in every state.",
+    "link": "Read which bodies it covers",
+    "section": "31",
+    "term": "public institution"
+   },
+   "open": "",
+   "topic": "records",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Right of access to records",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 2,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Notwithstanding anything contained in any other Act, law or regulation, the right of any person to access or request information, whether or not contained in any written form, which is in the custody or possession of any public official, agency or institution howsoever described, is established."
+      },
+      {
+       "label": "(2)",
+       "text": "An applicant under this Act needs not demonstrate any specific interest in the information being applied for."
+      },
+      {
+       "label": "(3)",
+       "text": "Any person entitled to the right to information under this Act, shall have the right to institute proceedings in the Court to compel any public institution to comply with the provisions of this Act."
+      }
+     ]
+    },
+    {
+     "number": "2",
+     "title": "Information about public institutions",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 2,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A public institution shall ensure that it records and keeps information about all its activities, operations and businesses."
+      },
+      {
+       "label": "(2)",
+       "text": "A public institution shall ensure the proper organization and maintenance of all information in its custody in a manner that facilitates public access to such information."
+      },
+      {
+       "label": "(3)",
+       "text": "A public institution shall cause to be published in accordance with subsection (4) of this section, the following information— (a) a description of the organization and responsibilities of the institution including details of the programmes and functions of each division, branch and department of the institution; (b) a list of all— (i) classes of records under the control of the institution in sufficient detail to facilitate the exercise of the right to information under this Act, and (ii) manuals used by employees of the institution in administering or carrying out any of the programmes or activities of the institution; (c) a description of documents containing final opinions including concurring and dissenting opinions as well as orders made in the adjudication of cases; (d) documents containing— (i) substantive rules of the institution, (ii) statements and interpretations of policy which have been adopted by the institution, (iii) final planning policies, recommendations, and decisions; (iv) factual reports, inspection reports, and studies whether prepared by or for the institution; (v) information relating to the receipt or expenditure of public or other funds of the institution; (vi) the names, salaries, titles and dates of employment of all employees and officers of the institution; (vii) the rights of the state, public institutions, or of any private person(s); (viii) the name of every official and the final records of voting in all proceedings of the institution; (e) a list of— (i) files containing applications for any contract, permit, grants, licenses or agreements, (ii) reports, documents, studies, or publications prepared by independent contractors for the institution, and (iii) materials containing information relating to any grant or contract made by or between the institution and another public institution or private organization, (f) the title and address of the appropriate officer of the institution to whom an application for information under this Act shall be sent, provided that the failure of any public institution to publish any information under this subsection shall not prejudicially affect the public’s right of access to information in the custody of such public institution."
+      },
+      {
+       "label": "(4)",
+       "text": "A public institution shall ensure that information referred to in this section is widely disseminated and made readily available to members of the public through various means, including print, electronic and online sources, and at the offices of such public institutions."
+      },
+      {
+       "label": "(5)",
+       "text": "A public institution shall update and review information required to be published under this section periodically, and immediately whenever changes occur."
+      },
+      {
+       "label": "(6)",
+       "text": "A person entitled to the right of access conferred by this Act shall have the right to institute proceedings in the Court to compel any public institution to comply with the provisions of this section."
+      },
+      {
+       "label": "(7)",
+       "text": "Public institutions are all authorities whether executive, legislative or judicial agencies, ministries, and extra-ministerial departments of the government, together with all corporations established by law and all companies in which government has a controlling interest, and private companies utilizing public funds, providing public services or performing public functions."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Request for access to records",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 3,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An application for access to a record or information under this Act shall be made in accordance with section 1 of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "For the purpose of this Act, any information or record applied for under this Act that does not exist in print but can by regulation be produced from a machine, normally used by the government or public institution shall be deemed to be record under the control of the government or public institution."
+      },
+      {
+       "label": "(3)",
+       "text": "Illiterate or disabled applicants who by virtue of their illiteracy or disability are unable to make an application for access to information or record in accordance with the provisions of subsection (1) of this section, may make that application through a third party."
+      },
+      {
+       "label": "(4)",
+       "text": "An authorized official of a government or public institution to whom an applicant makes an oral application for information or record, shall reduce the application into writing in the manner prescribed under subsection (1) of this section and shall provide a copy of the written application to the applicant."
+      }
+     ]
+    },
+    {
+     "number": "4",
+     "title": "Time for granting or refusing application",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 3,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where information is applied for under this Act the public institution to which the application is made shall, subject to sections 6, 7, and 8 of this Act, within 7 days after the application is received— (a) make the information available to the applicant; (b) Where the public institution considers that the application should be denied, the institution shall give written notice to the applicant that access to all or part of the information will not be granted, stating reasons for the denial, and the section of this Act under which the denial is made."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Transfer of application",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 3,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a public institution receives an application for access to information, and the institution is of the view that another public institution has greater interest in the information, the institution to which the application is made may within 3 days but not later than 7 days after the application is received, transfer the application, and if necessary, the information, to the other public institution, in which case, the institution transferring the application shall give written notice of the transfer to the applicant, which notice shall contain a statement informing the applicant that such decision to transfer the application can be reviewed by the Court."
+      },
+      {
+       "label": "(2)",
+       "text": "Where an application is transferred under subsection (1), the application shall be deemed to have been made to the public institution to which it was transferred on the day the public institution received it."
+      },
+      {
+       "label": "(3)",
+       "text": "For the purpose of subsection (1), a public institution has “a greater interest” in information if— (a) the information was originally produced in or for the institution; or (b) in the case of information not originally produced in or for the public institution, the institution was the first public institution to receive the information."
+      }
+     ]
+    },
+    {
+     "number": "6",
+     "title": "Extension of time limit for granting or refusing application",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The public institution may extend the time limit set out in Section 5 or Section 6 in respect of an application for a time not exceeding 7 days if— (a) The application is for a large number of records and meeting the original time limit would unreasonably interfere with the operations of the public institution; or (b) Consultations are necessary to comply with the application that cannot reasonably be completed within the original time limit, by giving notice of the extension stating whether the extension falls under the circumstances set out in this section, which notice shall contain a statement that the applicant has a right to have the decision to extend the limit reviewed by the Court."
+      }
+     ]
+    },
+    {
+     "number": "7",
+     "title": "Where access is refused",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where the government or public institution refuses to give access to a record or information applied for under this Act, or a part thereof, the institution shall state in the notice given to the applicant the grounds for the refusal, the specific provision of this Act that it relates to and that the applicant has a right to challenge the decision refusing access and have it reviewed by a Court."
+      },
+      {
+       "label": "(2)",
+       "text": "A notification of denial of any application for information or records shall state the names, designation and signature, of each person responsible for the denial of such application."
+      },
+      {
+       "label": "(3)",
+       "text": "The government or public institution shall be required to indicate under subsection (1) of this section whether the information or record exists."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the government or public institution fails to give access to information or record applied for under this Act or part thereof within the time limit set out in this Act, the institution shall, for the purposes of this Act, be deemed to have refused to give access."
+      },
+      {
+       "label": "(5)",
+       "text": "Where a case of wrongful denial of access is established, the defaulting officer or institution commits an offence and is liable on conviction to a fine of N500,000."
+      }
+     ]
+    },
+    {
+     "number": "8",
+     "title": "Fees",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Fees shall be limited to standard charges for document duplication and transcription where necessary."
+      }
+     ]
+    },
+    {
+     "number": "9",
+     "title": "Record keeping and maintenance of records",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every government or public institution shall ensure that it keeps every information or record about the institution’s operations, personnel, activities and other relevant or related information or records."
+      },
+      {
+       "label": "(2)",
+       "text": "Every government or public institution shall ensure the proper organization and maintenance of all information or record in its custody, in a manner that facilitates public access to such information or record under this Act."
+      }
+     ]
+    },
+    {
+     "number": "10",
+     "title": "Destruction or falsification of records",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "It is a criminal offence punishable on conviction by the Court with a minimum of 1 year imprisonment for any officer or head of any government or public institution to which this Act applies to willfully destroy any records kept in his custody or attempt to doctor or otherwise alter same before they are released to any person, entity or community applying for it."
+      }
+     ]
+    },
+    {
+     "number": "11",
+     "title": "Exemption of international affairs and defence",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 4,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A public institution may deny an application for any information the disclosure of which may be injurious to the conduct of international affairs and the defence of the Federal Republic of Nigeria."
+      },
+      {
+       "label": "(2)",
+       "text": "Notwithstanding subsection (1), an application for information shall not be denied where the public interest in disclosing the information outweighs whatever injury that disclosure would cause."
+      }
+     ]
+    },
+    {
+     "number": "12",
+     "title": "Exemption of law enforcement and investigation",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A public institution may deny an application for any information which contains— (a) records compiled by any public institution for administrative enforcement proceedings and by any law enforcement or correctional agency for law enforcement purposes or for internal matters of a public institution, but only to the extent that disclosure would— (i) interfere with pending or actual and reasonably contemplated law enforcement proceedings conducted by any law enforcement or correctional agency, (ii) interfere with pending administrative enforcement proceedings conducted by any public institution, (iii) deprive a person of a fair trial or an impartial hearing, (iv) unavoidably disclose the identity of a confidential source, (v) constitute an invasion of personal privacy under section 15 of this Act, except, where the interest of the public would be better served by having such record being made available, this exemption to disclosure shall not apply, and (vi) obstruct an ongoing criminal investigation; and (b) information the disclosure of which could reasonably be expected to be injurious to the security of penal institutions."
+      },
+      {
+       "label": "(2)",
+       "text": "Notwithstanding anything contained in this section, an application for information shall not be denied where the public interest in disclosing the information outweighs whatever injury that disclosure would cause."
+      },
+      {
+       "label": "(3)",
+       "text": "A public institution may deny an application for information that could reasonably be expected to facilitate the commission of an offence."
+      },
+      {
+       "label": "(4)",
+       "text": "For the purposes of section (1) (a), “enforcement proceeding” means an investigation that— (a) pertains to the administration or enforcement of any Act, law or regulation; (b) is authorized by or pursuant to any Act, law or regulation."
+      }
+     ]
+    },
+    {
+     "number": "13",
+     "title": "Training of officials on the right to information and on the effective implementation of this Act",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Every government or public institution must ensure the provision of appropriate training for its officials on the public’s right to access to information or records held by government or public institutions, as provided for in this Act and for the effective implementation of this Act."
+      }
+     ]
+    },
+    {
+     "number": "14",
+     "title": "Exemption of personal information",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to subsection (2), a public institution must deny an application for information that contains personal information and information exempted under this subsection includes— (a) files and personal information maintained with respect to clients, patients, residents, students, or other individuals receiving social, medical, educational, vocational, financial, supervisory or custodial care or services directly or indirectly from public institutions; (b) personnel files and personal information maintained with respect to employees, appointees or elected officials of any public institution or applicants for such positions; (c) files and personal information maintained with respect to any applicant, registrant or licensee by any government or public institution cooperating with or engaged in professional or occupational registration, licensure or discipline; (d) information required of any tax payer in connection with the assessment or collection of any tax unless disclosure is otherwise requested by the statute; and (e) information revealing the identity of persons who file complaints with or provide information to administrative, investigative, law enforcement or penal agencies on the commission of any crime."
+      },
+      {
+       "label": "(2)",
+       "text": "A public institution shall disclose any information that contains personal information if— (a) the individual to whom it relates consents to the disclosure; or (b) the information is publicly available."
+      },
+      {
+       "label": "(3)",
+       "text": "Where disclosure of any information referred to in this section would be in the public interest, and if the public interest in the disclosure of such information clearly outweighs the protection of the privacy of the individual to whom such information relates, the public institution to whom a request for disclosure is made shall disclose such information subject to section 14 (2) of this Act."
+      }
+     ]
+    },
+    {
+     "number": "15",
+     "title": "Exemption of third party information",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A public institution shall deny an application for information that contains— (a) trade secrets and commercial or financial information obtained from a person or business where such trade secrets or information are proprietary, privileged or confidential, or where disclosure of such trade secrets or information may cause harm to the interests of the third party provided that nothing contained in this subsection shall be construed as preventing a person or business from consenting to disclosure; (b) information the disclosure of which could reasonably be expected to interfere with the contractual or other negotiations of a third party; and (c) proposal and bids for any contract, grants, or agreement, including information which if it were disclosed would frustrate procurement or give an advantage to any person."
+      },
+      {
+       "label": "(2)",
+       "text": "A public institution shall, notwithstanding subsection (1), deny disclosure of a part of a record if that part contains the result or product of environmental testing carried out by or on behalf of a public institution."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the public institution discloses information, or a part thereof, that contains the results of a product or environmental testing, the institution shall at the same time as the information or part thereof is disclosed provide the applicant with a written explanation of the methods used in conducting the test."
+      },
+      {
+       "label": "(4)",
+       "text": "A public institution shall disclose any information described in subsection (1) of this section if that disclosure would be in the public interest as it relates to public health, public safety or protection of the environment and, if the public interest in the disclosure clearly outweighs in importance any financial loss or gain to, or prejudice to, the competitive position of or interference with contractual or other negotiation of a third party."
+      }
+     ]
+    },
+    {
+     "number": "16",
+     "title": "Exemption of professional or other privileges conferred by law",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A public institution may deny an application for information that is subject to the following privileges— (a) legal practitioner-client privilege; (b) health workers-client privilege; (c) journalism confidentiality privileges; and (d) any other professional privileges conferred by an Act."
+      }
+     ]
+    },
+    {
+     "number": "17",
+     "title": "Exemption of course or research materials",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A public institution may deny an application for information which contains course or research materials prepared by faculty members."
+      }
+     ]
+    },
+    {
+     "number": "18",
+     "title": "Severability",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Notwithstanding any other provision of this Act, where an application is made to a public institution for information which is exempted from disclosure by virtue of this Act, the institution shall disclose any part of the information that does not contain such exempted information."
+      }
+     ]
+    },
+    {
+     "number": "19",
+     "title": "Denial by a public institution to disclose records",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A public institution may deny an application for information that contains information pertaining to— (a) test questions, scoring keys and other examination data used to administer an academic examination or determine the qualifications of an application for a license or employment; (b) architects’ and engineers’ plans for buildings not constructed in whole or in part with public funds and for buildings constructed with public funds, to the extent that disclosure would compromise security; and (c) library circulation and other records identifying library users with specific materials: (2) Notwithstanding anything contained in this section, an application for information shall not be denied where the public interest in disclosing the information outweighs whatever injury that disclosure would cause."
+      }
+     ]
+    },
+    {
+     "number": "20",
+     "title": "Judicial review",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Any applicant who has been denied access to information, or a part thereof, may apply to the Court for a review of the matter within 30 days after the public institution denies or is deemed to have denied the application, or within such further time as the Court may either before or after the expiration of the 30 days fix or allow."
+      }
+     ]
+    },
+    {
+     "number": "21",
+     "title": "Hearing in a summary way",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "An application made under section 20 shall be heard and determined summarily."
+      }
+     ]
+    },
+    {
+     "number": "22",
+     "title": "Access to information by the Court",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Notwithstanding anything contrary contained in the Evidence Act, or any regulation made under it, the Court may, in the course of any proceeding before it arising from an application under section 20 of this Act, examine any information to which this Act applies, that is under the control of a public institution, and no such information may be withheld from the Court on any ground."
+      }
+     ]
+    },
+    {
+     "number": "23",
+     "title": "Court to take precautions against disclosing information",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In any proceeding before the Court arising from an application under section 20, the Court shall take precaution, including when appropriate, receiving representations ex parte and conducting hearings in camera to avoid the disclosure by the Court or any person of any information or other material on a basis of which any public institution will be authorized to disclose the information applied for."
+      }
+     ]
+    },
+    {
+     "number": "24",
+     "title": "Burden of proof",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In any proceeding before the Court arising from an application under section 20, the burden of establishing that the public institution is authorized to deny an application for information or part thereof shall be on the public institution concerned."
+      }
+     ]
+    },
+    {
+     "number": "25",
+     "title": "Order to disclose information",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a public institution denies an application for information, or a part thereof on the basis of a provision of this Act, the Court shall order the institution to disclose the information or part thereof to the applicant— (a) if the Court determined that the institution is not authorized to deny the application for information; (b) where the institution is so authorized, but the Court nevertheless determines that the institution does not have reasonable grounds on which to deny the application; or (c) where the Court makes a finding that the interest of the public in having the record being made available is greater and more vital than the interest being served if the application is denied, in whatever circumstance."
+      },
+      {
+       "label": "(2)",
+       "text": "Any order the Court makes in pursuance of this section may be made subject to such conditions as the Court deems appropriate."
+      }
+     ]
+    },
+    {
+     "number": "26",
+     "title": "Exempted materials",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act does not apply to— (a) published material or material available for purchase by the public; (b) library or museum material made or acquired and preserved solely for public reference or exhibition purposes; or (c) material placed in the National Library, National Museum or non-public section of the National Archives of the Federal Republic of Nigeria on behalf of any person or organization other than a government or public institution."
+      }
+     ]
+    },
+    {
+     "number": "27",
+     "title": "Protection of public officers",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Notwithstanding anything contained in the Criminal Code, Penal Code, the Official Secrets Act, or any other enactment, no civil or criminal proceedings shall lie against an officer of any public institution, or against any person acting on behalf of a public institution, and no proceedings shall lie against such persons thereof, for the disclosure in good faith of any information, or any part thereof pursuant to this Act, for any consequences that flow from that disclosure, or for the failure to give any notice required under this Act, if care is taken to give the required notice."
+      },
+      {
+       "label": "(2)",
+       "text": "Nothing contained in the Criminal Code or Official Secrets Act shall prejudicially affect any public officer who, without authorization, discloses to any person, an information which he reasonably believes to show— (a) a violation of any law, rule or regulation, (b) mismanagement, gross waste of funds, fraud, and abuse of authority; or (c) a substantial and specific danger to public health or safety notwithstanding that such information was not disclosed pursuant to the provision of this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "No civil or criminal proceedings shall lie against any person receiving the information or further disclosing it."
+      }
+     ]
+    },
+    {
+     "number": "28",
+     "title": "Documents under classification",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 8,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The fact that any information in the custody of a public institution is kept by that institution under security classification or is classified document within the meaning of the Official Secrets Act does not preclude it from being disclosed pursuant to an application for disclosure thereof under the provisions of this Act, but in every case the public institution to which the application is made shall decide whether such information is of a type referred to in sections 11, 12, 14, 15, 16, 17, 19, 20 or 21 of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "If the public institution to which the application in subsection (1) is made decides that such information is not a type mentioned in the sections referred to in subsection (1), access to such information shall be given to the applicant."
+      },
+      {
+       "label": "(3)",
+       "text": "If the public institution, to which the application mentioned in subsection (1) is made, decides that such information is of a type mentioned in sections referred to in subsection (1), it shall give notice to the applicant."
+      }
+     ]
+    },
+    {
+     "number": "29",
+     "title": "Submission of reports",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 8,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "On or before February 1 of each year, each public institution shall submit to the Attorney-General of the Federation a report which shall cover the preceding fiscal year and which shall include— (a) the number of determinations made by the public institution not to comply with applications for information made to such public institution and the reasons for such determinations; (b) the number of appeals made by persons under this Act, and the reason for the action upon each appeal that results in a denial of information; (c) a description of whether the Court has upheld the decision of the public institution to withhold information under such circumstances and a concise description of the scope of any information withheld; (d) the number of applications for information pending before the public institution as of October 31 of the preceding year and the median number of days that such application had been pending before the public institution as of that date; (e) the number or applications for information received by the public institution and the number of applications which the public institution processed; (f) the median number of days taken by the public institution to process different types of application for information; (g) the total amount of fees collected by the public institution to process such applications; and (h) the number of full-time staff of the public institution devoted to processing applications for information, and the total amount expended by the public institution for processing such applications."
+      },
+      {
+       "label": "(2)",
+       "text": "Each public institution shall make such report available to the public, among other means, by computer and telecommunications, or if computer and telecommunications means have not been established by the government or public institution, by other electronic means."
+      },
+      {
+       "label": "(3)",
+       "text": "The Attorney-General shall make each report, which has been submitted to him, available to the public in hard copies, online and also at a single electronic access point."
+      },
+      {
+       "label": "(4)",
+       "text": "The Attorney General shall notify the Chairman and ranking minority member of the Committee on Government Reform Oversight of the House of Representatives and the Chairman and ranking minority member of the Committees on Government Affairs and the Judiciary of the Senate, not later than April of the year in which each such report is issued, of the existence of such report and make it available to them in hard copies as well as by electronic means."
+      },
+      {
+       "label": "(5)",
+       "text": "The Attorney-General shall develop reporting and performance guidelines in connection with reports required by this section and may establish additional requirements for such reports as the Attorney-General determines may be useful."
+      },
+      {
+       "label": "(6)",
+       "text": "The Attorney General shall in his oversight responsibility under this Act ensure that all institutions to which this Act applies comply with the provisions of the Act."
+      },
+      {
+       "label": "(7)",
+       "text": "The Attorney-General shall submit to the National Assembly an annual report on or before April 1 of each calendar year which shall include for the prior calendar year a listing of the number of cases arising under this Act, the exemption involved in each case, the disposition of such cases, and the cost, fees, and penalties assessed."
+      },
+      {
+       "label": "(8)",
+       "text": "Such report shall also include detailed description of the efforts taken by the Ministry of Justice to encourage all government or public institutions to comply with this Act."
+      },
+      {
+       "label": "(9)",
+       "text": "For purposes of this section, the term— (a) “government” includes any executive department, military department, government corporation, government controlled corporation, or other establishment in the executive branch of the government (including the Executive Office of the President), or any other arm of government, independent or regulatory government agency or public institution; and (b) “information” means any term used in this Act in reference to information or record which includes any information that would be held by a government or public institution and information subject to the requirements of this Act, when maintained by any public institution in any format, including electronic format."
+      }
+     ]
+    },
+    {
+     "number": "30",
+     "title": "Complimentary procedures",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "This Act is intended to complement and not replace the existing procedures for access to public records and information and is not intended to limit in any way access to those types of officials information that have been normally available to the general public."
+      },
+      {
+       "label": "(2)",
+       "text": "Where the question whether any public record or information is to be made available, where that question arises under this Act, the question shall be determined in accordance with the provision stated herein, unless otherwise exempted by this Act."
+      }
+     ]
+    },
+    {
+     "number": "31",
+     "title": "Interpretation",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act—"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“applicant” refers to any person who applies for information under this Act;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“application” refers to any request for information made under this Act;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“Court” means a High Court or Federal High Court respectively."
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“Foreign State” means any State other than the Federal Republic of Nigeria;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“Information” includes all records, documents and information stored in whatever form, including written, electronic, visual images, sound, audio recording, etc."
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“public institution” means any legislative, executive, judicial, administrative or advisory body of the government, including boards, bureau, committees or commissions of the State, and any subsidiary body of those bodies including but not limited to committees and sub-committees which are supported in whole or in part by public fund or which expends public fund and private bodies providing public services, performing public functions or utilizing public funds;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“public record or document” means a record in any form having been prepared, or having been or being used, received, possessed or under the control of any public or private bodies relating to matters of public interest and includes any— (a) writing on any material; (b) information recorded or stored or other devices; and any material subsequently derived from information so recorded or stored; (c) label, marking, or other writing that identifies or describes anything of which it forms part, or to which it is attached by any means; (d) book, card, form, map, plan, graph, or drawing, (e) photograph, film, negative, microfilm, tape, or other device in which one or more visual images are embodied so as to be capable (with or without the aid of some other equipment) of being reproduced;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“Minister” means the Minister charged with responsibility for information;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“person” include a corporation sole and body of persons whether corporate or incorporate; acting individually or as a group;"
+      },
+      {
+       "label": "",
+       "text": ";"
+      },
+      {
+       "label": "",
+       "text": "“personal information” means any official information held about an identifiable person, but does not include information that bears on the public duties of public employees and officials."
+      }
+     ]
+    },
+    {
+     "number": "32",
+     "title": "Citation",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 10,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act may be cited as the Freedom of Information Act, 2011."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ndpa",
+   "short": "Data Protection Act",
+   "name": "Nigeria Data Protection Act, 2023",
+   "shelf": "Data Protection Act",
+   "source": {
+    "edition": "Act No. 37 of 2023, in the Federal Republic of Nigeria Official Gazette No. 119, Vol. 110, 1 July 2023",
+    "publisher": "Nigerian Communications Commission",
+    "url": "https://ncc.gov.ng/media/801/view"
+   },
+   "holds": "The parts on people's rights over their personal data, what those who hold it must do, and complaints: sections 1 to 3, 24 to 40, 46 to 53, 63 and 65. The parts on running the Commission, sending data abroad and registration are not here.",
+   "open": "VI",
+   "topic": "data",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Objectives",
+     "part": {
+      "number": "I",
+      "title": "Objectives and application"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The objectives of this Act are to— (a) safeguard the fundamental rights and freedoms, and the interests of data subjects, as guaranteed under the Constitution of the Federal Republic of Nigeria, 1999; (b) provide for the regulation of processing of personal data; (c) promote data processing practices that safeguard the security of personal data and privacy of data subjects; (d) ensure that personal data is processed in a fair, lawful and accountable manner; (e) protect data subjects’ rights, and provide means of recourse and remedies, in the event of the breach of the data subject’s rights; (f) ensure that data controllers and data processors fulfil their obligations to data subjects; (g) establish an impartial, independent, and effective regulatory Commission to superintend over data protection and privacy issues, and supervise data controllers and data processors; and (h) strengthen the legal foundations of the national digital economy and guarantee the participation of Nigeria in the regional and global economies through the beneficial and trusted use of personal data."
+      }
+     ]
+    },
+    {
+     "number": "2",
+     "title": "Application",
+     "part": {
+      "number": "I",
+      "title": "Objectives and application"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "This Act shall apply to the processing of personal data, whether by automated means or not."
+      },
+      {
+       "label": "(2)",
+       "text": "This Act shall apply, where the— (a) data controller or data processor is domiciled in, resident in, or operating in Nigeria; (b) processing of personal data occurs within Nigeria; or (c) the data controller or the data processor is not domiciled in, resident in, or operating in Nigeria, but is processing personal data of a data subject in Nigeria."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Exemption of application",
+     "part": {
+      "number": "I",
+      "title": "Objectives and application"
+     },
+     "pdf_page": 8,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "This Act shall not apply to the processing of personal data carried out by one or more persons solely for personal or household purposes: Provided that such processing for personal or household purposes does not constitute a violation of fundamental right to privacy of a data subject."
+      },
+      {
+       "label": "(2)",
+       "text": "Subject to the rights and freedoms under the Constitution and the limitations, the obligations under Part V, other than sections 24, 25, 32, and 40 of this Act, shall not apply to a data controller or data processor if the processing of personal data is— (a) carried out by a competent authority for the purposes of the prevention, investigation, detection, prosecution, or adjudication of a criminal offence or the execution of a criminal penalty, in accordance with any applicable law; (b) carried out by a competent authority for the purposes of prevention or control of a national public health emergency; (c) carried out by a competent authority, as is necessary for national security; (d) in respect of publication in the public interest, for journalism, educational, artistic and literary purposes to the extent that such obligations and rights are incompatible with such purposes; or (e) necessary for the establishment, exercise, or defense of legal claims, whether in court proceedings, or in an administrative or out-of-court procedure."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission may by regulation prescribe types of personal data and processing that may be exempted from application of this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "Notwithstanding the provisions of this Act, the Commission may issue a guidance notice containing legal safeguards and best practices to a data controller or processor, in respect of any aspect of data processing exempted under this section where in the opinion of the Commission, such processing violates or is likely to violate sections 24 and 25 of this Act."
+      }
+     ]
+    },
+    {
+     "number": "24",
+     "title": "Principles of personal data processing",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 16,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data controller or data processor shall ensure that personal data is— (a) processed in a fair, lawful and transparent manner; (b) collected for specified, explicit, and legitimate purposes, and not to be further processed in a way incompatible with these purposes; (c) adequate, relevant, and limited to the minimum necessary for the purposes for which the personal data was collected or further processed; (d) retained for not longer than is necessary to achieve the lawful bases for which the personal data was collected or further processed; (e) accurate, complete, not misleading, and, where necessary, kept up to date having regard to the purposes for which the personal data is collected or is further processed; and (f) processed in a manner that ensures appropriate security of personal data, including protection against unauthorised or unlawful processing, access, loss, destruction, damage, or any form of data breach."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller and data processor shall use appropriate technical and organisational measures to ensure confidentiality, integrity, and availability of personal data."
+      },
+      {
+       "label": "(3)",
+       "text": "Notwithstanding anything to the contrary in this Act or any other law, a data controller or data processor owes a duty of care, in respect of data processing, and shall demonstrate accountability, in respect of the principles contained in this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "For the purposes of subsection (1) (b)— (a) compatibility of further processing shall be assessed considering— (i) the relationship between the original purpose and the purpose of the intended further processing, (ii) the nature of the personal data concerned, (iii) the consequences of further processing, (iv) how the personal data has been collected, and (v) the existence of appropriate safeguards; and (b) further processing for archiving purposes in the public interest, scientific, historical research purposes, or statistical purposes shall not be considered to be incompatible with the initial purposes."
+      }
+     ]
+    },
+    {
+     "number": "25",
+     "title": "Lawful basis of personal data processing",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Without prejudice to the principles set out in this Act, data processing shall be lawful, where— (a) the data subject has given and not withdrawn consent for the specific purpose or purposes for which personal data is to be processed; or (b) the processing is necessary— (i) for the performance of a contract to which the data subject is a party or to take steps at the request of the data subject prior to entering into a contract, (ii) for compliance with a legal obligation to which the data controller or data processor is subject, (iii) to protect the vital interest of the data subject or another person, (iv) for the performance of a task carried out in the public interest or in the exercise of official authority vested in the data controller or data processor, or (v) for the purposes of the legitimate interests pursued by the data controller or data processor, or by a third party to whom the data is disclosed."
+      },
+      {
+       "label": "(2)",
+       "text": "Interests in personal data processing shall not be legitimate for the purposes of subsection (1)(b)(v), where— (a) they override the fundamental rights, freedoms and the interests of the data subject; (b) they are incompatible with other lawful basis of processing under subsection (1)(b) (i)-(iv); or (c) the data subject would not have a reasonable expectation that the personal data would be processed in the manner envisaged."
+      }
+     ]
+    },
+    {
+     "number": "26",
+     "title": "Consent",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data controller shall bear the burden of proof for establishing a data subject’s consent."
+      },
+      {
+       "label": "(2)",
+       "text": "In determining whether consent was freely and intentionally given, account shall be taken of whether, the performance of a contract, including the provision of a service, is conditional on consent to the processing of personal data that is not necessary for the performance of that contract."
+      },
+      {
+       "label": "(3)",
+       "text": "Silence or inactivity of the data subject shall not constitute consent."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the processing of personal data is based on the consent of the data subject, the data subject shall be informed of the right to withdraw consent, prior to the granting of consent."
+      },
+      {
+       "label": "(5)",
+       "text": "The withdrawal of consent under subsection (4) shall not affect the lawfulness of data processing that occurred before the withdrawal of the consent."
+      },
+      {
+       "label": "(6)",
+       "text": "A request for consent shall be in clear and simple language and accessible format."
+      },
+      {
+       "label": "(7)",
+       "text": "Consent— (a) shall be in the affirmative, and not based on a pre-selected confirmation; and (b) may be provided in writing, orally, or through electronic means."
+      }
+     ]
+    },
+    {
+     "number": "27",
+     "title": "Provision of information to the data subject",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Before a data controller collects personal data directly from a data subject, the data controller shall inform the data subject of the— (a) identity, residence or place of business of, and means of communication with the data controller and its representatives, where necessary; (b) specific lawful basis of processing under section 25(1) or 30(1) of this Act, and the purposes of the processing for which the personal data are intended; (c) recipients or categories of recipients of the personal data, if any; (d) existence of the rights of the data subject under Part VI; (e) retention period for the personal data; (f) right to lodge a complaint with the Commission in accordance with section 46 (1) of this Act; and (g) existence of automated decision-making, including profiling, the significance and envisaged consequences of such processing for the data subject, and the right to object to and challenge such processing."
+      },
+      {
+       "label": "(2)",
+       "text": "Before a data controller collects personal data, other than directly from the data subject, the data controller shall inform the data subject of the matters set out in subsection (1), except where the— (a) data subject already has been provided with such information; or (b) provision of such information is impossible or would involve a disproportionate effort or expense."
+      },
+      {
+       "label": "(3)",
+       "text": "The information referred to in subsection (1) shall be contained in a privacy policy and expressed in clear, concise, transparent, intelligible, and easily accessible format, taking into consideration the class of data subjects targeted by the data processing."
+      }
+     ]
+    },
+    {
+     "number": "28",
+     "title": "Data privacy impact assessment",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where the processing of personal data may likely result in high risk to the rights and freedoms of a data subject by virtue of its nature, scope, context, and purposes, a data controller shall, prior to the processing, carry out a data privacy impact assessment."
+      },
+      {
+       "label": "(2)",
+       "text": "The data controller shall consult the Commission prior to the processing if, notwithstanding the measures envisaged under this section, the data protection impact assessment indicates that the processing of the data would result in a high risk to the rights and freedoms of a data subject."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission may make regulations or issue directives with regards to this section, including the categories of processing and persons subject to the requirement for the conduct of a data privacy impact assessment."
+      },
+      {
+       "label": "(4)",
+       "text": "For purposes of this section, a “data privacy impact assessment” is a process designed to identify the risks and impact of the envisaged processing of personal data, and it comprises— (a) a systematic description of the envisaged processing and its purpose, including the legitimate interest pursued by the data controller, data processor, or third party; (b) an assessment of the necessity and proportionality of the processing in relation to the purposes for which the personal data would be processed; (c) an assessment of the risks to the rights and freedoms of a data subject; and (d) the measures envisaged to address the risks, safeguards, security measures and mechanisms to ensure the protection of personal data, taking into account the rights and legitimate interests of a data subject and other persons concerned."
+      }
+     ]
+    },
+    {
+     "number": "29",
+     "title": "Obligations of the data controller and data processor",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a data controller engages the services of a data processor, or a data processor engages the services of another data processor, the data controller or data processor engaging another shall ensure that the engaged data processor— (a) complies with the principles and obligations set out in this Act as applicable to the data controller; (b) assists the data controller or data processor, as the case may be, by the use of appropriate technical and organisational measures, in the fulfilment of the data controller’s obligations to honour the rights of a data subject under Part VI; (c) implements appropriate technical and organisational measures to ensure the security, integrity, and confidentiality of personal data as required in Part VII; (d) provides the data controller or engaging data processor, where applicable, with information reasonably required to comply and demonstrate compliance with this Act; and (e) notifies the data controller or engaging data processor, where applicable, when a new data processor is engaged."
+      },
+      {
+       "label": "(2)",
+       "text": "The measures under subsection (1) include a written agreement between the data controllers and the data processor, or between data processors, as the case may be."
+      }
+     ]
+    },
+    {
+     "number": "30",
+     "title": "Sensitive personal data",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Without prejudice to the principles set out in this Act, a data controller or data processor shall not process, or permit a data processor to process on its behalf, sensitive personal data, unless the— (a) data subject has given and not withdrawn consent to the processing for the specific purpose or purposes for which it will be processed; (b) processing is necessary for the purposes of performing the obligations of the data controller or exercising rights of the data subject under employment or social security laws or any other similar laws; (c) processing is necessary to protect the vital interests of the data subject or of another person, where the data subject is physically or legally incapable of giving consent; (d) processing is carried out in the course of its legitimate activities, with appropriate safeguards, by a foundation, association, or such other non-profit organisation with charitable, educational, literary, artistic, philosophical, religious, or trade union purposes, and the— (i) processing relates solely to the members or former members of the entity, or to persons, who have regular contact with it in connection with its purposes, and (ii) sensitive personal data is not disclosed outside of the entity without the explicit consent of the data subject; (e) processing is necessary for the establishment, exercise, or defense of a legal claim, obtaining legal advice, or conduct of a legal proceeding; (f) processing is necessary for reasons of substantial public interest, on the basis of a law, which shall be proportionate to the aim pursued, and provides for suitable and specific measures to safeguard the fundamental rights, freedoms and interests of the data subject; (g) processing is carried out for purposes of medical care or community welfare, and undertaken by or under the responsibility of a professional or similar service provider owing a duty of confidentiality; (h) processing is necessary for reasons of public health and provides for suitable and specific measures to safeguard the fundamental rights, freedoms and interests of the data subject; or (i) processing is necessary for archiving purposes in the public interest, or historical, statistical, or scientific research, in each case on the basis of a law, which shall be proportionate to the aim pursued, and provides for suitable and specific measures to safeguard the fundamental rights and freedoms and the interests of the data subject."
+      },
+      {
+       "label": "(2)",
+       "text": "The Commission may make regulations or issue directives prescribing— (a) further categories of personal data that may be classified as sensitive personal data; (b) further grounds on which such personal data may be processed; and (c) safeguards that may apply."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission shall, in making regulations or issuing directives under subsection (2), have regard to the— (a) risk of significant harm that may be caused to a data subject or a class of data subjects by the processing of such category of personal data; (b) reasonable expectation of confidentiality attached to such category of personal data; and (c) adequacy of protection afforded to personal data generally."
+      }
+     ]
+    },
+    {
+     "number": "31",
+     "title": "Children or persons lacking the legal capacity to consent",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a data subject is a child or a person lacking the legal capacity to consent, a data controller shall obtain the consent of the parent or legal guardian, as applicable, to rely on consent under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller shall apply appropriate mechanisms to verify age and consent, taking into consideration available technology."
+      },
+      {
+       "label": "(3)",
+       "text": "For the purposes of subsection (2), presentation of any government approved identification documents shall be an appropriate mechanism."
+      },
+      {
+       "label": "(4)",
+       "text": "subsection (1) shall not apply, where the processing is— (a) necessary to protect the vital interests of the child or person lacking the legal capacity to consent; (b) carried out for purposes of education, medical, or social care, and undertaken by or under the responsibility of a professional or similar service provider owing a duty of confidentiality; or (c) necessary for proceedings before a court relating to the individual."
+      },
+      {
+       "label": "(5)",
+       "text": "Where the circumstance relates to the processing of personal data of a child of 13 years and above in relation to the provision of information and services by electronic means at the specific request of the child, the Commission shall make regulations in accordance with the objectives of this Act."
+      },
+      {
+       "label": "(6)",
+       "text": "Nothing in this Act shall be construed as authorising data processing in respect of a child in a manner that is inconsistent with the provisions of the Child’s Right Act."
+      }
+     ]
+    },
+    {
+     "number": "32",
+     "title": "Data Protection Officers",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data controller of major importance shall designate a Data Protection Officer with expert knowledge of data protection law and practices, and the ability to carry out the tasks prescribed under this Act and subsidiary legislation made under it."
+      },
+      {
+       "label": "(2)",
+       "text": "The Data Protection Officer may be an employee of a data controller or engaged by a service contract."
+      },
+      {
+       "label": "(3)",
+       "text": "The Data Protection Officer shall— (a) advise the data controller or the data processor, and their employees, who carry out processing made under this Act; (b) monitor compliance with this Act and related policies of the data controller or data processor; and (c) act as the contact point for the Commission on issues relating to data processing."
+      }
+     ]
+    },
+    {
+     "number": "33",
+     "title": "Data protection compliance services",
+     "part": {
+      "number": "V",
+      "title": "Principles and lawful basis governing processing of personal data"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Commission may license a person having a requisite level of expertise, in relation to data protection and this Act, to monitor, audit and report on compliance by data controllers and data processors with— (a) this Act; and (b) regulations, guidelines, directives, and codes of conduct issued by the Commission made under the provisions of this Act."
+      }
+     ]
+    },
+    {
+     "number": "34",
+     "title": "Rights of a data subject",
+     "part": {
+      "number": "VI",
+      "title": "Rights of a data subject"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data subject has the right to obtain from a data controller, without constraint or unreasonable delay— (a) confirmation as to whether the data controller or a data processor operating on its behalf, is storing or otherwise processing personal data relating to the data subject, and where that is the case— (i) the purposes of the processing, (ii) the categories of personal data concerned, (iii) the recipients or categories of recipient to whom the personal data have been or will be disclosed, particularly recipients in third countries or international organisations, (iv) where possible, the period for which the personal data will be stored, or, if not possible, the criteria used to determine that period, (v) the existence of the right to request from the data controller rectification or erasure of personal data, or restriction of processing of personal data concerning the data subject or to object to such processing, (vi) the right to lodge a complaint with the Commission, (vii) where the personal data is not collected from the data subject, any available information as to their source, and (viii) the existence of automated decision-making, including profiling, the significance and envisaged consequences for the data subject; (b) a copy of data subject’s personal data in a commonly used electronic format, except to the extent that providing such data would impose unreasonable costs on the data controller, in which case the data subject may be required by the data controller to bear some or all of such costs; (c) the correction or, if correction is not feasible or suitable, deletion of the data subject’s personal data that is inaccurate, out of date, incomplete, or misleading; (d) the erasure of personal data concerning the data subject, without undue delay; and (e) restriction of data processing pending— (i) the resolution of a request, (ii) objection by the data subject under this Act, or (iii) the establishment, exercise, or defense of legal claims."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller shall erase personal data without undue delay, where— (a) the personal data is no longer necessary, in relation to the purposes for which it was collected or processed, or (b) the data controller has no other lawful basis to retain the personal data."
+      }
+     ]
+    },
+    {
+     "number": "35",
+     "title": "Withdrawal of consent",
+     "part": {
+      "number": "VI",
+      "title": "Rights of a data subject"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data subject shall have the right to withdraw, at any time, consent to the processing of personal data under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "The data controller shall ensure that it is as easy for the data subject to withdraw, as to give consent."
+      }
+     ]
+    },
+    {
+     "number": "36",
+     "title": "Right to object",
+     "part": {
+      "number": "VI",
+      "title": "Rights of a data subject"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data subject shall have the right to object to the processing of personal data relating to the data subject."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller shall discontinue the processing of personal data, unless the data controller demonstrates a public interest or other legitimate grounds, which overrides the fundamental rights and freedoms, and the interests of the data subject."
+      },
+      {
+       "label": "(3)",
+       "text": "Where personal data is processed for direct marketing purposes, the data subject shall have the right to object, at any time, to the processing of personal data concerning the data subject, which includes profiling to the extent that it is related to such direct marketing."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the data subject objects to processing for direct marketing purposes, the personal data shall no longer be processed for such purposes."
+      }
+     ]
+    },
+    {
+     "number": "37",
+     "title": "Automated decision making",
+     "part": {
+      "number": "VI",
+      "title": "Rights of a data subject"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data subject shall have the right not to be subject to a decision based solely on automated processing of personal data, including profiling, which produces legal or similar significant effects concerning the data subject."
+      },
+      {
+       "label": "(2)",
+       "text": "Subsection (1) shall not apply, where the decision is— (a) necessary for entering into or the performance of a contract between the data subject and a data controller; (b) authorised by a written law, which establishes suitable measures to safeguard the fundamental rights and freedoms, and the interests of the data subject; or (c) authorised by the consent of the data subject."
+      },
+      {
+       "label": "(3)",
+       "text": "The data controller shall implement suitable measures to safeguard the data subject’s fundamental rights, freedoms and interests, including the rights to— (a) obtain human intervention on the part of the data controller; (b) express the data subject’s point of view; and (c) contest the decision."
+      }
+     ]
+    },
+    {
+     "number": "38",
+     "title": "Data portability",
+     "part": {
+      "number": "VI",
+      "title": "Rights of a data subject"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Commission may make regulations establishing a right of personal data portability."
+      },
+      {
+       "label": "(2)",
+       "text": "Right of data portability under this Act shall entitle the data subject to— (a) receive, without undue delay from a data controller, personal data concerning the data subject in a structured, commonly used, and machine-readable format; (b) transmit the personal data obtained under paragraph (a) to another data controller without any hindrance; and (c) where technically possible, have the personal data transmitted directly from one data controller to another."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission may prescribe— (a) circumstances and conditions on which the data subject may exercise the right of data portability; and (b) the obligations it would impose on a data controller or data processor, or categories of data controllers or data processors, including in relation to costs and timing."
+      }
+     ]
+    },
+    {
+     "number": "39",
+     "title": "Security, integrity, and confidentiality",
+     "part": {
+      "number": "VII",
+      "title": "Data security"
+     },
+     "pdf_page": 25,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data controller and data processor shall implement appropriate technical and organisational measures to ensure the security, integrity and confidentiality of personal data in its possession or under its control, including protections against accidental or unlawful destruction, loss, misuse, alteration, unauthorised disclosure, or access, taking into account— (a) the amount and sensitivity of the personal data; (b) the nature, degree and likelihood of harm to a data subject that could result from the loss, disclosure, or other misuse of the personal data; (c) the extent of the processing; (d) the period of data retention; and (e) the availability and cost of any technologies, tools, or other measures to be implemented relative to the size of the data controller or data processor."
+      },
+      {
+       "label": "(2)",
+       "text": "Measures implemented under subsection (1) may include— (a) pseudonymisation or other methods of de-identification of personal data; (b) encryption of personal data; (c) processes to ensure security, integrity, confidentiality, availability and resilience of processing systems and services; (d) processes to restore availability of and access to personal data in a timely manner, in the event of a physical or technical incident; (e) periodic assessments of risks to processing systems and services, including where the processing involves the transmission of data over an electronic communications network; (f) regular testing, assessing, and evaluation of the effectiveness of the measures implemented against current and evolving risks identified; and (g) regular updating of the measures and introduction of new measures to address shortcomings in effectiveness, and accommodate evolving risks."
+      }
+     ]
+    },
+    {
+     "number": "40",
+     "title": "Personal data breaches",
+     "part": {
+      "number": "VII",
+      "title": "Data security"
+     },
+     "pdf_page": 25,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a personal data breach has occurred with respect to personal data being stored or processed by a data processor, the data processor shall, on becoming aware of the breach— (a) notify the data controller or data processor that engaged it, describing the nature of the personal data breach including, where possible, the categories and approximate numbers of data subjects and personal data records concerned; and (b) respond to all information requests from the data controller or data processor that engaged it, as they may require to comply with their obligations under this section."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller shall, within 72 hours of becoming aware of a breach which is likely to result in a risk to the rights and freedoms of individuals, notify the Commission of the breach and, where feasible, describe the nature of the personal data breach including the categories and approximate numbers of data subjects and personal data records concerned."
+      },
+      {
+       "label": "(3)",
+       "text": "Where a personal data breach is likely to result in a high risk to the rights and freedoms of a data subject the data controller shall immediately communicate the personal data breach to the data subject in plain and clear language, including advice about measures the data subject could take to mitigate effectively the possible adverse effects of the data breach and if a direct communication to the data subject would involve disproportionate effort or expense, or is otherwise not feasible, the data controller may instead make a public communication in one or more widely used media sources such that the data subject is likely to be informed."
+      },
+      {
+       "label": "(4)",
+       "text": "The notifications and communications referred to in subsections (1), (2) and (3) shall, in addition to the requirements of those subsections— (a) communicate the name and contact details of a point of contact of the data controller, where more information can be obtained; (b) describe the likely consequences of the personal data breach; and (c) describe the measures taken or proposed to be taken to address the personal data breach, including, where appropriate, measures to mitigate its possible adverse effects."
+      },
+      {
+       "label": "(5)",
+       "text": "The Commission may, at any time, make a public communication about a personal data breach notified to it under subsection (2), where it considers the steps of the data controller to inform data subjects inadequate."
+      },
+      {
+       "label": "(6)",
+       "text": "The Commission shall issue and publish regulations on the steps to be taken by a data controller to adequately inform data subjects of a personal data breach for purposes of subsection (3)."
+      },
+      {
+       "label": "(7)",
+       "text": "In evaluating whether a personal data breach is likely to result in a risk to the rights and freedoms of a data subject under subsection (3), a data controller and the Commission may take into account— (a) the likely effectiveness of any technical and administrative measures implemented to mitigate the likely harm resulting from the personal data breach, including any encryption or de-identification of the data; (b) any subsequent measures taken by the data controller to mitigate such risk; and (c) the nature, scope and sensitivity of the personal data involved."
+      },
+      {
+       "label": "(8)",
+       "text": "A data controller and data processor shall keep a record of all personal data breaches, comprising the facts relating to the personal data breach, its effects and the remedial action taken in a manner that enables the Commission to verify compliance with this section."
+      },
+      {
+       "label": "(9)",
+       "text": "Where it is not possible to provide information under this section at the same time, the information may be provided in phases without undue delay."
+      }
+     ]
+    },
+    {
+     "number": "46",
+     "title": "Complaints and investigations",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data subject, who is aggrieved by the decision, action, or inaction of a data controller or data processor in violation of this Act, or subsidiary legislation made under this Act may lodge a complaint with the Commission."
+      },
+      {
+       "label": "(2)",
+       "text": "The Commission may investigate any complaint referred to it, where it appears to the Commission that the complaint is not frivolous or vexatious."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission may initiate an investigation of its own accord where it has reason to believe a data controller or data processor has violated or is likely to violate this Act or any subsidiary legislation made under this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "The Commission may, for the purpose of an investigation, order a person to— (a) attend at a specific time and place for the purpose of being examined orally in relation to a complaint; (b) produce such document, record, or article, as may be required with respect to any matter relevant to the investigation, which the person is not prevented by any other written law from disclosing; or (c) furnish a statement in writing made under oath or an affirmation setting out all information, which may be required under the order."
+      },
+      {
+       "label": "(5)",
+       "text": "Where any material to which an investigation relates, consists of information stored in any document, record, minutes, mechanical or electronic device, the Commission may require the person named to produce such material or give access to the Commission to conduct an inspection on the material."
+      },
+      {
+       "label": "(6)",
+       "text": "For the purposes of subsection (5), the person shall ensure that the information relating to the material under investigation is visible and legible, in a structured, commonly used and machine-readable format."
+      },
+      {
+       "label": "(7)",
+       "text": "The Commission may, where necessary, make representations to— (a) the data controller or data processor on behalf of a complainant; or (b) a complainant on behalf of the data controller or data processor."
+      },
+      {
+       "label": "(8)",
+       "text": "The Commission shall— (a) establish a unit to receive and follow up on complaints from data subjects and conduct investigations; and (b) adopt rules and procedures on handling complaints and conducting investigations referred to it under this Act."
+      }
+     ]
+    },
+    {
+     "number": "47",
+     "title": "Compliance orders",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 31,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where the Commission is satisfied that a data controller or data processor has violated or is likely to violate any requirement under this Act or subsidiary legislation made under this Act, the Commission may make an appropriate compliance order against that data controller or data processor."
+      },
+      {
+       "label": "(2)",
+       "text": "The order made by the Commission under subsection (1) may include a— (a) warning that certain act or omission is likely to be a violation of one or more provisions under this Act or any subsidiary legislation or orders issued under it; (b) requirement that the data controller or data processor complies with such provisions, including complying with the requests of a data subject to exercise one or more rights under this Act; or (c) cease and desist order requiring the data controller or data processor to stop or refrain from doing an act, which is in violation of this Act, including stopping or refraining from processing personal data that is the subject of the order."
+      },
+      {
+       "label": "(3)",
+       "text": "An order made under this section shall be in writing and shall specify— (a) the provisions of this Act that the Commission is satisfied the data controller or data processor has violated; (b) specific measures to be taken by the data controller or data processor to avoid, remedy, or eliminate the situation which has resulted in the violation; (c) a period within which to implement such measures; and (d) a right to judicial review under section 50 of this Act."
+      }
+     ]
+    },
+    {
+     "number": "48",
+     "title": "Enforcement orders",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 31,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Notwithstanding any criminal sanctions under this Act, if the Commission, after completing an investigation under section 46 of this Act, is satisfied that a data controller or data processor has violated any provision of this Act or subsidiary legislation made under this Act, it— (a) may make any appropriate enforcement order or impose a sanction on the data controller or data processor; and (b) shall inform the data controller or data processor, and if applicable, any data subject who lodged a complaint leading to the investigation, in writing of its decision."
+      },
+      {
+       "label": "(2)",
+       "text": "An enforcement order made or sanction imposed under subsection (1) shall include— (a) requiring the data controller or data processor to remedy the violation; (b) ordering the data controller or data processor to pay compensation to a data subject, who has suffered injury, loss, or harm as a result of a violation; (c) ordering the data controller or data processor to account for the profits realised from the violation; or (d) ordering the data controller or data processor to pay a penalty or remedial fee."
+      },
+      {
+       "label": "(3)",
+       "text": "A penalty or remedial fee under subsection (2)(d) may be an amount up to the— (a) higher maximum amount, in the case of a data controller or data processor of major importance; or (b) standard maximum amount, in the case of a data controller or data processor not of major importance."
+      },
+      {
+       "label": "(4)",
+       "text": "The “higher maximum amount” shall be the greater of— (a) N10,000,000, and (b) 2% of its annual gross revenue in the preceding financial year."
+      },
+      {
+       "label": "(5)",
+       "text": "The “standard maximum amount” shall be the greater of— (a) N2,000,000, and (b) 2% of its annual gross revenue in the preceding financial year."
+      },
+      {
+       "label": "(6)",
+       "text": "The Commission shall, in determining the sanctions, take into consideration the— (a) nature, gravity, and duration of the infringement; (b) purpose of the processing; (c) number of data subjects involved; (d) level of damage and damage mitigation measures implemented; (e) intent or negligence; (f) degree of cooperation with the Commission; and (g) types of personal data involved."
+      }
+     ]
+    },
+    {
+     "number": "49",
+     "title": "Offences and penalties",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A data controller or data processor, who fails to comply with orders made under section 47 of this Act commits an offence and is liable on conviction to— (a) a fine of up to the— (i) higher maximum amount, in the case of a data controller or data processor of major importance, or (ii) standard maximum amount, in the case of a data controller or data processor not of major importance; or (b) imprisonment for a term not more than one year or both."
+      }
+     ]
+    },
+    {
+     "number": "50",
+     "title": "Judicial review",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person who is not satisfied with an order of the Commission, may apply to the court for judicial review within 30 days after the order was made."
+      }
+     ]
+    },
+    {
+     "number": "51",
+     "title": "Civil remedies",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A data subject, who suffers injury, loss, or harm as a result of a violation of this Act by a data controller or data processor, may recover damages from such data controller or data processor in civil proceedings."
+      }
+     ]
+    },
+    {
+     "number": "52",
+     "title": "Forfeiture",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Notwithstanding anything to the contrary, the Court may make an order of forfeiture against a convicted data controller, data processor, or individual in accordance with the Proceeds of Crime (Recovery and Management) Act."
+      }
+     ]
+    },
+    {
+     "number": "53",
+     "title": "Joint and vicarious liability",
+     "part": {
+      "number": "X",
+      "title": "Enforcement"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where an offence has been committed by a body corporate or firm, the body corporate or firm, as well as principal officers of the body corporate or firm shall be deemed culpable, unless the principal officers prove that— (a) the offence was committed without their consent or connivance; and (b) they exercised diligence to prevent the commission of the offence."
+      },
+      {
+       "label": "(2)",
+       "text": "A data controller and data processor shall be vicariously liable for the acts or omissions of its agent or employees, in so far as the acts or omissions relate to its business."
+      }
+     ]
+    },
+    {
+     "number": "63",
+     "title": "Priority of the Act",
+     "part": {
+      "number": "XII",
+      "title": "Miscellaneous provisions"
+     },
+     "pdf_page": 36,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where the provisions of any other law or enactment, in so far as they provide or relate directly or indirectly to the processing of personal data, are inconsistent with any of the provisions of this Act, the provisions of this Act shall prevail."
+      }
+     ]
+    },
+    {
+     "number": "65",
+     "title": "Interpretation",
+     "part": {
+      "number": "XII",
+      "title": "Miscellaneous provisions"
+     },
+     "pdf_page": 37,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act—"
+      },
+      {
+       "label": "",
+       "text": "“automated decision-making” means a decision based solely on automated processing by automated means, without any human involvement;"
+      },
+      {
+       "label": "",
+       "text": "“applicable law” means any law enacted by the National Assembly or House of Assembly of any State in Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“binding corporate rules” means personal data protection policies and procedures adhered to by the members of a group of firms under common control with respect to the transfer of personal data among such members and containing provisions for the protection of such personal data;"
+      },
+      {
+       "label": "",
+       "text": "“biometric data” means personal data resulting from specific technical processing relating to the physical, physiological, or behavioural characteristics of an individual, which allow or confirm the unique identification of that individual, including without limitation by physical measurements, facial images, blood typing, fingerprinting, retinal scanning, voice recognition and deoxyribonucleic acid (DNA) analysis;"
+      },
+      {
+       "label": "",
+       "text": "“certification mechanism” means certification by an official or professional third-party entity that evaluates the personal data protection policies and procedures of data controllers and data processors according to best practices;"
+      },
+      {
+       "label": "",
+       "text": "“child” has the meaning ascribed in the Child’s Right Act, No. 26, 2003;"
+      },
+      {
+       "label": "",
+       "text": "“Commission” means the Nigeria Data Protection Commission established under this Act;"
+      },
+      {
+       "label": "",
+       "text": "“consent” means any freely given, specific, informed, and unambiguous indication, whether by a written or oral statement or an affirmative action, of an individual’s agreement to the processing of personal data relating to him or to another individual on whose behalf he has the permission to provide such consent;"
+      },
+      {
+       "label": "",
+       "text": "“Council” means the Governing Council of the Commission established under this Act;"
+      },
+      {
+       "label": "",
+       "text": "“competent authority” includes— (a) the Government of the Federal Republic of Nigeria or any foreign government; or (b) any state government, statutory authority, government authority, institution, agency, department, board, commission, or organisation within or outside Nigeria, exercising executive, legislative, judicial, investigative, regulatory, or administrative functions;"
+      },
+      {
+       "label": "",
+       "text": "“court” means any court of competent jurisdiction;"
+      },
+      {
+       "label": "",
+       "text": "“data controller” means an individual, private entity, public Commission, agency or any other body who, alone or jointly with others, determines the purposes and means of processing of personal data;"
+      },
+      {
+       "label": "",
+       "text": "“data controller or data processor of major importance” means a data controller or data processor that is domiciled, resident in, or operating in Nigeria and processes or intends to process personal data of more than such number of data subjects who are within Nigeria, as the Commission may prescribe, or such other class of data controller or data processor that is processing personal data of particular value or significance to the economy, society or security of Nigeria as the Commission may designate;"
+      },
+      {
+       "label": "",
+       "text": "“data processor” means an individual, private entity, public authority, or any other body, who processes personal data on behalf of or at the direction of a data controller or another data processor;"
+      },
+      {
+       "label": "",
+       "text": "“data subject” means an individual to whom personal data relates;"
+      },
+      {
+       "label": "",
+       "text": "“Minister” means the Minister responsible for matters relating to communications and digital economy;"
+      },
+      {
+       "label": "",
+       "text": "“National Commissioner” means the National Commissioner of the Nigeria Data Protection Commission;"
+      },
+      {
+       "label": "",
+       "text": "“personal data” means any information relating to an individual, who can be identified or is identifiable, directly or indirectly, by reference to an identifier such as a name, an identification number, location data, an online identifier or one or more factors specific to the physical, physiological, genetic, psychological, cultural, social, or economic identity of that individual;"
+      },
+      {
+       "label": "",
+       "text": "“personal data breach” means a breach of security of a data controller or data processor leading to or likely to lead to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data transmitted, stored, or otherwise processed;"
+      },
+      {
+       "label": "",
+       "text": "“President” means the President of the Federal Republic of Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“processing” means any operation or set of operations which is performed on personal data, whether or not by automated means, such as collection, recording, organisation, structuring, storage, adaptation, alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment, combination, restriction, erasure or destruction and does not include the mere transit of data originating outside Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“pseudonymisation” means the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information, provided that such additional information is kept separately and is subject to technical and organisational measures to ensure that the personal data are not attributed to an identified or identifiable natural person;"
+      },
+      {
+       "label": "",
+       "text": "“sensitive personal data” means personal data relating to an individual’s— (a) genetic and biometric data, for the purpose of uniquely identifying a natural person, (b) race or ethnic origin, (c) religious or similar beliefs, such as those reflecting conscience or philosophy, (d) health status, (e) sex life, (f) political opinions or affiliations, (g) trade union memberships, or (h) other information prescribed by the Commission, as sensitive personal data under section 30 (2), and"
+      },
+      {
+       "label": "",
+       "text": "“social security laws” means “the Employee Compensation Act, Pension Reform Act, National Health Insurance Authority Act, National Housing Fund Act, Nigeria Social Insurance Trust Fund Act, Industrial Trust Fund Act or any other similar law."
       }
      ]
     }
