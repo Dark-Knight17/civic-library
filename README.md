@@ -19,7 +19,7 @@ Agentic Web Challenge.
 - `data/constitution.json`, `data/changes.json`: the text and the later-changes log.
 - `data/acts.json`: the Acts. Now the consumer parts of the Federal Competition and Consumer Protection
   Act, 2018 (FCCPA), the main parts of the Nigeria Police Act, 2020, the Anti-Torture Act, 2017, the
-  Violence Against Persons (Prohibition) Act, 2015, the Freedom of Information Act, 2011, and the main parts of the Child's Rights Act, 2003, the Labour Act and
+  Violence Against Persons (Prohibition) Act, 2015, the Lagos State law on domestic violence, 2007, the Freedom of Information Act, 2011, and the main parts of the Child's Rights Act, 2003, the Labour Act and
   the Data Protection Act, 2023. Each entry says which sections it has.
 - `tools/build_acts.py`: builds `data/acts.json` from `tools/sources/`, which holds the text of
   the official copies, misprints included.
