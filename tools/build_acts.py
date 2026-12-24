@@ -102,7 +102,7 @@ ACTS = [{
     "open": "I",
     "topic": "violence",
     "state": "Abuja",
-    "next": "To ask a court for protection, see VAPP Act Section 28. For the help a victim is owed, see VAPP Act Section 38.",
+    "next": "In Abuja, to ask a court for protection, see VAPP Act Section 28, and for the help a victim is owed, Section 38. In any other state, the police, a lawyer or Legal Aid Finder can say what that state's law offers.",
 }, {
     "id": "lagos",
     "short": "Lagos Domestic Violence Law",
