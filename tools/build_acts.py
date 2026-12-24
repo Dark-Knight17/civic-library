@@ -23,6 +23,38 @@ ACTS = [{
     },
     "holds": "The parts that protect consumers: sections 1 and 2, Parts XV to XVII (sections 114 to 155) and the definitions they use from section 167. The parts on competition, mergers and running the Commission are not here.",
     "sections": 45,
+    "open": "XV",
+    "topic": "goods",
+}, {
+    "id": "police",
+    "short": "Police Act",
+    "name": "Nigeria Police Act, 2020",
+    "shelf": "Police Act",
+    "file": "police-act-2020.txt",
+    "source": {
+        "edition": "The copy of the Act certified by the Clerk to the National Assembly, 2020",
+        "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+        "url": "https://placng.org/i/wp-content/uploads/2020/09/Police-Act-2020.pdf",
+    },
+    "holds": "The parts on what the police must do and may do: sections 1 to 5, 31 to 90, 96 to 104, 131 to 137, 141 and 142. They cover arrest, search, statements, bail, warrants, found property, offences and complaints about officers. The parts on running the Police Force are not here.",
+    "sections": 83,
+    "open": "VII",
+    "topic": "police",
+}, {
+    "id": "torture",
+    "short": "Anti-Torture Act",
+    "name": "Anti-Torture Act, 2017",
+    "shelf": "Anti-Torture Act",
+    "file": "anti-torture-act-2017.txt",
+    "source": {
+        "edition": "The copy of the Act certified by the Clerk to the National Assembly, November 2017",
+        "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+        "url": "https://placng.org/i/wp-content/uploads/2019/12/Anti-Torture-Act-2017.pdf",
+    },
+    "holds": "The whole Act, 14 sections. The scan cuts off the section numbers, so they follow the order of the sections, which matches the published Act. Some writers use the Bill's numbers, which are one lower from section 5 on.",
+    "sections": 14,
+    "open": "",
+    "topic": "torture",
 }]
 
 
@@ -30,10 +62,10 @@ def read(path):
     """Read one typed copy.
 
     :param path: The file. "@part number | title" and "@section number | title | PDF page" start a
-        part and a section; every other line is one subsection, or one definition.
+        part, if the Act has parts, and a section; every other line is one subsection, or one definition.
     :return: The sections.
     """
-    sections, part = [], None
+    sections, part = [], {"number": "", "title": ""}
     for line in path.read_text(encoding="utf-8").splitlines():
         fields = [f.strip() for f in line.split("|")]
         if line.startswith("@part "):
@@ -60,13 +92,13 @@ def check(act, sections):
         if labels != [f"({n})" for n in range(1, len(labels) + 1)] or not s["subsections"]:
             raise SystemExit(f"{act['short']} section {s['number']}: subsections {labels}")
         for p in s["subsections"]:
-            letters = [m for m in re.findall(r"(?:— |[;,] (?:and |or )?)\(([a-z])\) ", p["text"])]
+            letters = [m for m in re.findall(r"(?:[—:] |[;,.] (?:and |or )?)\(([a-z])\) ", p["text"])]
             want = "a"
             for letter in letters:
                 want = chr(ord(want) + 1) if letter == want else want
             if letters and want == "b":
                 raise SystemExit(f"{act['short']} section {s['number']}{p['label']}: only one lettered paragraph")
-            if re.search(r"\s[;:,.]|\s\s", p["text"]) or not re.search(r"[.;:—]$", p["text"]):
+            if re.search(r"\s[;:,.]|\s\s", p["text"]) or not re.search(r"([.;:—]|; and)$", p["text"]):
                 raise SystemExit(f"{act['short']} section {s['number']}{p['label']}: spacing or ending")
 
 
@@ -79,7 +111,7 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
-        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds")}, "sections": sections})
+        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "open", "topic")}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

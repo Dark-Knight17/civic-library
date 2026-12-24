@@ -11,6 +11,8 @@
     "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf"
    },
    "holds": "The parts that protect consumers: sections 1 and 2, Parts XV to XVII (sections 114 to 155) and the definitions they use from section 167. The parts on competition, mergers and running the Commission are not here.",
+   "open": "XV",
+   "topic": "goods",
    "sections": [
     {
      "number": "1",
@@ -1037,6 +1039,2318 @@
       {
        "label": "",
        "text": "“undertaking” includes any person involved in the production of, or the trade in, goods, or the provision of services;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "police",
+   "short": "Police Act",
+   "name": "Nigeria Police Act, 2020",
+   "shelf": "Police Act",
+   "source": {
+    "edition": "The copy of the Act certified by the Clerk to the National Assembly, 2020",
+    "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+    "url": "https://placng.org/i/wp-content/uploads/2020/09/Police-Act-2020.pdf"
+   },
+   "holds": "The parts on what the police must do and may do: sections 1 to 5, 31 to 90, 96 to 104, 131 to 137, 141 and 142. They cover arrest, search, statements, bail, warrants, found property, offences and complaints about officers. The parts on running the Police Force are not here.",
+   "open": "VII",
+   "topic": "police",
+   "sections": [
+    {
+     "number": "1",
+     "title": "General objective",
+     "part": {
+      "number": "I",
+      "title": "Preliminary"
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The objective of this Act is to provide for a more efficient and effective police service that is based on the principles of: (a) accountability and transparency; (b) protection of human rights and fundamental freedoms; and (c) partnership with other security agencies."
+      }
+     ]
+    },
+    {
+     "number": "2",
+     "title": "Specific objectives",
+     "part": {
+      "number": "I",
+      "title": "Preliminary"
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The specific objectives of this Act are to: (a) provide for a Police Force that is more responsive to the needs of the general public and has entrenched in its operations the values of fairness, justice and equity; (b) reposition the Police Force to uphold and safeguard the fundamental rights of every person in Nigeria in its operations; (c) bring about a positive change in the public perception of the Police Force by ensuring that its functions are performed in a manner sensitive to the needs and well-being of the general public; (d) empower the Police Force to effectively prevent crimes without threatening the liberty and privacy of persons in Nigeria; (e) strengthen the Police Force in the performance of its functions, including safety and security of all persons, communities and property in Nigeria; (f) ensure that the police performs its functions by creating the enabling environment to foster cooperation and partnership between it and the communities it serves to effectively prevent, reduce or eradicate crimes; (g) develop professionalism in the Police Force by providing relevant training in all police formations in Nigeria for enhanced performance; and (h) respect for rights of victims of crime and an understanding of their needs."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Establishment, composition and duties of the Nigeria Police Force",
+     "part": {
+      "number": "II",
+      "title": "Establishment, Composition and Duties of the Nigeria Police Force"
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "There is established for Nigeria the Nigeria Police Force (in this Act referred to as \"the Police Force\") which shall, subject to the provisions of the Constitution of the Federal Republic of Nigeria: (a) be organised and administered in accordance with the provisions of this Act; and (b) have such powers and duties and carry out such responsibilities as are conferred on it under this Act or any other law."
+      },
+      {
+       "label": "(2)",
+       "text": "The Police Force shall consist of: (a) all persons who, immediately before the commencement of this Act, were members of the Police Force; (b) the Inspector-General of Police; (c) persons appointed to offices in the Police Force by the Police Service Commission under Part IV of this Act; (d) Special Constables appointed under this Act; and (e) such other persons that may be appointed under this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "The hierarchy of the Police Force is as specified in the Schedule to this Act."
+      }
+     ]
+    },
+    {
+     "number": "4",
+     "title": "Primary functions of the Police Force",
+     "part": {
+      "number": "II",
+      "title": "Establishment, Composition and Duties of the Nigeria Police Force"
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Police Force shall: (a) prevent and detect crimes, and protect the rights and freedom of every person in Nigeria as provided in the Constitution, the African Charter on Human and Peoples Rights and any other law; (b) maintain public safety, law and order; (c) protect the lives and property of all persons in Nigeria; (d) enforce all laws and regulations without any prejudice to the enabling Acts of other security agencies; (e) discharge such duties within and outside Nigeria as may be required of it under this Act or any other law; (f) collaborate with other agencies to take any necessary action and provide the required assistance or support to persons in distress, including victims of road accidents, fire disasters, earthquakes and floods; (g) facilitate the free passage and movement on highways, roads and streets open to the public; and (h) adopt community partnership in the discharge of its responsibilities under this Act or under any other law; and (i) vet and approve the registration of private detective schools and private investigative outfits."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Duty of Police Force to enforce certain constitutional provisions, etc.",
+     "part": {
+      "number": "II",
+      "title": "Establishment, Composition and Duties of the Nigeria Police Force"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Police Force is responsible for promoting and protecting the fundamental rights of persons in police custody as guaranteed by the Constitution."
+      },
+      {
+       "label": "(2)",
+       "text": "For the purpose of subsection (1), the Police Force shall collaborate with and maintain close working relationships with any government agency or relevant private initiatives in the establishment of schemes or mechanisms offering legal services to accused persons, detainees or accused persons in police custody in need of legal services to ensure that they have full access to justice as laid down under the relevant provisions of Chapter IV of the Constitution."
+      },
+      {
+       "label": "(3)",
+       "text": "In addition to the provisions of subsections (1) and (2), the Police Force is also charged with the responsibility for promoting and protecting the fundamental rights of all persons as guaranteed under the African Charter on Human and Peoples’ Rights (Ratification and Enforcement) Act and other international legal instruments on human rights to which Nigeria is a signatory."
+      }
+     ]
+    },
+    {
+     "number": "31",
+     "title": "Investigation of an allegation by the Police",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where an alleged offence is reported to the Police, or a person is brought to the police station on the allegation of committing an offence, the Police shall investigate the allegation in accordance with due process and report its finding to the Attorney-General of the Federation or of a State, as the case may be, for legal advice."
+      }
+     ]
+    },
+    {
+     "number": "32",
+     "title": "Arrest generally",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A suspect or defendant alleged or charged with committing an offence established by an Act of the National Assembly or under any other law shall be arrested, investigated and tried or dealt with according to the provisions of this Act, except otherwise provided under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "A person shall not be arrested merely on a civil wrong or breach of contract."
+      },
+      {
+       "label": "(3)",
+       "text": "A suspect shall be brought before the court as prescribed by this Act or any other written law or otherwise released conditionally or unconditionally."
+      }
+     ]
+    },
+    {
+     "number": "33",
+     "title": "Mode of arrest",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In making an arrest, the police officer or other persons making the arrest shall actually touch or confine the body of the suspect, unless there is a submission to the custody by word or action."
+      }
+     ]
+    },
+    {
+     "number": "34",
+     "title": "No unnecessary restraint",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A suspect or defendant may not be handcuffed, bound or subjected to restraint except: (a) there is reasonable apprehension of violence or an attempt to escape; (b) the restraint is considered necessary for the safety of the suspect or defendant; or (c) by order of a court."
+      }
+     ]
+    },
+    {
+     "number": "35",
+     "title": "Notification of cause of arrest and rights of suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 17,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Except when the suspect is in the actual course of committing an offence or is pursued immediately after the commission of an offence or has escaped from lawful custody, the police officer or other person making the arrest shall inform the suspect immediately of the reason for the arrest."
+      },
+      {
+       "label": "(2)",
+       "text": "The police officer, the person making the arrest or the police officer in charge of a police station shall inform the suspect of his rights to: (a) remain silent or avoid answering any question until after consultation with a legal practitioner or any other person of his own choice; (b) consult a legal practitioner of his choice before making, endorsing or writing any statement or answering any question put to him after arrest; and (c) free legal representation by the Legal Aid Council of Nigeria or other organisations, where applicable."
+      },
+      {
+       "label": "(3)",
+       "text": "The authority having custody of the suspect shall notify the next-of-kin or relative of the suspect of the arrest at no cost to the suspect."
+      }
+     ]
+    },
+    {
+     "number": "36",
+     "title": "Arrest in lieu prohibited",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person shall not be arrested in place of a suspect."
+      }
+     ]
+    },
+    {
+     "number": "37",
+     "title": "Humane treatment of arrested suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A suspect shall: (a) be accorded humane treatment, having regard to his right to the dignity of his person; and (b) not be subjected to any form of torture, cruel, inhuman or degrading treatment."
+      }
+     ]
+    },
+    {
+     "number": "38",
+     "title": "Arrest by police officer without warrant",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 18,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer may, without an order of a court and without a warrant, arrest a suspect: (a) whom he suspects on reasonable grounds of having committed an offence against a law in Nigeria or against the law of any other country, unless the law creating the offence provides that the suspect cannot be arrested without a warrant; (b) who commits an offence in his presence; (c) who obstructs a police officer while in the execution of his duty, or who has escaped or attempts to escape from lawful custody; (d) in whose possession anything is found which may reasonably be suspected to be stolen property or who may reasonably be suspected of having committed an offence with reference to the thing; (e) whom he suspects on reasonable grounds of being a deserter from any of the armed forces of Nigeria; (f) whom he suspects on reasonable grounds of having been involved in an act committed at a place outside Nigeria which, if committed in Nigeria, would have been punished as an offence, and for which he is, under a law in force in Nigeria, liable to be apprehended and detained in Nigeria; (g) having in his possession without lawful excuse, the burden of proof which excuse shall lie on the person, any implement of housebreaking, car theft, firearm or any offensive or dangerous weapon; (h) whom he has reasonable cause to believe a warrant of arrest has been issued by a court of competent jurisdiction in Nigeria; (i) found in Nigeria taking precautions to conceal his presence in circumstances, which afford reason to believe that he is taking such precautions with a view to committing an offence; (j) whom he is directed to arrest by a judge or magistrate. (k) whom he reasonably suspects to be planning to commit an offence for which the police officer may arrest without a warrant, if it appears to him that the commission of the offence cannot be otherwise prevented; or (l) required to appear by a public summons issued under this Act or any other Act. (m) to protect a child or other vulnerable person from the suspect in question; (n) to prevent the suspect in question from: (i) causing physical injury to himself or any other person, (ii) suffering from physical injury, (iii) causing loss of or damage to property; (iv) committing an offence against public decency where members of the public going about their normal business cannot reasonably be expected to avoid the person in question, or (v) causing an unlawful obstruction of the highway; and"
+      },
+      {
+       "label": "(2)",
+       "text": "No person shall be arrested without warrant except as provided in subsection (1)."
+      },
+      {
+       "label": "(3)",
+       "text": "The authority given to a police officer to arrest a suspect who commits an offence in his presence is exercisable in respect of offences committed in the officer’s presence notwithstanding that the Act creating the offence provides that the suspect cannot be arrested without a warrant."
+      }
+     ]
+    },
+    {
+     "number": "39",
+     "title": "Arrest without warrant by private person",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A private person may arrest a suspect in Nigeria who in his presence commits an offence, or whom he reasonably suspects of having committed an offence for which the police is entitled to arrest without a warrant."
+      }
+     ]
+    },
+    {
+     "number": "40",
+     "title": "Handing over of an arrested suspect by private person",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A private person who arrests a suspect shall immediately hand over the suspect so arrested to a police officer or, in the absence of a police officer, shall take the suspect to the nearest police station, and the police officer shall make a note of the name, address and other particulars of the private person making the arrest."
+      },
+      {
+       "label": "(2)",
+       "text": "Where there is reason to believe that the arrested suspect comes under subsection (1), a police officer shall re-arrest him and if there is no sufficient reason to believe that the suspect has committed an offence, he shall be released immediately."
+      },
+      {
+       "label": "(3)",
+       "text": "Where there is reason to believe that the suspect has committed an offence, and he refuses, on the demand of a police officer, to give his name and address, or gives a name or address which the police officer reasonably believes to be false, the provisions of section 61 of this Act shall apply."
+      },
+      {
+       "label": "(4)",
+       "text": "Where a suspect so arrested by a private person is handed over to a police officer or an official of an agency authorised by law to make arrests, the police officer or official shall take note of the name, residential address and other particulars of the private person making the arrest, and the date, time and other circumstances of the arrest, and where the arrested suspect is taken to the police station or to the agency, the officer shall make the entries in the crime diary."
+      },
+      {
+       "label": "(5)",
+       "text": "The police officer or official to whom the arrested suspect is handed over by the private person shall obtain from the private person who made the arrest a formal witness statement setting out the facts and circumstances of the arrest."
+      },
+      {
+       "label": "(6)",
+       "text": "The provisions of section 46 of this Act do not apply to this section unless the suspect arrested and handed over has been re-arrested in accordance with subsection (2)."
+      }
+     ]
+    },
+    {
+     "number": "41",
+     "title": "Arrest for offence committed in presence of a judge or magistrate",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A judge or magistrate may arrest or direct the arrest of a suspect committing an offence in his presence and shall hand him over to a police officer who shall proceed to take necessary action."
+      }
+     ]
+    },
+    {
+     "number": "42",
+     "title": "When public is bound to assist in arrest",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person is bound to assist a judge, magistrate or police officer or other person reasonably demanding his aid in arresting or preventing the escape of a suspect whom the judge, magistrate, police officer or other person is authorised to arrest."
+      }
+     ]
+    },
+    {
+     "number": "43",
+     "title": "Arrested suspect to be taken immediately to police station",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A suspect who is arrested, whether with or without a warrant, shall be taken immediately to a police station, or other place for the reception of suspect, and shall be promptly informed of the allegation against him in the language he understands."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who has the custody of an arrested suspect shall give the suspect reasonable facilities for obtaining legal advice, access to communication for taking steps to furnish bail, and otherwise making arrangements for his defence or release."
+      },
+      {
+       "label": "(3)",
+       "text": "Notwithstanding the provision of subsection (2), any communication or legal advice shall be done or given in the presence of an officer who has custody of the arrested suspect."
+      }
+     ]
+    },
+    {
+     "number": "44",
+     "title": "Recording of arrests",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect is arrested, whether with or without a warrant, and taken to a police station or any other agency effecting the arrest, the police officer making the arrest or the officer in charge shall cause to be taken immediately, in the prescribed form, the following record of the suspect arrested: (a) the alleged offence; (b) the date and circumstances of his arrest; (c) his full name, occupation and residential address; and (d) for the purpose of identification: (i) his height, (ii) his photograph, (iii) his full fingerprint impressions, or (iv) such other means of his identification."
+      },
+      {
+       "label": "(2)",
+       "text": "The process of recording in subsection (1) shall be concluded within a reasonable time of the arrest of the suspect, but not exceeding 48 hours."
+      },
+      {
+       "label": "(3)",
+       "text": "Any further action in respect of the suspect arrested under subsection (1) shall be entered in the record of arrests."
+      },
+      {
+       "label": "(4)",
+       "text": "Where a suspect who is arrested, with or without a warrant, volunteers to make a confessional statement, the police officer shall ensure that the making and taking of the statement shall be in writing and may be recorded electronically on a retrievable video or audio visual means."
+      },
+      {
+       "label": "(5)",
+       "text": "Notwithstanding the provision of subsection (4), an oral confession of arrested suspect is admissible in evidence."
+      }
+     ]
+    },
+    {
+     "number": "45",
+     "title": "Power to break out of a house or place for the purpose of liberation",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A police officer or any other person authorised to make an arrest may break out of a house or place in order to liberate himself or any other person who, having lawfully entered for the purpose of making an arrest, is detained in the house or place."
+      }
+     ]
+    },
+    {
+     "number": "46",
+     "title": "Inventory of property of arrested suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer making an arrest or to whom a private person hands over the suspect, shall immediately record information about the arrested suspect and an inventory of all items or property recovered from the suspect."
+      },
+      {
+       "label": "(2)",
+       "text": "An inventory recorded under subsection (1) shall be duly signed by the police officer and the arrested suspect, but the failure of the arrested suspect to sign the inventory does not invalidate it."
+      },
+      {
+       "label": "(3)",
+       "text": "The arrested suspect, his legal practitioner or such other person, as the arrested suspect may direct, shall be given a copy of the inventory."
+      },
+      {
+       "label": "(4)",
+       "text": "Where any property has been taken under this section from an arrested suspect, a police officer may, upon request by either the owner of the property or parties having interest in the property, release such property on bond pending the arraignment of the arrested suspect before a court."
+      },
+      {
+       "label": "(5)",
+       "text": "Where a police officer refuses to release the property to the owner or any person having interest in the property under subsection (4), the police officer shall immediately make a report to the court of the fact of the property taken from the arrested suspect and the particulars of the property."
+      },
+      {
+       "label": "(6)",
+       "text": "The court to which a report is made under subsection (5), may, if it is of the opinion that the property or any portion of it can be returned in the interest of justice to the safe custody of the owner or person having interest in the property, direct that the property or any portion of it be returned to the owner or to such person having interest in the property."
+      },
+      {
+       "label": "(7)",
+       "text": "Where any property has been taken from a suspect under this section, and the suspect is not charged before a court but is released on the ground that there is no sufficient reason to believe that he has committed an offence, any property so taken from the suspect shall be returned to him, provided the property is neither connected to nor a proceed of an offence."
+      }
+     ]
+    },
+    {
+     "number": "47",
+     "title": "Quarterly report of arrests to the Attorney-General",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Inspector-General of Police and head of every agency authorised by law to make arrests shall remit quarterly to the Attorney-General of the Federation a record of all arrests made with or without warrant in relation to Federal offences within Nigeria."
+      },
+      {
+       "label": "(2)",
+       "text": "The Commissioner of Police of a State and the head of every agency authorised by law to make arrest within a State shall remit quarterly to the Attorney-General of that State a record of all arrests made with or without warrant in relation to State offences or arrests within the State."
+      },
+      {
+       "label": "(3)",
+       "text": "The report shall contain the full particulars of arrested suspects as prescribed under section 44 of this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "A register of arrests containing the particulars prescribed under section 44 of this Act shall be kept in the prescribed form at every police station or agency authorised by law to make arrests, and every arrest, whether made with or without warrant, within the local limits of the police station or agency, or within the Federal Capital Territory, Abuja, shall be entered accordingly by the officer in charge of the police station or official in charge of the agency as soon as the arrested suspect is brought to the station or agency."
+      },
+      {
+       "label": "(5)",
+       "text": "The Attorney-General of the Federation shall establish an electronic and manual database of all records of arrests at the Federal and State level."
+      }
+     ]
+    },
+    {
+     "number": "48",
+     "title": "Power to search",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer may seize and retain anything for which a search has been authorised."
+      },
+      {
+       "label": "(2)",
+       "text": "In every case in which property is seized under this section, the person on whose premises it was at the time of seizure or the person from whom it was taken, if other than the person on whose premises it was, may be summoned or arrested and brought before a court to account for his possession of the property, and the court shall make such order on the disposal of the property and may award costs as the justice of the case may require."
+      },
+      {
+       "label": "(3)",
+       "text": "An authority under subsection (2) may only be given when the premises to be searched are, or within the preceding twelve months have been, in the occupation of any person who has been convicted of receiving stolen property or of harbouring thieves, or of any offence involving fraud or dishonesty, and punishable by imprisonment."
+      },
+      {
+       "label": "(4)",
+       "text": "While searching the premises, a police officer shall not violate the human rights of persons found in the premises that is being searched."
+      }
+     ]
+    },
+    {
+     "number": "49",
+     "title": "Power to stop and search",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer may exercise the power to stop and search in any: (a) place the public or any section of the public has access, on payment or otherwise, as of right or by virtue of express or implied permission; or (b) other place to which the public has ready access at the time when he proposes to exercise the power but which is not a private residence."
+      },
+      {
+       "label": "(2)",
+       "text": "A Police officer may detain and search any person or vehicle where: (a) reasonable grounds for suspicion exist that the person being suspected is having in his possession; or conveying in any manner anything which he has reason to believe to have been stolen or otherwise unlawfully obtained; (b) reasonable grounds for suspicion exist that such person or vehicle is carrying an unlawful article; (c) reasonable grounds for suspicion that incidents involving serious violence may take place within a locality; (d) information has been received as to a description of an article being carried or of a suspected offender; and (e) a person is carrying a certain type of article at an unusual time or in a place where a number of burglaries or thefts are known to have taken place recently."
+      },
+      {
+       "label": "(3)",
+       "text": "If, in the course of a search, a police officer discovers an article which he has reasonable grounds for suspecting to be a stolen or prohibited article, he may seize it."
+      },
+      {
+       "label": "(4)",
+       "text": "An article is prohibited for the purposes of this Part if it is: (a) an offensive weapon; or (b) an article: (i) made or adapted for use in the course of or in connection with an offence to which this section refer, or (ii) intended by the person having it for use by him or by some other person."
+      },
+      {
+       "label": "(5)",
+       "text": "The offences to which subsection (4)(b)(i) applies are: (a) burglary; (b) theft; and (c) offences related to receiving stolen property or of harbouring thieves, or of any offence involving fraud or dishonesty."
+      },
+      {
+       "label": "(6)",
+       "text": "In this Part “offensive weapon” means any article: (a) made or adapted for use for causing injury to persons; or (b) intended by the person having it for use by him or by some other person."
+      }
+     ]
+    },
+    {
+     "number": "50",
+     "title": "Action before a search takes place",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a police officer is exercising the powers under section 51 of this Act he shall, before carrying out the search, question the person about his behaviour or his presence in circumstances which gave rise to the suspicion."
+      },
+      {
+       "label": "(2)",
+       "text": "If the person to be searched has a satisfactory explanation which makes a search unnecessary or other circumstances come to the attention of the police officer that make the search unnecessary, no search may take place."
+      },
+      {
+       "label": "(3)",
+       "text": "Before any search of a detained person or vehicle may take place, the officer shall give the person to be searched or in charge of the vehicle: (a) his name and the name of the police station to which he is attached; (b) the object of the search; and (c) his grounds or authorisation for undertaking the search."
+      },
+      {
+       "label": "(4)",
+       "text": "For any police officer to exercise the power to stop and search, he shall be in uniform or wear visibly a valid police identity card."
+      }
+     ]
+    },
+    {
+     "number": "51",
+     "title": "General conduct of the search",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Reasonable effort shall be taken to minimise the embarrassment that a person or the person whose property is being searched may experience."
+      },
+      {
+       "label": "(2)",
+       "text": "The co-operation of the person to be searched shall be sought in every case."
+      },
+      {
+       "label": "(3)",
+       "text": "A forcible search may be used as a last resort only if it has been established that the person being searched is unwilling to co-operate or resists."
+      },
+      {
+       "label": "(4)",
+       "text": "The length of time for which a person or vehicle may be detained for a search depends on the circumstances, but this shall be within a reasonable time."
+      },
+      {
+       "label": "(5)",
+       "text": "Searches in public shall be restricted to superficial examination of outer clothing."
+      },
+      {
+       "label": "(6)",
+       "text": "Where it is considered necessary to conduct a more thorough search that requires a person to take off his cloth or headgear, it: (a) shall be done out of public view and by an officer of the same sex with the person being searched; and (b) may not be made in the presence of anyone of the opposite sex unless the person being searched requests it."
+      }
+     ]
+    },
+    {
+     "number": "52",
+     "title": "Search of arrested suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect is arrested by a police officer or a private person, the police officer making the arrest or to whom the private person hands over the suspect may search the suspect if the police officer has reasonable grounds for believing that the arrested person may present a danger to himself or others."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer shall also have the power in any such case to search the arrested person for anything: (a) which he might use to assist him to escape from lawful custody; or (b) which might be evidence relating to an offence."
+      },
+      {
+       "label": "(3)",
+       "text": "Where an arrested suspect is admitted to bail and bail is furnished, he shall not be searched unless there are reasonable grounds for believing that he has on his person any: (a) stolen article; (b) instrument of violence or poisonous substance; (c) tools connected with the kind of offence which he is alleged to have committed; or (d) other articles which may furnish evidence against him in regard to the offence, which he is alleged to have committed."
+      },
+      {
+       "label": "(4)",
+       "text": "The power to search conferred under subsection (2) is only a power to search to the extent that is reasonably required for the purpose of discovering anything or evidence."
+      },
+      {
+       "label": "(5)",
+       "text": "The powers conferred under this section to search a person are not to be construed as authorising a police officer to require a person to remove any of his clothing in public."
+      },
+      {
+       "label": "(6)",
+       "text": "A police officer may not search premises in the exercise of the power conferred under subsection (2)(b) unless he has reasonable grounds for believing that there is evidence for which a search is permitted under that paragraph on the premises."
+      },
+      {
+       "label": "(7)",
+       "text": "A police officer shall place in safe custody all articles other than necessary wearing apparel found on the suspect."
+      }
+     ]
+    },
+    {
+     "number": "53",
+     "title": "Examination of arrested suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 24,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to the provision of this section, an intimate search of a suspect may be carried out, if a police officer of at least the rank of Assistant Superintendent of Police has reasonable grounds for believing that the suspect in lawful custody: (a) may have concealed on him anything which: (i) could be used to cause physical injury to himself or others, and (ii) might so use while he is in police detention or in the custody of a court; or (b) that evidence of the offence alleged to have been committed can only be gotten from examination of the suspect."
+      },
+      {
+       "label": "(2)",
+       "text": "An authorisation under subsection (1) may be given orally or in writing, and where an oral authorisation has been given, it shall be confirmed in writing as soon as practicable specifying the grounds for the intimate search."
+      },
+      {
+       "label": "(3)",
+       "text": "A police officer carrying out the intimate search shall inform the person who is to be subjected to the search of the: (a) purpose for the search; and (b) authorisation and grounds for the search."
+      },
+      {
+       "label": "(4)",
+       "text": "An intimate search shall be by way of examination by a suitably qualified person."
+      },
+      {
+       "label": "(5)",
+       "text": "Where an officer of the rank of at least an Assistant Superintendent of Police considers it impracticable for an intimate search to be by way of examination by a suitably qualified person, the intimate search may be carried out by a police officer at the rank of Sergeant."
+      },
+      {
+       "label": "(6)",
+       "text": "An intimate search shall be carried out by a suitably qualified person or Sergeant of the same sex as the suspect."
+      },
+      {
+       "label": "(7)",
+       "text": "No intimate search may be carried out except: (a) at a police station; (b) at a hospital; or (c) at some other place used for medical purposes."
+      },
+      {
+       "label": "(8)",
+       "text": "If an intimate search of a person is carried out, the custody record relating to him shall state: (a) the authorisation by virtue of which the search was carried out; (b) the grounds for giving the authorisation; (c) the fact that the appropriate consent was given; (d) which parts of his body were searched; and (e) why they were searched."
+      },
+      {
+       "label": "(9)",
+       "text": "The information required to be recorded by subsection (8) shall be recorded as soon as practicable after the completion of the search."
+      },
+      {
+       "label": "(10)",
+       "text": "The custody officer at a police station may seize and retain anything which is found on an intimate search of a person, or cause any such thing to be seized and retained if he: (a) believes that the person from whom it is seized may use it to: (i) cause physical injury to himself or any other person, (ii) damage property, (iii) interfere with evidence, or (iv) assist him to escape; (b) has reasonable grounds for believing that it may be evidence relating to an offence."
+      },
+      {
+       "label": "(11)",
+       "text": "Where anything is seized under this section, the suspect from whom it is seized shall be told the reason for the seizure unless he is: (a) violent or likely to become violent; or (b) incapable of understanding what is said to him."
+      },
+      {
+       "label": "(12)",
+       "text": "Where the appropriate consent for an intimate search of any suspect was refused without good cause, in any proceeding against that suspect for the offence for which the search was required, the court, judge, magistrate or presiding judicial officer may draw such inferences from the refusal as it is considered proper."
+      },
+      {
+       "label": "(13)",
+       "text": "Every quarterly report submitted to the Attorney-General pursuant to section 47 of this Act shall contain information about searches under this section which have been carried out during the period to which it relates."
+      },
+      {
+       "label": "(14)",
+       "text": "The report on the searches referred to under subsection 13 shall include: (a) the total number of searches; (b) the number of searches conducted by way of examination by a suitably qualified person; (c) the number of searches not conducted by a suitably qualified person, but conducted in the presence of such a person; and (d) the result of the searches carried out."
+      },
+      {
+       "label": "(15)",
+       "text": "In this section “suitably qualified person” means a registered: (a) medical practitioner; or (b) nurse."
+      }
+     ]
+    },
+    {
+     "number": "54",
+     "title": "Where reasonable suspicion never exist",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The following shall not be grounds for reasonable suspicions; (a) personal attributes, including a person’s colour, age, hairstyle or manner of dress; (b) previous conviction for possession of an unlawful article; or (c) stereotyped images of certain persons or groups as more likely to be committing offences."
+      }
+     ]
+    },
+    {
+     "number": "55",
+     "title": "Search of place entered by suspect sought to be arrested",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a person or police officer acting under a warrant of arrest or otherwise having authority to arrest, has reason to believe that the suspect to be arrested has entered into or is within any house or place, the person residing in or being in charge of the house or place shall, on demand by the police officer or person acting for the police officer, allow him free access to the house or place and afford all reasonable facilities to search the house or place for the suspect sought to be arrested."
+      },
+      {
+       "label": "(2)",
+       "text": "Where access to a house or place cannot be obtained under subsection (1), the person or police officer may enter the house or place and search it for the suspect to be arrested, and in order to effect an entrance into the house or place, may break open any outer or inner door or window of any house or place, whether that of the suspect to be arrested or of any other person or otherwise effect entry into such house or place, if after notification of his authority and purpose, and demand of admittance duly made, he cannot obtain admittance."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the suspect to be arrested enters a house or place in the actual occupancy of another person being a woman who by custom or religious practice does not appear in public, the person making the arrest shall: (a) before entering the house or place, give notice to the woman that she is at liberty to withdraw; and (b) afford her every reasonable opportunity and facility for withdrawing, and may then enter the house or place, but the notice shall not be necessary where the person making the arrest is a woman."
+      }
+     ]
+    },
+    {
+     "number": "56",
+     "title": "Action after search is carried out",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An officer who has carried out a search shall make a written record unless it is not practicable to do so, including situations where the number of persons to be searched is large or in situations involving public disorder."
+      },
+      {
+       "label": "(2)",
+       "text": "The records shall be completed and signed by the officer and person being searched on the spot and a copy to be given to the person being searched or the vehicle driver if it is a vehicle."
+      },
+      {
+       "label": "(3)",
+       "text": "Subject to subsection (2), in case the search record is not available on the spot, the officer that carried out the search shall advise the person searched or the driver of the vehicle searched, of the police station the person may pick up the search record."
+      },
+      {
+       "label": "(4)",
+       "text": "A searched person may refuse to collect a search record that his signature is not appended on."
+      },
+      {
+       "label": "(5)",
+       "text": "Where the person to be searched is unwilling to provide detailed information about himself, the officer may not detain him, he shall be allowed to go unless unlawful items are found in his possession or in the vehicle searched."
+      }
+     ]
+    },
+    {
+     "number": "57",
+     "title": "Search record",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 27,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A search record shall be prepared in the prescribed Form to be known as a National Search Record Form."
+      },
+      {
+       "label": "(2)",
+       "text": "The following information must always be included in the National Search Record Form: (a) the name of the person searched or if, he withholds it, description of the person; (b) the date of birth of the person searched; (c) a note of the person’s ethnic origin; (d) when a vehicle is searched, a description of the vehicle, including the registration number; (e) the object of the search; (f) the ground for making the search; (g) the date and time the search was made; (h) the place where the search was made; (i) the result of the search; (j) a note of any injury or damage to property resulting from the search; and (k) the identity of the officer making the search."
+      }
+     ]
+    },
+    {
+     "number": "58",
+     "title": "Search warrant safeguards",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 27,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A search warrant is unlawful unless it complies with this section."
+      },
+      {
+       "label": "(2)",
+       "text": "Where a police officer applies for any search warrant, it shall be his duty to state: (a) the ground on which he makes the application; (b) the law under which the warrant would be issued; (c) the premises to be searched; and (d) possibly the article or person to be searched."
+      },
+      {
+       "label": "(3)",
+       "text": "An application for a warrant shall be made in writing under oath and supported by necessary information."
+      },
+      {
+       "label": "(4)",
+       "text": "A warrant shall authorise an entry on one occasion only."
+      },
+      {
+       "label": "(5)",
+       "text": "A warrant shall: (a) specify the: (i) name of the person who applies for it, (ii) date on which it is issued, (iii) law under which it is issued, and (iv) premises to be searched; and (b) identify, as practicable as possible, the article or person to be searched."
+      },
+      {
+       "label": "(6)",
+       "text": "Two copies of a warrant shall be made."
+      },
+      {
+       "label": "(7)",
+       "text": "The two copies shall be clearly certified as copies."
+      }
+     ]
+    },
+    {
+     "number": "59",
+     "title": "Execution of search warrant",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 28,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A warrant to enter and search premises may be executed by any police officer."
+      },
+      {
+       "label": "(2)",
+       "text": "Such a warrant may authorise a person to accompany any police officer who is executing it."
+      },
+      {
+       "label": "(3)",
+       "text": "A search warrant may be issued and executed at any time on any day, including a Sunday or public holiday."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the occupier of premises which is to be searched is present at the time when a police officer seeks to execute a warrant to enter and search, the police officer shall: (a) identify himself to the occupier and, if not in uniform, shall produce to the occupier, his official identity card; (b) produce the warrant to the occupier; and (c) supply the occupier with a copy."
+      },
+      {
+       "label": "(5)",
+       "text": "Where the occupier is not present, but some other person who appears to the police officer to be in charge of the premises is present, subsection (4) shall take effect as if the occupier is present."
+      },
+      {
+       "label": "(6)",
+       "text": "Upon the execution of a warrant, a police officer shall make an endorsement on it stating whether: (a) the articles or persons sought were found; and (b) any other articles were seized, other than articles which were sought."
+      }
+     ]
+    },
+    {
+     "number": "60",
+     "title": "Recording of statement of suspect",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 28,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect is arrested on allegation of having committed an offence, his statement shall be taken, if he so wishes to make a statement."
+      },
+      {
+       "label": "(2)",
+       "text": "The statement may be taken in the presence of a legal practitioner of his choice, or where he has no legal practitioner of his choice, in the presence of an officer of the Legal Aid Council of Nigeria or an official of a civil society organization or a justice of the peace or any other person of his choice, provided that the legal practitioner or any other person mentioned in this subsection shall not interfere while the suspect is making his statement, except for the purpose of discharging his duty as a legal practitioner."
+      },
+      {
+       "label": "(3)",
+       "text": "Where a suspect does not understand or speak or write in the English language, an interpreter shall record and read over the statement to the suspect to his understanding and the suspect shall then endorse the statement as having been made by him, and the interpreter shall attest to the making of the statement."
+      },
+      {
+       "label": "(4)",
+       "text": "The interpreter shall endorse his name, address, occupation, designation or other particulars on the statement."
+      },
+      {
+       "label": "(5)",
+       "text": "The suspect referred to in subsection (1) shall also endorse the statement with his full particulars."
+      }
+     ]
+    },
+    {
+     "number": "61",
+     "title": "Refusal to give name and residence",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 29,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect who, in the presence of a police officer, has committed or has been accused of committing an offence triable summarily, refuses, on demand of the police officer, to give his name and residential address, or gives a name or residential address which the officer has reason to believe to be false, he may be arrested by the officer in order that his name or residential address may be ascertained."
+      },
+      {
+       "label": "(2)",
+       "text": "Where the true name and residential address of the suspect have been ascertain, he shall be released on his entry of recognisance with or without sureties to appear before a magistrate if so required, but if the person is not resident in Nigeria, a surety or sureties resident in Nigeria shall secure the recognizance."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the true name and address of the suspect cannot be ascertained within 48 hours from the time of arrest, or if he fails to execute a recognizance, or, where so required, to furnish sufficient sureties, he shall immediately be brought before the nearest magistrate having jurisdiction."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the suspect on being brought before the court still refuses, the court may deal with him as it will deal with an uncooperative witness under this Act."
+      }
+     ]
+    },
+    {
+     "number": "62",
+     "title": "Release on bail of a suspect arrested without warrant",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 29,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect has been taken into police custody without a warrant for an offence other than an offence punishable with death, an officer in charge of a police station shall inquire into the case and release the suspect arrested on bail subject to subsection (2), and where it will not be practicable to bring the suspect before a court having jurisdiction with respect to the offence alleged, within 24 hours after the arrest."
+      },
+      {
+       "label": "(2)",
+       "text": "The police officer in charge of a police station shall release the suspect on bail on his entering into a recognisance with or without sureties for a reasonable amount of money to appear before the court or at the police station at the time and place named in the recognizance."
+      },
+      {
+       "label": "(3)",
+       "text": "Where a suspect is taken into custody and it appears to the police officer in charge of the station that the offence is of a capital nature, the arrested suspect shall be detained in custody, and the police officer may refer the matter to the Attorney-General of the Federation or of a State, as the case may, for legal advice and cause the suspect to be taken before a court having jurisdiction with respect to the offence within a reasonable time."
+      }
+     ]
+    },
+    {
+     "number": "63",
+     "title": "Power to release on bail before charge is accepted",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 29,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect is taken into custody, and it appears to the police officer that the inquiry into the case cannot be completed immediately, he may discharge the suspect on his entering into a recognizance, with or without sureties for a reasonable amount, to appear at the police station and at such times as are named in the recognisance, unless he previously receives notice in writing from the police officer in charge of that police station that his attendance is not required."
+      },
+      {
+       "label": "(2)",
+       "text": "A recognisance under subsection (1) may be enforced as if it were a recognizance conditional for the appearance of the said suspect before a magistrate’s court or the place in which the police station named in the recognizance is situate."
+      }
+     ]
+    },
+    {
+     "number": "64",
+     "title": "Remedy of suspect detained in custody",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 29,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a suspect taken into custody in respect of a non-capital offence is not released on bail after 24 hours, a court having jurisdiction with respect to the offence may be notified by application on behalf of the suspect."
+      },
+      {
+       "label": "(2)",
+       "text": "The court shall order the production of the suspect detained and inquire into the circumstances constituting the grounds of the detention and where it deems fit, admit the suspect detained to bail."
+      },
+      {
+       "label": "(3)",
+       "text": "An application for bail under this section may be made orally or in writing."
+      }
+     ]
+    },
+    {
+     "number": "65",
+     "title": "Summons",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Any summons lawfully issued by a court may be served by any police officer at any time during the hours of daylight, which is between 6am to 6pm."
+      }
+     ]
+    },
+    {
+     "number": "66",
+     "title": "Powers to prosecute",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to the provisions of section 174 and 211 of the Constitution and section 106 of the Administration of the Criminal Justice Act which relates to the powers of the Attorney-General of the Federation and of a State to institute, take over and continue or discontinue criminal proceedings against any person before any court of law in Nigeria, a police officer who is a legal practitioner, may prosecute in person before any court whether or not the information or complaint is laid in his name."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer may, subject to the provisions of the relevant criminal procedure laws in force at the Federal or State level, prosecute before the courts those offences which non-qualified legal practitioners can prosecute."
+      },
+      {
+       "label": "(3)",
+       "text": "There shall be assigned to every Police Division at least one police officer: (a) who is qualified to practise as legal practitioner in accordance with the Legal Practitioners Act; and (b) whose responsibility is to promote human rights compliance by officers of the Division."
+      }
+     ]
+    },
+    {
+     "number": "67",
+     "title": "Central Criminal Records Registry",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "There shall be established at the Nigeria Police, a Central Criminal Records Registry."
+      },
+      {
+       "label": "(2)",
+       "text": "For the purposes of subsection (1), there shall be established at every State Police Command a Criminal Records Registry which shall keep and transmit all records to the Central Criminal Records Registry."
+      },
+      {
+       "label": "(3)",
+       "text": "The State or Federal Capital Territory Police Command, Abuja shall ensure that the decisions of the court in all criminal trials are transmitted to the Central Criminal Records Registry within 30 days of the judgement."
+      }
+     ]
+    },
+    {
+     "number": "68",
+     "title": "Power to take fingerprints",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer shall take and record for the purposes of identification the measurements, photographs and fingerprint impression of all persons who may be in lawful custody."
+      },
+      {
+       "label": "(2)",
+       "text": "Where a person who has not previously been convicted of any criminal offence is discharged or acquitted by a court, all records relating to such measurements, photographs and fingerprint impressions including the document of acquittal or discharge shall be stored in a retrievable form and handed over to such person upon request."
+      },
+      {
+       "label": "(3)",
+       "text": "A police officer shall apply to a court to compel any person in lawful custody, who refuses to submit to the taking and recording of his measurements, photographs or fingerprint impressions, to submit himself."
+      },
+      {
+       "label": "(4)",
+       "text": "Subject to subsection (3) the court may authorise a police officer to take the measurements, photographs and finger-print impressions of such person."
+      }
+     ]
+    },
+    {
+     "number": "69",
+     "title": "Police to report to supervising magistrates",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An officer in charge of a police station or an official in charge of an agency authorised to make arrest shall, on the last working day of every month, report to the nearest magistrate the cases of all suspects arrested without warrant within the limits of their respective stations or agency whether the suspects have been admitted to bail or not."
+      },
+      {
+       "label": "(2)",
+       "text": "The report shall contain the particulars of the suspects arrested as prescribed under section 44 of this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "The magistrate shall, on receipt of the reports, forward them to the Criminal Justice Monitoring Committee which shall analyse the reports and advise the Attorney-General of the Federation as to the trends of arrests, bail and related matters."
+      },
+      {
+       "label": "(4)",
+       "text": "The Attorney-General of the Federation shall, upon request by the National Human Rights Commission, the Legal Aid Council of Nigeria or a non-governmental organisation, make the report available to them."
+      },
+      {
+       "label": "(5)",
+       "text": "Where no report is made in accordance with subsection (1), the magistrate shall forward a report to the Chief Judge of the State and the Attorney-General of the State for appropriate remedial action."
+      },
+      {
+       "label": "(6)",
+       "text": "With respect to the Federal Capital Territory, Abuja, the report referred to in subsection (5) shall be forwarded to the Chief Judge of the Federal Capital Territory, Abuja and the Attorney-General of the Federation for remedial action."
+      }
+     ]
+    },
+    {
+     "number": "70",
+     "title": "Chief magistrate to visit police stations every month",
+     "part": {
+      "number": "VII",
+      "title": "Powers of Police Officers"
+     },
+     "pdf_page": 31,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The chief magistrate, or where there is no chief magistrate within the police division, any magistrate designated by the Chief Judge for that purpose, shall, at least every month, conduct an inspection of police stations or other places of detention within his territorial jurisdiction other than the prison."
+      },
+      {
+       "label": "(2)",
+       "text": "During a visit, the magistrate may: (a) call for, and inspect, the record of arrests; (b) direct the arraignment of a suspect; (c) where bail has been refused, grant bail to any suspect, where appropriate, if the offence for which the suspect is held is within the jurisdiction of the magistrate."
+      },
+      {
+       "label": "(3)",
+       "text": "An officer in charge of a police station or an official in charge of an agency authorised to make an arrest shall make available to the visiting chief magistrate or designated magistrate exercising his powers under subsection (1): (a) the full record of arrest and record of bail; (b) applications and decisions on bail made within the period; and (c) any other facility the magistrate requires to exercise his powers under that subsection."
+      },
+      {
+       "label": "(4)",
+       "text": "With respect to other Federal Government agencies authorised to make arrests, the High Court having jurisdiction shall visit such detention facilities for the purpose provided in this section."
+      },
+      {
+       "label": "(5)",
+       "text": "Where there is default by an officer in charge of a police station or an official in charge of an agency authorised to make arrest to comply with the provisions of subsection (3), the default shall be treated as a misconduct and shall be dealt with in accordance with the relevant police regulations under this Act, or under any other disciplinary procedure prescribed by any provision regulating the conduct of the officer or official of the agency."
+      }
+     ]
+    },
+    {
+     "number": "71",
+     "title": "General authority to issue warrant",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 31,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where under a law, there is power to arrest a suspect without warrant, a warrant for his arrest may be issued by the court."
+      }
+     ]
+    },
+    {
+     "number": "72",
+     "title": "Form and requisites of warrant of arrest",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A warrant of arrest issued under this Act, unless the contrary is provided under any other law, shall: (a) bear the date of issue; (b) contain all necessary particulars; and (c) be signed by the issuing judge or magistrate."
+      },
+      {
+       "label": "(2)",
+       "text": "A warrant shall: (a) state the offence or matter for which it is issued; (b) name and describe the suspect to be arrested; and (c) order the person to whom it is directed to arrest the suspect and bring him before the court."
+      }
+     ]
+    },
+    {
+     "number": "73",
+     "title": "Warrant to be issued on complaint only if on oath",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A warrant of arrest shall not be issued in the first instance in respect of any complaint or statement unless the complaint or statement is on oath either by the complainant himself or by a material witness."
+      }
+     ]
+    },
+    {
+     "number": "74",
+     "title": "Warrant may be issued on any day",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A warrant of arrest may be issued on any day, including a Sunday or public holiday."
+      }
+     ]
+    },
+    {
+     "number": "75",
+     "title": "Warrant, to whom directed and duration",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A warrant of arrest may be directed to a police officer by name or to all police officers."
+      },
+      {
+       "label": "(2)",
+       "text": "It is not necessary to make a warrant of arrest returnable at any particular time and a warrant shall remain in force until it is executed or until a judge or a magistrate cancels it."
+      },
+      {
+       "label": "(3)",
+       "text": "Where a warrant of arrest has been executed and the suspect arrested has been released, the warrant shall no longer be valid authority for re-arresting the suspect."
+      }
+     ]
+    },
+    {
+     "number": "76",
+     "title": "Warrant of arrest may in exceptional cases be directed to other persons",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A court issuing a warrant of arrest may, where its immediate execution is necessary and no police officer is immediately available, direct it to some other person or persons and the person or persons shall execute the warrant."
+      },
+      {
+       "label": "(2)",
+       "text": "A person, when executing a warrant of arrest directed to him, shall have all the powers, rights, privileges and protection given to or afforded by law to a police officer executing a warrant of arrest and shall conform with the requirement imposed by law on a police officer."
+      }
+     ]
+    },
+    {
+     "number": "77",
+     "title": "Execution of warrant and procedure",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A warrant of arrest may be executed on any day, including a Sunday or public holiday."
+      },
+      {
+       "label": "(2)",
+       "text": "A warrant of arrest may be executed by any police officer at any time and in any place in any State other than within the actual court room in which a court is sitting."
+      },
+      {
+       "label": "(3)",
+       "text": "The Police officer executing a warrant of arrest shall, before making the arrest, inform the suspect to be arrested that there is a warrant for his arrest unless there is reasonable cause for abstaining from giving the information on the ground that it is likely to occasion escape, resistance or rescue."
+      },
+      {
+       "label": "(4)",
+       "text": "A suspect arrested on a warrant of arrest shall, subject to the provisions of the Constitution, sections 80 and 81 of this Act, be brought before the court that issued the warrant of arrest."
+      }
+     ]
+    },
+    {
+     "number": "78",
+     "title": "Power to arrest without warrant in possession",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 32,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A warrant of arrest may be executed notwithstanding that it is not in the possession of the person at the time of executing the warrant, but the warrant shall, on the demand by the suspect, be shown to him within 24 hours."
+      }
+     ]
+    },
+    {
+     "number": "79",
+     "title": "Court may direct particulars of security to be taken on execution of warrant",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A court, on issuing a warrant for the arrest of a suspect in respect of a matter other than an offence punishable with death, may, if it deems fit by endorsement on the warrant, direct that the suspect named in the warrant to be released on bail on his entering into such a recognizance for his appearance as may be required in the endorsement."
+      },
+      {
+       "label": "(2)",
+       "text": "The endorsement shall specify: (a) the number of sureties, if any; (b) the amount in which they and the suspect named in the warrant are, respectively, to be bound, or are to provide as cash security on the request of the surety or suspect; (c) the court before which the arrested suspect is to attend; and (d) the time at which the suspect is to attend, including an undertaking to appear at a subsequent time as may be directed by any court before which he may appear."
+      },
+      {
+       "label": "(3)",
+       "text": "Where an endorsement is made, the officer in charge of a police station to which on arrest the suspect named in the warrant is brought, shall discharge him on his entering into a recognizance, with or without sureties approved by that officer, in accordance with the endorsement, condition for his appearance before the court and at the time and place named in the recognisance."
+      },
+      {
+       "label": "(4)",
+       "text": "Where security is taken under this section, the officer who takes the recognizance shall cause it to be forwarded to the court before which the suspect named in the recognizance is bound to appear."
+      }
+     ]
+    },
+    {
+     "number": "80",
+     "title": "Warrant issued by the Federal High Court",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A warrant of arrest issued by a Federal High Court sitting anywhere in Nigeria may be executed in any part of Nigeria."
+      },
+      {
+       "label": "(2)",
+       "text": "A warrant issued under this section may be executed in accordance with section 75 of this Act."
+      }
+     ]
+    },
+    {
+     "number": "81",
+     "title": "Re-arrest of suspect escaping",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where a suspect in lawful custody escapes or is rescued, the person from whose custody he escaped or is rescued or any other person may pursue and re-arrest him in any place in Nigeria."
+      }
+     ]
+    },
+    {
+     "number": "82",
+     "title": "Provisions of sections 43 and 53 to apply to arrests under sections 74 and 79",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The provisions of sections 43 and 53 of this Act shall apply to arrests under sections 74 and 79 of this Act, although the person making such arrest is not acting under a warrant and is not a police officer having authority to arrest."
+      }
+     ]
+    },
+    {
+     "number": "83",
+     "title": "Public safety and public order",
+     "part": {
+      "number": "VIII",
+      "title": "Warrants"
+     },
+     "pdf_page": 33,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Police Force is responsible for maintaining and securing public safety and public order."
+      },
+      {
+       "label": "(2)",
+       "text": "The Police Force shall, in carrying out its responsibilities under subsection (1): (a) uphold the provisions of the Constitution and other laws; (b) uphold and protect the fundamental rights of all persons in Nigeria; and (c) be fair to all persons in Nigeria notwithstanding their economic status or religious, ethnic or political beliefs and affiliations."
+      },
+      {
+       "label": "(3)",
+       "text": "Subject to the provisions of subsection (1), the Commissioner of Police of a State is responsible for maintaining security, public safety and public order within the State."
+      },
+      {
+       "label": "(4)",
+       "text": "Where a person or organisation notifies the police of his or its intention to hold a public meeting, rally or procession on a public highway, or such meetings in a place where the public has access to, the police officer responsible for the area where the meeting, rally or procession will take place, shall mobilise personnel to provide security cover for the meeting, rally or procession."
+      }
+     ]
+    },
+    {
+     "number": "84",
+     "title": "Police to prevent offences and injury to public property",
+     "part": {
+      "number": "IX",
+      "title": "Prevention of Offences and Security for Good Behaviour"
+     },
+     "pdf_page": 34,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer may intervene for the purpose of preventing, and shall, to the best of his ability, prevent the commission of an offence."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer may of his authority intervene to prevent an injury attempted to be committed in his presence to any public property, whether movable or immovable, or the removal of or injury to any public landmark or buoy or other mark used for navigation."
+      }
+     ]
+    },
+    {
+     "number": "85",
+     "title": "Information of plan to commit offence",
+     "part": {
+      "number": "IX",
+      "title": "Prevention of Offences and Security for Good Behaviour"
+     },
+     "pdf_page": 34,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A police officer receiving information of a plan to commit any offence shall communicate the information to the police officer to whom he is subordinate, and to any other officer whose duty it is to prevent or take cognizance of the commission of the offence."
+      }
+     ]
+    },
+    {
+     "number": "86",
+     "title": "Arrest by police to prevent offences",
+     "part": {
+      "number": "IX",
+      "title": "Prevention of Offences and Security for Good Behaviour"
+     },
+     "pdf_page": 34,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Notwithstanding the provisions of this Act or any other law relating to arrest, a police officer on a reasonable suspicion of a plan to commit an offence, may arrest, without orders from a magistrate and without warrant, the suspect where it appears to the officer that the commission of the offence cannot otherwise be prevented."
+      }
+     ]
+    },
+    {
+     "number": "87",
+     "title": "Prevention by other public officers of offences and injury to public property",
+     "part": {
+      "number": "IX",
+      "title": "Prevention of Offences and Security for Good Behaviour"
+     },
+     "pdf_page": 34,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A judge, magistrate, or any other public officer charged with responsibility for maintaining law and order may intervene to prevent the commission of an offence or any damage to any public property, movable or immovable."
+      },
+      {
+       "label": "(2)",
+       "text": "A person is bound to assist a judge or magistrate or police officer or any other public officer reasonably demanding his aid: (a) in preventing the commission of an offence or any damage to any public property, movable or immovable; (b) in the suppression of a breach of the peace or in the prevention of any damage to any property, movable or immovable or to any railway, canal, water supply, telecommunication system, oil pipeline, oil installation, electrical installation; or (c) in the prevention of the removal of any public landmark, buoy or other mark used for navigation."
+      }
+     ]
+    },
+    {
+     "number": "88",
+     "title": "Found and unclaimed property",
+     "part": {
+      "number": "X",
+      "title": "Property Found and Unclaimed, etc."
+     },
+     "pdf_page": 34,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a police officer or any other person finds a lost property, the police officer or person who finds the property shall take it to the nearest police station within 24 hours after it is found."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer on duty shall collect the property which was found and make a record of it."
+      },
+      {
+       "label": "(3)",
+       "text": "A register shall be kept at a police station for the purpose of making entries of the property found and brought to the station which shall contain: (a) the type of property found; (b) the description of the property stating the general particulars and state and condition of the property when it was brought to the police station and any other relevant information relating to the property; (c) the date and time it was found and brought; (d) the name, address and telephone number, if any, of the person who found and brought the property to the station; (e) the name and rank of the police officer who collected the property; and (f) the signatures of the police officer and the person who found and brought the property to the station."
+      },
+      {
+       "label": "(4)",
+       "text": "A police officer who collects the lost and found property shall enter the details in the register referred to in subsection (3) and prepare two forms acknowledging the receipt of the lost and found property and give a duly signed copy to the person who found and brought the property to the police station."
+      },
+      {
+       "label": "(5)",
+       "text": "The police officer in charge of the police station in possession of the property found shall make a public announcement at least on three consecutive times in the print and electronic media about the property in the custody of the police station for the rightful owner to claim the property with authentic proof of ownership within a period of six months."
+      },
+      {
+       "label": "(6)",
+       "text": "The police officer in charge of the station in possession of the property shall release the property upon satisfactory proof of ownership."
+      },
+      {
+       "label": "(7)",
+       "text": "Where the property remains unclaimed after the expiration of six months, the police officer in charge of that police station shall bring the property before a magistrate court for auction and the proceeds shall be paid into the Police Reward Fund established under section 91 of this Act."
+      },
+      {
+       "label": "(8)",
+       "text": "Where a property in Police custody is a perishable article or its custody involves unreasonable expense or inconvenience, it may be sold at any time, and the proceeds of sale shall be paid into the Police Reward Fund established under section 91 of this Act."
+      },
+      {
+       "label": "(9)",
+       "text": "There shall be deducted from the proceeds of a sale under subsections (7) and (8), before being paid into the Police Reward Fund the cost, if any, of the sale and of any sum which the court may direct to be paid as a reward to any person by whom the property was delivered into the possession of the police."
+      }
+     ]
+    },
+    {
+     "number": "89",
+     "title": "Documentation of arrest, witnesses and death in police station",
+     "part": {
+      "number": "X",
+      "title": "Property Found and Unclaimed, etc."
+     },
+     "pdf_page": 35,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where a person appears in a police station in respect of an offence or an allegation of the commission of an offence either as an accused person or a witness, or as a relation or friend of an accused person or a witness, the duty officer or such other officer as may be authorised by the officer-in-charge of the police station shall enter in the official record book: (a) the name of the person and his national identity number, if any; (b) the date of birth of the person; (c) the reason for the person’s visits; (d) the name and address of the person’s next-of-kin; (e) the exact time the person comes to the station and leaves, for everyday he visits; and (f) any ailment or medical condition which the person has."
+      },
+      {
+       "label": "(2)",
+       "text": "The particulars mentioned in subsection (1) shall be updated each day the person remains in custody in the police station."
+      },
+      {
+       "label": "(3)",
+       "text": "Where, in the discharge of the police duty, a person is shot, wounded or killed, the officer commanding the operation shall record: (a) the number of those wounded or killed, the names of the victims or their description as much as possible; and (b) efforts taken to ensure hospitalisation of the wounded or proper preservation of the dead."
+      },
+      {
+       "label": "(4)",
+       "text": "A police officer who fails to keep appropriate records referred to in subsections (1), (2) and (3) commits a serious misconduct, which shall attract disciplinary measure."
+      },
+      {
+       "label": "(5)",
+       "text": "The Inspector-General of Police shall give a quarterly report to the Police Service Commission itemising the number and identity of persons who: (a) were detained in all police formations across Nigeria; (b) were charged and prosecuted in the courts in Nigeria and the outcome of their cases; (c) were killed or wounded during police operations across Nigeria; and (d) died in police custody."
+      }
+     ]
+    },
+    {
+     "number": "90",
+     "title": "Missing persons",
+     "part": {
+      "number": "X",
+      "title": "Property Found and Unclaimed, etc."
+     },
+     "pdf_page": 36,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who is aware that a person under his employment or control is missing shall, within 24 hours report to the police: (a) the identity of the missing person; and (b) circumstances in which that person got missing."
+      },
+      {
+       "label": "(2)",
+       "text": "When a report is made to the police under subsection (1) of this section, the duty officer or such other designated staff shall immediately record the name and address of the missing person and the person who made the report."
+      }
+     ]
+    },
+    {
+     "number": "96",
+     "title": "Offences by a police officer",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 37,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer who: (a) begins, raises, abets, countenances, or excites mutiny; (b) causes or joins in any sedition or disturbance of any nature whatsoever; (c) being at an assembly tending to riot, does not use his utmost endeavour to suppress the assembly; (d) coming to the knowledge of any mutiny, or intended mutiny does not without delay give information of the mutiny to his superior officer; (e) strikes or offers any violence to his superior officer, while in the execution of his duty; (f) deserts or aids or abets the desertion of an officer from the Nigeria Police; (g) on enlistment falsely states that he: (i) has not been convicted or imprisoned for a criminal offence, or (ii) was never employed by the Government of the Federation or of a State; (h) fails to come to the aid or to assist any person in need of assistance at the time of distress: (i) shall be subject to appropriate disciplinary proceedings in accordance with the police disciplinary mechanisms, and (ii) if found liable, shall be recommended for dismissal and charged to court for prosecution in accordance with the relevant laws in force."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer shall not, in discharging his duty: (a) discriminate against a person in Nigeria, based on the person’s— (i) place of origin, (ii) gender, (iii) socio-economic status, (iv) ethnic, political or religious affiliation, or (v) any form of disability, and (b) use a language, or act in such a way that suggests a bias towards a particular group."
+      },
+      {
+       "label": "(3)",
+       "text": "A police officer may be proceeded against for desertion without reference to the time during which he may have been absent, and may be found guilty, either of desertion or of absence without leave."
+      },
+      {
+       "label": "(4)",
+       "text": "A police officer shall not be convicted as a deserter or of attempting to desert unless the court is satisfied that there was an intention on the part of the officer either not to return to the Police Force, or to escape some particular important service."
+      }
+     ]
+    },
+    {
+     "number": "97",
+     "title": "Apprehension of deserters",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 38,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "On reasonable suspicion that a person is a deserter, a police officer or any other person may apprehend him and bring him immediately before a court having jurisdiction in the place where he was found, which may deal with the suspected deserter or refer him to a court having jurisdiction in the place in which he has deserted."
+      }
+     ]
+    },
+    {
+     "number": "98",
+     "title": "Assault on police officer",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 38,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person who assaults, obstructs or resists a police officer in the discharge of his duty, or aids or incites any other person to assault, obstruct or resist a police officer or other person aiding or assisting the police officer in the discharge of his duty, commits an offence and is liable on conviction to a fine of ₦500,000 or imprisonment for a term of six months or both."
+      }
+     ]
+    },
+    {
+     "number": "99",
+     "title": "Refusing to aid police officer assaulted",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 38,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where a person is called upon to aid and assist a police officer who is, while in the discharge of his duty, assaulted or resisted or in danger of being assaulted or resisted, and the person refuses or neglects to aid and assist, the person commits an offence and is liable on conviction to a fine of ₦100,000 or imprisonment for a term of three months or both."
+      }
+     ]
+    },
+    {
+     "number": "100",
+     "title": "Drinking of alcohol or use of psychotropic substances and stimulants while on duty",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 38,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "While on duty, a police officer shall not take any intoxicating liquor, psychotropic substances or stimulants, where he does, he shall be punished in accordance with the police disciplinary procedures."
+      },
+      {
+       "label": "(2)",
+       "text": "A person who: (a) knowingly harbours or entertains, or either directly or indirectly, gives any intoxicating liquor, psychotropic substance or stimulant to any police officer while on duty, or permits any such police officer to abide or remain in his house unlawfully; except in cases of extreme urgency, (b) by threats or by offer of money, gift, spirits, liquors, psychotropic substances or stimulants induces or attempts to induce any police officer to commit a breach of his duty as a police officer or to omit any part of such duty, commits an offence and is liable on conviction to a fine of at least N50,000."
+      }
+     ]
+    },
+    {
+     "number": "101",
+     "title": "Impersonation of police officer",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 39,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person not being a police officer who: (a) puts on or assumes either in whole or in part the apparel, name, designation, or description of any police officer or resembling and intended to resemble the apparel, name or designation of any police officer, or (b) In any way pretends to be a police officer for the purpose of obtaining admission into any house or other place, or of doing any act which such person would not by law be entitled to do of his own authority, commits an offence and is liable, on summary conviction to a fine of at least N100,000 or imprisonment for at least one year or both."
+      }
+     ]
+    },
+    {
+     "number": "102",
+     "title": "Obtaining admission into Police Force by fraud",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 39,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who: (a) knowingly uses or attempts to pass off any forged or false certificate, character, letter, or any other document for the purpose of obtaining admission into the Nigeria Police Force; or (b) on applying for enlistment, makes any false answer to any statement put to him by any appropriate authority, commits an offence and, on summary conviction to a fine of N50,000 or imprisonment for three months or both."
+      },
+      {
+       "label": "(2)",
+       "text": "A police officer may arrest without a warrant any person whom he reasonably believes or suspects of having committed an offence under this section."
+      }
+     ]
+    },
+    {
+     "number": "103",
+     "title": "Ordinary course of law not to be interfered with",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 39,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Nothing in this Act is be construed to exempt a police officer from being proceeded against by the ordinary course of law when accused of any offence punishable under any other Act or law."
+      }
+     ]
+    },
+    {
+     "number": "104",
+     "title": "Persons acquitted by the court not to be tried for the same offence under this Act",
+     "part": {
+      "number": "XII",
+      "title": "Offences"
+     },
+     "pdf_page": 39,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who has been acquitted by a court of any offence shall not be tried on the same charge or suffer any punishment under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Where a police officer has been convicted by a court for an offence, he is not liable to be punished for the same offence under this Act, but may have his rank or grade reduced or be dismissed from the Police Force."
+      }
+     ]
+    },
+    {
+     "number": "131",
+     "title": "Establishment of Police Complaints Response Unit",
+     "part": {
+      "number": "XVI",
+      "title": "Police Public Complaints and Discipline"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Inspector-General of Police shall establish a Police Complaints Response Unit (in this Act referred to as “the Unit”) in the Force Headquarters, and each of the Police Commands in all the States of the Federation and the Federal Capital Territory."
+      },
+      {
+       "label": "(2)",
+       "text": "The Unit established under subsection (1) shall be under the Public Relations Section."
+      }
+     ]
+    },
+    {
+     "number": "132",
+     "title": "Composition of the Unit",
+     "part": {
+      "number": "XVI",
+      "title": "Police Public Complaints and Discipline"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Unit shall consist of representatives of the Federal or State Intelligence Bureau, Police Provost Marshal and any other unit of the Police Force as the Inspector-General of Police considers fit."
+      },
+      {
+       "label": "(2)",
+       "text": "The Unit shall be headed by an officer not below the rank of a Chief Superintendent of Police."
+      }
+     ]
+    },
+    {
+     "number": "133",
+     "title": "Functions of the Unit",
+     "part": {
+      "number": "XVI",
+      "title": "Police Public Complaints and Discipline"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Unit shall receive: (a) complaint or information of police officers misconduct from the public; or (b) complaint of police officers misconduct from other police members or authority."
+      },
+      {
+       "label": "(2)",
+       "text": "The Unit may receive: (a) any complaint alleging that the conduct complained of resulted in the death of or serious injury or other gross human rights violations; (b) any complaint showing that a police officer may have committed a criminal offence; or (c) any complaint which shows that a police officer is involved in an act constituting professional misconduct."
+      },
+      {
+       "label": "(3)",
+       "text": "The Unit shall monitor the investigations initiated by the Unit."
+      },
+      {
+       "label": "(4)",
+       "text": "While conducting investigation into any complaint by any member of the public against a police officer, the Nigeria Police Force shall afford the person against whom the complaint has been made opportunity to defend himself."
+      },
+      {
+       "label": "(5)",
+       "text": "Upon the conclusion of an investigation, the appropriate investigative unit shall make available a copy of its findings or investigation report to the Unit within 21 days from the day the complaint was made."
+      }
+     ]
+    },
+    {
+     "number": "134",
+     "title": "Steps to be taken after investigation",
+     "part": {
+      "number": "XVI",
+      "title": "Police Public Complaints and Discipline"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "After investigation, the head of the Unit through the Force Public Relations Officer or Public Relations Officer of a State or the Federal Capital Territory shall forward the report and its recommendations to the Inspector-General or Commissioner of Police a State or the Federal Capital Territory who shall: (a) send a copy of the investigation report and recommendations to the appropriate Police or oversight authority for proper disciplinary action if the investigations reveal that the offence committed is against discipline as specified in this Act and in the Police Regulations made under this Act; and (b) where it is discovered after investigations that the complainant knowingly gave false information against the police officer or should have reasonably known that the information is false, the complainant shall be tried according to relevant laws for the time being in force."
+      }
+     ]
+    },
+    {
+     "number": "135",
+     "title": "Prohibition against gender discrimination",
+     "part": {
+      "number": "XVII",
+      "title": "Miscellaneous Provisions"
+     },
+     "pdf_page": 51,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Police Force or other persons shall not, in the performance of his or its functions under this Act, regulations or standing orders made under to this Act, discriminate against any person on the basis of gender as provided under section 42 of the Constitution of the Federal Republic of Nigeria, 1999."
+      }
+     ]
+    },
+    {
+     "number": "136",
+     "title": "Application of the Act",
+     "part": {
+      "number": "XVII",
+      "title": "Miscellaneous Provisions"
+     },
+     "pdf_page": 51,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "All the provisions of this Act shall extend to all persons who, at the commencement of this Act are serving in the Nigeria Police Force established by the Constitution of the Federal of Nigeria as if such persons had been appointed under this Act."
+      }
+     ]
+    },
+    {
+     "number": "137",
+     "title": "Disobeying of unlawful orders",
+     "part": {
+      "number": "XVII",
+      "title": "Miscellaneous Provisions"
+     },
+     "pdf_page": 51,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A police officer who, on reasonable grounds, believes that an order given to him by a senior officer is unlawful, he: (a) is not bound to comply with the order; and (b) shall immediately make a report in such form as it is provided by the Police Service Commission for that purpose."
+      },
+      {
+       "label": "(2)",
+       "text": "On the receipt of the report referred to in subsection (1), the Police Service Commission shall immediately inquire into the matter and may, where the inquiry reveals that the order was: (a) lawful, take appropriate disciplinary action against the police officer for disobeying a lawful order; and (b) unlawful, take appropriate disciplinary action against the senior police officer for giving an unlawful order."
+      }
+     ]
+    },
+    {
+     "number": "141",
+     "title": "Interpretation",
+     "part": {
+      "number": "XVII",
+      "title": "Miscellaneous Provisions"
+     },
+     "pdf_page": 52,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act:"
+      },
+      {
+       "label": "",
+       "text": "“Commissioner” means a Commissioner of Police, a Deputy Commissioner of Police or an Assistant Commissioner of Police;"
+      },
+      {
+       "label": "",
+       "text": "“Constable” means any police officer below the rank of Corporal;"
+      },
+      {
+       "label": "",
+       "text": "“Constitution” means the Constitution of the Federal Republic of Nigeria, 1999 (as altered);"
+      },
+      {
+       "label": "",
+       "text": "“court” means any court established by any law in force in Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“Criminal Justice Monitoring Committee” refers to the Administration of Criminal Justice Monitoring Committee set up under section 469 of the Administration of Criminal Justice Act to ensure effective and efficient application of the Act, speedy dispensation of criminal matters and for related matters;"
+      },
+      {
+       "label": "",
+       "text": "“functions” includes duties;"
+      },
+      {
+       "label": "",
+       "text": "“Inspector” includes a Chief Inspector and an Inspector of Police;"
+      },
+      {
+       "label": "",
+       "text": "“Minister” means the Minister charged with responsibility over police matters;"
+      },
+      {
+       "label": "",
+       "text": "“Ministry” shall be construed accordingly;"
+      },
+      {
+       "label": "",
+       "text": "“Non-Commissioned Officer” means a Police Sergeant-Major, a Police Sergeant or a Police Corporal as the case may be;"
+      },
+      {
+       "label": "",
+       "text": "“Police” means the Police Force;"
+      },
+      {
+       "label": "",
+       "text": "“Police Force” means the Police Force established under section 3 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“police officer” means a member of the Nigerian Police;"
+      },
+      {
+       "label": "",
+       "text": "“prosecuting officer” means any person appointed by the Attorney-General of the Federation or of the States to prosecute crimes on their behalf and for the Nigeria Police;"
+      },
+      {
+       "label": "",
+       "text": "“senior police officer” means any police officer above the rank of a Cadet Assistant Superintendent of Police; and"
+      },
+      {
+       "label": "",
+       "text": "“Superintendent of Police, includes a Chief Superintendent of Police, Superintendent of Police, a Deputy Superintendent of Police, and an Assistant Superintendent of Police."
+      }
+     ]
+    },
+    {
+     "number": "142",
+     "title": "Citation",
+     "part": {
+      "number": "XVII",
+      "title": "Miscellaneous Provisions"
+     },
+     "pdf_page": 53,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act may be cited as the Nigeria Police Act, 2020."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torture",
+   "short": "Anti-Torture Act",
+   "name": "Anti-Torture Act, 2017",
+   "shelf": "Anti-Torture Act",
+   "source": {
+    "edition": "The copy of the Act certified by the Clerk to the National Assembly, November 2017",
+    "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+    "url": "https://placng.org/i/wp-content/uploads/2019/12/Anti-Torture-Act-2017.pdf"
+   },
+   "holds": "The whole Act, 14 sections. The scan cuts off the section numbers, so they follow the order of the sections, which matches the published Act. Some writers use the Bill's numbers, which are one lower from section 5 on.",
+   "open": "",
+   "topic": "torture",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Duty of Government",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 3,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Government shall— (a) ensure that the rights of all persons, including suspects, detainees and prisoners are respected at all times and that no person placed under investigation or held in custody of any person in authority shall be subjected to physical harm, force, violence, threat or intimidation or any act that impairs his free will; and (b) fully adhere to the principles and standards on the absolute condemnation and prohibition of torture set by the Constitution of the Federal Republic of Nigeria and various international instruments to which Nigeria is a State party."
+      }
+     ]
+    },
+    {
+     "number": "2",
+     "title": "Acts of torture",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 3,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Torture is deemed committed when an act by which pain or suffering, whether physical or mental, is intentionally inflicted on a person to— (a) obtain information or a confession from him or a third person; (b) punish him for an act he or a third person has committed or is suspected of having committed; or (c) intimidate or coerce him or a third person for any reason based on discrimination of any kind, when such pain or suffering is inflicted by or at the instigation of or with the consent or acquiescence of a public official or other person acting in an official capacity provided that it does not include pain or suffering in compliance with lawful sanctions."
+      },
+      {
+       "label": "(2)",
+       "text": "For the purpose of this Act, torture includes— (a) physical torture, which refers to such cruel, inhuman or degrading treatment which causes pain, exhaustion, disability or dysfunction of one or more parts of the body, such as— (i) systematic beatings, head-bangings, punching, kicking, striking with rifle butts and jumping on the stomach, (ii) food deprivation or forcible feeding with spoiled food, animal or human excreta or other food not normally eaten, (iii) electric shocks, (iv) cigarette burning, burning by electrically heated rods, hot oil, acid, by the rubbing of pepper or other chemical substances on mucous membranes, or acids or spices directly on the wounds, (v) the submersion of the head in water or water polluted with excrement, urine, vomit or blood, (vi) being tied or forced to assume fixed and stressful bodily positions, (vii) rape and sexual abuse, including the insertion of foreign bodies into the sex organs or rectum or electrical torture of the genitals, (viii) other forms of sexual abuse, (ix) mutilation, such as amputation of the essential parts of the body such as the genitalia, ears or tongue and any other part of the body, (x) dental torture or the forced extraction of the teeth, (xi) harmful exposure to the elements such as sunlight and extreme cold, (xii) the use of plastic bags and other materials placed over the head to the point of asphyxiation, (xiii) the use of psychoactive drugs to change the perception, memory, alertness or will of a person, such as administration of drugs to induce confession or reduce mental competency, or the use of drugs to induce pain or certain symptoms of disease, or (xiv) other forms of aggravated and deliberate cruel, inhuman or degrading physical or pharmacological treatment or punishment; and (b) mental or psychological torture, which is understood as referring to such cruel, inhuman or degrading treatment calculated to affect or confuse the mind or undermine a person’s dignity and morale, such as— (i) blindfolding, (ii) threatening a person or such persons related or known to him with bodily harm, execution or other wrongful acts, (iii) confinement in solitary cells put up in public places, (iv) confinement in solitary cells against their will or without prejudice to their security, (v) prolonged interrogation to deny normal length of sleep or rest, (vi) causing unscheduled transfer of a person from one place to another, creating the belief that he shall be summarily executed, (vii) maltreating a member of the person’s family, (viii) causing the torture sessions to be witnessed by the person’s family, relatives or any third party, (ix) inducing generalised fear among certain sections of the population, (x) denial of sleep or rest, (xi) inflicting shame by stripping a person naked, parading him in a public place, shaving his head or putting marks on his body against his will, or (xii) confinement in jails and prisons under intolerable and inhuman conditions or degrading mental treatment or punishment."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "No justification for torture",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No exceptional circumstances whatsoever, whether a state of war or a threat of war, internal political instability or any other public emergency, may be invoked as a justification for torture."
+      },
+      {
+       "label": "(2)",
+       "text": "Secret detention places, solitary confinement, incommunicado or other similar forms of detention, where torture may be carried on are prohibited."
+      }
+     ]
+    },
+    {
+     "number": "4",
+     "title": "Non-admissibility of evidence obtained as a result of torture",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Any confession, admission or statement obtained as a result of torture shall not be invoked as evidence in a proceeding, except against a person accused of torture as evidence that the confession, admission or statement was made."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Right to complain",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who has suffered or alleges that he has been subjected to torture shall have the right to complain to and to have his case promptly and impartially examined by a competent authority."
+      },
+      {
+       "label": "(2)",
+       "text": "The competent authority under subsection (1) shall take steps to ensure that the complainant is protected against all ill-treatment or intimidation as a consequence of his complaint or any given evidence."
+      }
+     ]
+    },
+    {
+     "number": "6",
+     "title": "Assistance in filing complaint",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A person who has suffered torture and other cruel, inhuman and degrading treatment or punishment, or any interested party on his behalf, may seek legal assistance in the proper handling and filing of the complaint from the Human Rights Commission, and non-governmental organisations and private persons."
+      }
+     ]
+    },
+    {
+     "number": "7",
+     "title": "Right to examination",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person arrested, detained or under custodial investigation shall have the right to be informed of his right to demand a physical and psychological examination by an independent and competent doctor of his own choice after interrogation, which shall be conducted outside the influence of the police or security forces."
+      },
+      {
+       "label": "(2)",
+       "text": "The medical report shall include in detail the history and the findings of the physical and psychological examination and shall be attached to the custodial investigation report; otherwise, such investigation report is deemed void."
+      },
+      {
+       "label": "(3)",
+       "text": "The medical reports shall, among others, include the— (a) name, age and address of the patient; (b) name and address of the next of kin of the patient; (c) name and address of the person who brought the patient for physical and psychological examination; (d) nature and probable cause of the patient’s injuries and trauma; (e) approximate time and date when the injury or trauma was sustained; (f) place where the injury or trauma was sustained; (g) time, date and nature of treatment necessary; and (h) diagnosis, the prognosis or disposition of the patient."
+      },
+      {
+       "label": "(4)",
+       "text": "A person who does not wish to exercise the rights under this section may knowingly and voluntarily waive such rights in writing."
+      }
+     ]
+    },
+    {
+     "number": "8",
+     "title": "Liability",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who actually participates in the infliction of torture or who is present during the commission of the act is liable as the principal."
+      },
+      {
+       "label": "(2)",
+       "text": "A superior military, police or law enforcement officer or senior government official who issues an order to a lower ranking personnel to torture a victim for whatever purpose is equally liable as the principal."
+      },
+      {
+       "label": "(3)",
+       "text": "An order from a superior officer or from a superior in the office or public authority shall not be invoked as a justification for torture."
+      },
+      {
+       "label": "(4)",
+       "text": "The immediate commanding officer of the unit concerned of the security or law enforcement agencies is held liable as an accessory to the crime for any act or omission or negligence on his part that may have led to the commission of torture by his subordinates."
+      }
+     ]
+    },
+    {
+     "number": "9",
+     "title": "Penalties",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who contravenes section 2 of this Act commits an offence and is liable on conviction to imprisonment for a term not exceeding 25 years."
+      },
+      {
+       "label": "(2)",
+       "text": "Torture resulting in the loss of life of a person is considered as murder and shall be tried and punished under the relevant laws."
+      },
+      {
+       "label": "(3)",
+       "text": "The penalties specified under this section shall be without prejudice to the prosecution of other crimes and other legal remedies available to the victim under other existing laws, including the right to claim for compensation."
+      }
+     ]
+    },
+    {
+     "number": "10",
+     "title": "Regulatory agency",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Attorney-General of the Federation and other law enforcement and investigative agencies shall ensure that the function of overseeing the implementation of this Act shall be specifically assigned to a particular office or unit of the agency concerned."
+      }
+     ]
+    },
+    {
+     "number": "11",
+     "title": "Education campaign",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Attorney-General of the Federation and other concerned parties shall ensure that education and information regarding the prohibition against torture is fully included in the training of law enforcement personnel, civil or military, medical personnel, public officials and other persons who may be involved in the custody, interrogation or treatment of any individual subjected to any form of arrest, detention or imprisonment."
+      }
+     ]
+    },
+    {
+     "number": "12",
+     "title": "Rules and regulations",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Attorney-General of the Federation shall, with the approval of the President, make rules and regulations for the effective implementation of this Act."
+      }
+     ]
+    },
+    {
+     "number": "13",
+     "title": "Repeal",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "All laws, rules and regulations that are contrary to, or inconsistent with the provisions of this Act are repealed or modified accordingly."
+      }
+     ]
+    },
+    {
+     "number": "14",
+     "title": "Citation",
+     "part": {
+      "number": "",
+      "title": ""
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act may be cited as the Anti-Torture Act, 2017."
       }
      ]
     }
