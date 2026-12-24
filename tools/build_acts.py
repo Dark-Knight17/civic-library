@@ -93,7 +93,7 @@ ACTS = [{
     },
     "holds": "The whole Act, 48 sections, on violence at home and in public: rape, battery, threats, stalking, harmful traditional practices, protection orders and victims' rights. The Schedule, with the court forms, is not here.",
     "scope": {
-        "text": "This Act applies only in the Federal Capital Territory, Abuja. Nearly every state has passed its own version or a similar law, so check your state's law. In May 2026 Kano was reported as the only state without one.",
+        "text": "This Act applies only in the Federal Capital Territory, Abuja. Nearly every state has passed its own version or a similar law, and this library has the Lagos one. In May 2026 Kano was reported as the only state without one.",
         "link": "Read where it applies",
         "section": "47",
     },
@@ -101,7 +101,34 @@ ACTS = [{
     "sections": 48,
     "open": "I",
     "topic": "violence",
+    "state": "Abuja",
     "next": "To ask a court for protection, see VAPP Act Section 28. For the help a victim is owed, see VAPP Act Section 38.",
+}, {
+    "id": "lagos",
+    "short": "Lagos Domestic Violence Law",
+    "name": "Protection Against Domestic Violence Law of Lagos State, 2007",
+    "shelf": "Lagos Domestic Violence Law",
+    "file": "lagos-domestic-violence-law-2007.txt",
+    "source": {
+        "edition": "Law No. 15 of 2007, in the Lagos State of Nigeria Official Gazette Extraordinary No. 53, Vol. 40, 30 July 2007",
+        "publisher": "Lagos State Ministry of Justice",
+        "url": "https://lagosstatemoj.org/wp-content/uploads/2020/12/PROTECTION-AGAINST-DOMESTIC-VIOLENCE-LAW-2007.pdf",
+    },
+    "holds": "The whole Law, 19 sections. The Ministry's file is damaged, with some words and numbers garbled, so those were settled with a second copy, typed by the Women's Learning Partnership.",
+    "scope": {
+        "text": "This is a Lagos State law. It protects people in a domestic relationship: spouses and partners, now or before, relatives, and people who share a home, including domestic staff.",
+        "link": "Read who counts",
+        "section": "18",
+        "term": "Domestic relationship",
+    },
+    "state": "Lagos",
+    # Its paragraph (b) ends with "or", before the last one.
+    "unended": ["15"],
+    "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
+    "sections": 19,
+    "open": "",
+    "topic": "home",
+    "next": "To ask a court for a protection order in Lagos, see Lagos Domestic Violence Law Section 2. Someone else can apply for you: Section 2(3).",
 }, {
     "id": "labour",
     "short": "Labour Act",
@@ -219,7 +246,7 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
-        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic", "next") if k in act}, "sections": sections})
+        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic", "next", "state") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

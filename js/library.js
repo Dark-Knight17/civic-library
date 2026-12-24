@@ -758,7 +758,7 @@ export class Library {
    * :return: The Library and the Acts, each with search().
    */
   booksFor(query) {
-    const about = this.acts.filter((a) => a.covers(query));
+    const about = Act.forPlace(this.acts.filter((a) => a.covers(query)), query);
     return [...about.filter((a) => a.leads), this, ...about.filter((a) => !a.leads)];
   }
 
@@ -767,10 +767,11 @@ export class Library {
    *
    * :param query: The question or keywords.
    * :param limit: How many results to return from each.
+   * :param state: The state the question is from, when known.
    * :return: {ok, laws}, each law with its results, or {ok: false, reason}.
    */
-  searchActs(query, limit = 5) {
-    const about = this.acts.filter((a) => a.covers(query));
+  searchActs(query, limit = 5, state = "") {
+    const about = Act.forPlace(this.acts.filter((a) => a.covers(query)), `${state} ${query}`);
     const laws = (about.length ? about : this.acts).map((a) => a.search(query, limit));
     return laws.every((l) => l.ok) ? { ok: true, laws: laws.map(({ ok, query: _, ...law }) => law) } : laws.find((l) => !l.ok);
   }
@@ -805,7 +806,7 @@ export class Library {
       source_copy: this.source.copy_url,
       does_not_hold: [
         "Other Acts of the National Assembly, such as the Electoral Act or the Evidence Act",
-        "State laws and bye-laws, such as a state's own criminal procedure law",
+        "State laws and bye-laws, such as a state's own criminal procedure law, apart from the Lagos law on domestic violence",
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
       ],

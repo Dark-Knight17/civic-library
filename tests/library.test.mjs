@@ -293,6 +293,7 @@ test("a citation links to the law it names", () => {
     assert.deepEqual(link(`${act.short} Section 2`), [`#${act.id}-2`]);
   }
   assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
+  assert.deepEqual(link("Lagos Domestic Violence Law Section 2(1) and Section 15 of the Lagos State Protection Against Domestic Violence Law"), ["#lagos-2-1", "#lagos-15"]);
   assert.deepEqual(link("VAPP Act Section 19(1) and Section 28 of the Violence Against Persons (Prohibition) Act"), ["#vapp-19-1", "#vapp-28"]);
   assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
   assert.equal(CitationLinks.unescaped('Section 21: \\"No person\\" and \\\\"valid\\\\"'), 'Section 21: "No person" and "valid"');
@@ -391,13 +392,35 @@ test("the Violence Against Persons Act is whole, says where it applies, and says
   const search = (q) => library.searchActs(q).laws;
   const first = (q) => search(q).find((l) => l.law.startsWith("Violence")).results.map((r) => r.section);
   assert.match(search("my husband beats me")[0].urgent, /call 112/);
-  assert.deepEqual(search("my husband beats me").map((l) => l.law), [vapp.name]);
+  assert.deepEqual(search("my husband beats me in Abuja").map((l) => l.law), [vapp.name]);
   assert.equal(first("my husband beats me")[0], "19");
   assert.equal(first("my husband threw me out of the house")[0], "9");
   assert.equal(first("how do I get a protection order")[0], "28");
   assert.equal(first("does the VAPP act apply in Lagos")[0], "47");
   assert.ok(first("my ex keeps following me and calling me").includes("17"));
   assert.ok(library.booksFor("police beat my husband").some((b) => b.id === "police"));
+});
+
+test("the Lagos law is whole, and answers for Lagos only", () => {
+  const lagos = library.act("Lagos Domestic Violence Law");
+  assert.deepEqual(lagos.sections.map((s) => s.number), Array.from({ length: 19 }, (_, i) => String(i + 1)));
+  assert.match(lagos.section("2").text, /within 72 hours submit the application/);
+  assert.match(lagos.section("5").text, /may not be less than 8 days after service/);
+  assert.match(lagos.section("15").text, /a fine of N100,000 or imprisonment for a period not exceeding five years/);
+  assert.match(library.getActSection("Protection Against Domestic Violence Law of Lagos State", "18").definition, /house maids, domestic servants or staff/);
+  const laws = (q, state = "") => library.searchActs(q, 5, state).laws.map((l) => l.law.split(" ")[0]);
+  const q = "my husband beats me";
+  assert.deepEqual(laws(q, "Lagos"), ["Protection"]);
+  assert.deepEqual(laws(`${q}, I live in Ikeja`), ["Protection"]);
+  assert.deepEqual(laws(q, "Abuja"), ["Violence"]);
+  assert.deepEqual(laws(q, "Kano"), ["Violence"]);
+  assert.deepEqual(laws(q), ["Violence", "Protection"]);
+  assert.deepEqual(laws("I was sacked in Lagos without notice"), ["Labour"]);
+  const first = (words) => library.searchActs(words, 5, "Lagos").laws.find((l) => l.law.startsWith("Protection")).results.map((r) => r.section);
+  assert.ok(first(q).some((n) => ["1", "18"].includes(n)));
+  assert.ok(first("how do I get a protection order").includes("2"));
+  assert.ok(first("he broke the protection order").includes("15"));
+  assert.ok(first("which court for domestic violence").includes("12"));
 });
 
 test("each Act's next step names sections it has", () => {

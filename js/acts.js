@@ -23,16 +23,25 @@ export class Act {
     goods: /\b(?:consumers?|customers?|refunds?|refunded|return(?:ed|ing)? (?:it|the|my|goods|item)|fake|faulty|defective|damaged (?:goods|product|item)|expired|receipts?|warrant(?:y|ies)|guarantees?|overcharg\w*|sold me|(?:i|we) (?:bought|ordered|paid for)|shops?|shopkeepers?|sellers?|supermarkets?|vendors?|products?|goods|advert\w*|price tags?|displayed price|hidden charges?|bad service|deliver(?:y|ed))\b/i,
     police: /\b(?:police\w*|polis|officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody(?!.*(?:divorce|child))|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
     children: /^(?!.*citizen).*(?:\b(?:child(?:ren|hood)?|kids?|minors?|juveniles?|under-?age|teen\w*|toddlers?|my (?:son|daughter|baby)|schools?|pupils?|custody (?:after|of)|divorc\w*|hawk(?:ing|ers?)|betroth\w*|immuni[sz]\w*|guardians?|borstal)\b|\b(?:[1-9]|1[0-7])[- ]?years?[- ]olds?\b)/i,
-    violence: /\b(?:domestic (?:violence|abuse)|violen(?:ce|t)|vapp|rap(?:e|ed|ist|ing)|defil\w*|assault\w*|molest\w*|(?:sexual|sexually) \w+|sex for (?:grades|marks)|harass\w*|stalk\w*|threat\w*|intimidat\w*|blackmail\w*|acid|batter(?:ed|y|ing|s)?|(?:husband|wife|spouse|boyfriend|girlfriend|partner|in-?laws?) (?:\w+ ){0,3}(?:beats?|beating|slaps?|slapped|hits?|kicks?|abus\w+|threw|throws?|lock\w*|abandon\w*|refuses?)|(?:beaten|beats?|slapped|hit|abused|thrown out|chased out) (?:\w+ ){0,3}(?:husband|wife|spouse|boyfriend|girlfriend|partner)|protection orders?|restraining orders?|circumcis\w*|genital|fgm|widow\w*|harmful tradition\w*|abandon\w* (?:\w+ ){0,3}(?:family|wife|husband|children)|incest|indecent|drugged|spiked|my ex|(?:keeps?|kept) (?:following|calling))\b/i,
+    violence: /^(?!.*landlord).*\b(?:threw me out|throws? me out|locked me out|(?:maid|house ?help|house ?girl|house ?boy) (?:\w+ ){0,3}(?:beaten|beat|slapped|abused|burnt|starved)|(?:beats?|beating|slaps?|burnt|starves?) (?:\w+ ){0,3}(?:maid|house ?help|house ?girl|house ?boy)|domestic (?:violence|abuse)|violen(?:ce|t)|vapp|rap(?:e|ed|ist|ing)|defil\w*|assault\w*|molest\w*|(?:sexual|sexually) \w+|sex for (?:grades|marks)|harass\w*|stalk\w*|threat\w*|intimidat\w*|blackmail\w*|acid|batter(?:ed|y|ing|s)?|(?:husband|wife|spouse|boyfriend|girlfriend|partner|in-?laws?) (?:\w+ ){0,3}(?:beats?|beating|slaps?|slapped|hits?|kicks?|abus\w+|threw|throws?|lock\w*|abandon\w*|refuses?)|(?:beaten|beats?|slapped|hit|abused|thrown out|chased out) (?:\w+ ){0,3}(?:husband|wife|spouse|boyfriend|girlfriend|partner)|protection orders?|restraining orders?|circumcis\w*|genital|fgm|widow\w*|harmful tradition\w*|abandon\w* (?:\w+ ){0,3}(?:family|wife|husband|children)|incest|indecent|drugged|spiked|my ex|(?:keeps?|kept) (?:following|calling))\b/i,
     records: /\b(?:freedom of information|foia?|official secrets?|classified|whistle ?blow\w*|transparency|public (?:records?|information|documents?|funds?)|access (?:to )?(?:information|records)|(?:request|ask|apply|application|want)\w* (?:\w+ ){0,3}(?:information|records?|documents?)|(?:information|records?|documents?) (?:from|held by) (?:\w+ ){0,3}(?:government|ministry|agency|council|office|institution)|(?:government|ministry|council|agency|state|public|project) (?:records?|documents?|contracts?|spending|information|expenditure)|how (?:much )?(?:\w+ ){1,5}(?:spent|spends?)|refuse\w* (?:\w+ ){0,3}(?:information|records?|documents?))\b/i,
     data: /\b(?:personal (?:data|information|details)|data (?:protection|privacy|breach\w*|subjects?|controllers?)|my (?:personal )?(?:data|bvn|nin|photos?|pictures?|phone number|number|contacts|details|information|medical records?)|bvn|privacy|leak(?:ed|ing|s)?|hacked|loan apps?|spam|unsubscribe|(?:promotional|marketing|unwanted) (?:messages?|texts?|sms|calls?|emails?)|track(?:ing|s|ed)? (?:me|my)|cookies|ndpc|facial recognition)\b/i,
     torture: /\b(?:tortur\w*|beat(?:en|ing)?|slapp?\w*|brutal\w*|confess\w*|electric shock\w*|blindfold\w*|solitary|strip(?:ped)? naked|degrading|inhuman\w*|maltreat\w*|ill-treat\w*|sars)\b/i,
   };
 
   /**
+   * Places that show which state a question is from, for the laws that apply in one state only.
+   */
+  static PLACES = {
+    Lagos: /\b(?:lagos|ikeja|lekki|surulere|ikorodu|badagry|epe|yaba|ajah|mushin|alimosho|agege|oshodi|isolo|festac|ojota|ikoyi|victoria island|eti-?osa|kosofe|somolu|shomolu)\b/i,
+    Abuja: /\b(?:abuja|fct|federal capital territory|gwagwalada|kubwa|nyanya|wuse|garki|bwari|kuje|abaji|kwali)\b/i,
+    other: /\b(?:abia|adamawa|akwa ibom|anambra|bauchi|bayelsa|benue|borno|cross river|delta|ebonyi|edo|ekiti|enugu|gombe|imo|jigawa|kaduna|kano|katsina|kebbi|kogi|kwara|nasarawa|niger state|ogun|ondo|osun|oyo|ibadan|plateau|jos|rivers|port harcourt|sokoto|taraba|yobe|zamfara)\b/i,
+  };
+
+  /**
    * Violence at home, which is not about the police or torture unless officers come into it.
    */
-  static HOME = /\b(?:husband|wife|spouse|boyfriend|girlfriend|fianc[eé]e?|partner|in-?laws?|domestic|marriage)\b/i;
+  static HOME = /\b(?:husband|wife|spouse|boyfriend|girlfriend|fianc[eé]e?|partner|in-?laws?|domestic|marriage|maid|house ?help|house ?girl|house ?boy|madam)\b/i;
   static OFFICERS = /\b(?:police\w*|officers?|sars|arrest\w*|detain\w*|detention|custody|cell|bail|soldiers?|army)\b/i;
 
   /**
@@ -72,6 +81,16 @@ export class Act {
       home: ["home", "evicts"], house: ["home", "evicts"], evict: ["evicts"], throw: ["evicts"], thrown: ["evicts"], threw: ["evicts"], chase: ["evicts"], chas: ["evicts"], lock: ["liberty", "evicts"], out: [], money: ["financial", "economic"], feed: ["sustenance", "abandons"], abandon: ["abandons", "sustenance"], family: ["family", "friends"], friend: ["family", "friends"],
       circumcision: ["circumcision", "mutilation"], circumcise: ["circumcision", "mutilation"], fgm: ["circumcision", "mutilation"], genital: ["genital", "mutilation"], widow: ["widow", "widowhood"], widowhood: ["widow", "widowhood"], tradition: ["traditional"], shave: ["widow"], inheritance: ["inheritance"], phone: ["damage", "property"], destroy: ["damage", "property"],
       protect: ["protection", "application"], protection: ["protection", "application"], order: ["order"], restrain: ["protection", "application"], court: ["court"], police: ["police"], report: ["police", "complaint"], complain: ["police", "complaint"], help: ["rights", "assistance"], right: ["rights"], hospital: ["medical", "assistance"], shelter: ["shelter", "assistance"], compensation: ["compensation"], election: ["political"], punishment: ["imprisonment"], jail: ["imprisonment"], state: ["applies", "territory"], lago: ["applies", "territory"], apply: ["applies", "territory"],
+    },
+    home: {
+      person: [], people: [], law: [], my: [], lago: [], man: [], woman: [], state: [], victim: ["complainant"],
+      husband: ["domestic", "violence"], wife: ["domestic", "violence"], partner: ["domestic", "relationship"], boyfriend: ["dating", "relationship"], girlfriend: ["dating", "relationship"], marriage: ["married"],
+      beat: ["violence", "physical"], beats: ["violence", "physical"], beaten: ["violence", "physical"], hit: ["violence", "physical"], slap: ["violence", "physical"], slapp: ["violence", "physical"], kick: ["violence", "physical"], abuse: ["abuse", "violence"], rape: ["rape", "violence"], rap: ["rape", "violence"],
+      domestic: [], violence: [], order: [], protection: ["protection", "apply"], protect: ["protection", "apply"], restrain: ["protection", "apply"], apply: ["apply", "application"], get: ["apply"], friend: ["behalf", "consent"], neighbour: ["behalf", "consent"], sister: ["behalf", "consent"], behalf: ["behalf"],
+      police: ["police", "arrest"], arrest: ["arrest", "warrant"], report: ["police", "assistance"], refuse: ["refuse", "prosecution"], ignore: ["refuse", "prosecution"], help: ["assistance", "shelter"], hospital: ["medical", "shelter"], shelter: ["shelter"],
+      home: ["residence", "entering"], house: ["residence", "entering"], throw: ["residence", "preventing"], thrown: ["residence", "preventing"], threw: ["residence", "preventing"], lock: ["residence", "preventing"], rent: ["rent"], money: ["economic", "monetary"], child: ["child", "custody"], children: ["child", "custody"], custody: ["custody", "child"],
+      follow: ["stalking", "following"], stalk: ["stalking", "following"], keep: ["repeatedly"], calling: ["telephone", "calls"], call: ["telephone", "calls"], insult: ["insults", "emotional"], threat: ["threat", "intimidation"], threaten: ["threat", "intimidation"], acid: ["acid"], maid: ["maids", "servants"], gun: ["arm", "weapon"], knife: ["weapon", "dangerous"], weapon: ["weapon", "dangerous"],
+      court: ["jurisdiction"], long: ["hours", "days"], punishment: ["offence", "imprisonment"], jail: ["offence", "imprisonment"], disobey: ["contravenes", "offence"], disobeys: ["contravenes", "offence"], broke: ["contravenes", "offence"], broken: ["contravenes", "offence"], break: ["contravenes", "offence"], breaks: ["contravenes", "offence"], address: ["address"], secret: ["address", "identity"],
     },
     records: {
       government: [], public: [], institution: [], information: [], record: ["records"], document: ["records"], request: ["application", "applied"], want: ["interest", "demonstrate"], need: ["interest", "demonstrate"], ask: ["request", "application"], apply: ["application"], get: ["access"], see: ["access"], act: [], freedom: [], foi: [], foia: [], right: ["right"],
@@ -123,7 +142,7 @@ export class Act {
    * :param data: One entry of data/acts.json.
    */
   constructor(data) {
-    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, scope: data.scope, urgent: data.urgent, next: data.next, open: data.open, topic: data.topic });
+    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, scope: data.scope, urgent: data.urgent, next: data.next, state: data.state, open: data.open, topic: data.topic });
     this.sections = data.sections.map((s) => ({
       ...s, chapter: s.part, part: null, subheading: null, alterations: [],
       text: s.subsections.map((p) => `${p.label} ${p.text}`.trim()).join(" "),
@@ -145,11 +164,39 @@ export class Act {
   }
 
   /**
+   * The state a question is from.
+   *
+   * :param query: The question.
+   * :return: "Lagos", "Abuja", "other", or "" when it names none.
+   */
+  static placeOf(query) {
+    return Object.keys(Act.PLACES).find((place) => Act.PLACES[place].test(query)) || "";
+  }
+
+  /**
+   * Pick and order the Acts that a question's place calls for. A law of one state comes first for
+   * that state, and is left out for the others. The Act for Abuja stays for
+   * the rest, as the model for most states' own, and a law that the question names always stays.
+   *
+   * :param acts: The Acts on the question's subject.
+   * :param query: The question.
+   * :return: The Acts, in order.
+   */
+  static forPlace(acts, query) {
+    const place = Act.placeOf(query);
+    if (!place) {
+      return acts;
+    }
+    const local = acts.filter((a) => a.state === place);
+    return [...local, ...acts.filter((a) => !local.includes(a) && (!a.state || (a.state === "Abuja" && !local.length) || query.toLowerCase().includes(a.short.toLowerCase())))];
+  }
+
+  /**
    * Whether the Act answers a question before the Constitution does, as on things bought,
    * jobs, children, violence, public records and personal data. The Constitution comes first on the police, where its own rights are the main rule.
    */
   get leads() {
-    return ["goods", "work", "children", "violence", "records", "data"].includes(this.topic);
+    return ["goods", "work", "children", "violence", "home", "records", "data"].includes(this.topic);
   }
 
   /**
@@ -276,9 +323,12 @@ export class Act {
       out.who_it_covers = this.scope.text + (this.scope.section ? ` See ${this.cite(`Section ${this.scope.section}`)}.` : "");
       if (this.scope.term && result.section === this.scope.section) {
         // The section is too long to give whole, and this is the definition that matters.
-        out.definition = this.section(result.section).subsections.find((p) => p.text.startsWith(`“${this.scope.term}”`)).text;
+        out.definition = this.section(result.section).subsections.find((p) => p.text.includes(`“${this.scope.term}” `)).text;
       }
     }
     return out;
   }
 }
+
+// A state law on violence at home answers the same questions as the Act for Abuja.
+Act.TOPICS.home = Act.TOPICS.violence;
