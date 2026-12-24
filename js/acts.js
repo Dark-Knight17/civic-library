@@ -4,6 +4,11 @@
 import { Library } from "./library.js";
 
 /**
+ * The note on children's work.
+ */
+const CHILDREN = "The Child's Rights Act, 2003, which this library does not hold, is stricter on children's work, and most states have passed their own version of it. Do not read this section as permission for a child to work.";
+
+/**
  * One Act: the same search and reading as the Constitution's, over the Act's own sections.
  */
 export class Act {
@@ -49,6 +54,17 @@ export class Act {
       complain: ["complain", "complaint"], report: ["complain", "complaint"], doctor: ["doctor", "examination"], hospital: ["doctor", "examination", "medical"], lawyer: ["assistance"], help: ["assistance"],
       punishment: ["penalties", "imprisonment"], jail: ["penalties", "imprisonment"], prison: ["imprisonment"], sue: ["compensation", "remedies"], money: ["compensation"], order: ["order"], torture: ["torture"],
     },
+  };
+
+  /**
+   * Notes to give with certain sections, by the Act's topic, when a stricter law that the library
+   * does not hold covers the same thing. Each has the first and last section it goes with.
+   */
+  static NOTES = {
+    work: [
+      { sections: [49, 53], text: CHILDREN },
+      { sections: [59, 65], text: CHILDREN },
+    ],
   };
 
   /**
@@ -187,6 +203,10 @@ export class Act {
     }
     if (out.limits) {
       out.limits = out.limits.map((l) => ({ ...l, cite: this.cite(l.cite) }));
+    }
+    const note = (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +result.section >= from && +result.section <= to);
+    if (note) {
+      out.note = note.text;
     }
     if (scope && this.scope) {
       out.who_it_covers = `${this.scope.text} See ${this.cite(`Section ${this.scope.section}`)}.`;

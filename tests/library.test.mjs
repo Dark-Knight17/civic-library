@@ -317,6 +317,8 @@ test("the Labour Act keeps its words, and says who it covers", () => {
   assert.match(labour.section("91").text, /persons exercising administrative, executive, technical or professional functions/);
   assert.match(library.getActSection("Labour Act", "11", "2").who_it_covers, /manual or clerical work/);
   assert.match(library.searchActs("I was sacked without notice").laws[0].who_it_covers, /manual or clerical work/);
+  assert.match(library.getActSection("Labour Act", "59").note, /Child's Rights Act/);
+  assert.equal(library.getActSection("Labour Act", "11").note, undefined);
   const first = (q) => library.searchActs(q).laws[0].results.map((r) => r.section);
   assert.equal(first("I was sacked without notice")[0], "11");
   assert.ok(first("my boss has not paid my salary for three months").includes("15"));
