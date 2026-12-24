@@ -217,7 +217,7 @@ export class App {
         item.append(a);
         parts.get(s.chapter.number).append(item);
       }
-      box.append(title, note, nav);
+      box.append(title, note, ...App.scopeNote(act), nav);
       this.contents.append(box);
     }
   }
@@ -796,6 +796,22 @@ export class App {
   }
 
   /**
+   * A note on who an Act covers, when that is not everyone, with a link to its definition.
+   *
+   * :param act: The Act.
+   * :param number: The open section, or "" for the contents.
+   * :return: The note, or none.
+   */
+  static scopeNote(act, number = "") {
+    if (!act.scope || number === act.scope.section) {
+      return [];
+    }
+    const note = Object.assign(document.createElement("p"), { className: "scope", textContent: `${act.scope.text} ` });
+    note.append(Object.assign(document.createElement("a"), { href: act.link(act.scope.section), textContent: "Read who counts" }));
+    return [note];
+  }
+
+  /**
    * Show one section of an Act in the reader.
    *
    * :param act: The Act.
@@ -811,7 +827,7 @@ export class App {
     this.act = act;
     const where = Object.assign(document.createElement("p"), { className: "where", textContent: [act.name, Act.partName(section)].filter(Boolean).join(", ") });
     const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
-    this.reader.replaceChildren(where, h, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
+    this.reader.replaceChildren(where, h, ...App.scopeNote(act, number), this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
     this.appendHistory([], act.pageUrl(section));
     this.reader.querySelector(".sources a").textContent = "See this page in the official copy";
     const target = subsection && document.getElementById(`${act.id}-${section.number}-${subsection}`);

@@ -102,12 +102,14 @@ button:hover { background: var(--action-dark); }
 .page:focus-visible { outline-offset: -4px; }
 
 .law-name { white-space: pre; }
+.scope { margin: 12px 0; padding: 10px 14px; background: var(--soft); border-left: 4px solid var(--action); max-width: 68ch; }
 @media (max-width: 59.99em) { .law-name { display: none; } }
 #book-loading { min-height: min(420px, 60vh); }
 .contents h2 { font-size: 1.6rem; }
 .contents .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 18px; border: 2px solid var(--action-dark); border-radius: 8px; overflow: hidden; background: var(--action-dark); }
 .shelf a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; text-align: center; line-height: 1.25; background: #fff; text-decoration: none; }
 .shelf a:focus-visible { outline-offset: -4px; }
+.shelf a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .shelf a:hover { background: var(--soft); }
 .shelf a[aria-current] { background: var(--action-dark); color: #fff; }
 .results h2.law { font-size: 1.1rem; margin-top: 16px; }
