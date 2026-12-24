@@ -195,19 +195,19 @@ export class App {
       box.dataset.book = act.id;
       box.hidden = true;
       const title = Object.assign(document.createElement("h2"), { textContent: act.name, tabIndex: -1 });
-      const note = Object.assign(document.createElement("p"), { className: "muted", textContent: `Cited as ${act.short}. ${act.holds}` });
+      const note = Object.assign(document.createElement("p"), { className: "muted", textContent: `${act.short === act.shelf ? "" : `Cited as ${act.short}. `}${act.holds}` });
       const nav = document.createElement("nav");
       nav.setAttribute("aria-label", "Parts and sections");
       const parts = new Map();
       for (const s of act.sections) {
         if (!parts.has(s.chapter.number)) {
           const details = document.createElement("details");
-          details.open = s.chapter.number === "XV";
+          details.open = s.chapter.number === act.open;
           const summary = document.createElement("summary");
           summary.append(Object.assign(document.createElement("span"), { className: "chapter-num", textContent: `Part ${s.chapter.number}` }), Object.assign(document.createElement("span"), { textContent: s.chapter.title }));
           const list = Object.assign(document.createElement("ol"), { className: "section-list" });
           details.append(summary, list);
-          nav.append(details);
+          nav.append(s.chapter.number ? details : list);
           parts.set(s.chapter.number, list);
         }
         const item = document.createElement("li");
@@ -470,33 +470,33 @@ export class App {
   }
 
   /**
-   * Add what the Acts say to the search results: first when the words are about something bought,
-   * and after the Constitution otherwise.
+   * Add what the Acts on the question's subject say to the search results. When the Constitution has
+   * nothing, every Act is searched.
    *
    * :param query: The words searched for.
    */
   showActResults(query) {
-    const shown = [...this.results.children];
-    for (const act of this.library.acts) {
-      const found = act.search(query, shown.length ? 4 : 6);
-      if (!found.ok || !found.results.length) {
-        continue;
+    const inConstitution = [...this.results.children];
+    const books = inConstitution.length ? this.library.booksFor(query) : this.library.acts;
+    if (books.length > 1) {
+      // Fewer of the Constitution's, so that the other laws are in reach.
+      [...this.results.querySelectorAll("ol > li")].slice(4).forEach((li) => li.remove());
+    }
+    const heading = (text) => Object.assign(document.createElement("h2"), { className: "law", textContent: text });
+    const parts = books.map((book) => {
+      if (book === this.library) {
+        return [heading("The Constitution"), ...inConstitution];
       }
-      const first = Act.CONSUMER.test(query);
-      const heading = (text) => Object.assign(document.createElement("h2"), { className: "law", textContent: text });
-      const list = this.resultList(found.results, query);
-      if (!shown.length) {
-        this.say(found.results.length === 1 ? "1 match" : `The ${found.results.length} closest matches`);
-        this.results.append(heading(act.shelf), list);
-        continue;
-      }
+      const found = book.search(query, 4);
+      return found.ok && found.results.length ? [heading(book.shelf), this.resultList(found.results, query)] : null;
+    }).filter(Boolean);
+    if (parts.length > 1) {
       this.say("The closest matches in each law");
-      if (first) {
-        this.results.prepend(heading(act.shelf), list, heading("The Constitution"));
-      } else {
-        this.results.prepend(heading("The Constitution"));
-        this.results.append(heading(act.shelf), list);
-      }
+    } else if (parts.length && !inConstitution.length) {
+      this.say("The closest matches");
+    }
+    if (parts.length > 1 || !inConstitution.length) {
+      this.results.replaceChildren(...parts.flat());
     }
   }
 
@@ -780,8 +780,13 @@ export class App {
     point("#book-prev", at > 0 ? order[at - 1] : "", "Previous");
     point("#book-next", at >= 0 ? order[at + 1] : "", "Next");
     const contents = document.querySelector("#book-contents");
-    // An Act's name and number are short enough to stay on one line on a phone.
-    document.querySelector("#book-where").textContent = id ? (this.act ? name(id).replace("Section ", "") : name(id)) : "";
+    // The Act's name is left out on a phone, where the section names it just below.
+    const bar = document.querySelector("#book-where");
+    if (id && this.act) {
+      bar.replaceChildren(Object.assign(document.createElement("span"), { className: "law-name", textContent: `${this.act.short} ` }), `Section ${id.split("-")[1]}`);
+    } else {
+      bar.textContent = id ? name(id) : "";
+    }
     contents.href = this.act ? `#${this.act.id}` : "#contents";
     if (id) {
       contents.removeAttribute("aria-current");
@@ -804,11 +809,11 @@ export class App {
       return false;
     }
     this.act = act;
-    const where = Object.assign(document.createElement("p"), { className: "where", textContent: `${act.name}, Part ${section.chapter.number}: ${section.chapter.title}` });
+    const where = Object.assign(document.createElement("p"), { className: "where", textContent: [act.name, Act.partName(section)].filter(Boolean).join(", ") });
     const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
     this.reader.replaceChildren(where, h, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
     this.appendHistory([], act.pageUrl(section));
-    this.reader.querySelector(".sources a").textContent = "See this page in the official gazette";
+    this.reader.querySelector(".sources a").textContent = "See this page in the official copy";
     const target = subsection && document.getElementById(`${act.id}-${section.number}-${subsection}`);
     if (target) {
       target.classList.add("cited");
@@ -1005,7 +1010,7 @@ export class App {
         para.append(span);
       }
       for (const piece of App.lines(p.text)) {
-        para.append(piece.item ? Object.assign(document.createElement("span"), { className: "item", textContent: piece.text }) : piece.text);
+        para.append(piece.item ? Object.assign(document.createElement("span"), { className: piece.sub ? "item sub" : "item", textContent: piece.text }) : piece.text);
       }
       col.append(para);
     }
@@ -1032,10 +1037,37 @@ export class App {
       next = String.fromCharCode(next.charCodeAt(0) + 1);
     }
     if (cuts.length < 2) {
-      return [{ text }];
+      return App.subLines({ text });
     }
-    return [{ text: text.slice(0, cuts[0]) }, ...cuts.map((at, i) => ({ text: text.slice(at, cuts[i + 1]), item: true }))];
+    return [{ text: text.slice(0, cuts[0]) }, ...cuts.map((at, i) => ({ text: text.slice(at, cuts[i + 1]), item: true }))].flatMap(App.subLines);
   }
+
+  /**
+   * Split a piece at its own numbered list, "(i) ... (ii) ...", so that each has its own line.
+   *
+   * :param piece: A piece from lines().
+   * :return: The pieces, with sub set on the numbered ones.
+   */
+  static subLines(piece) {
+    const cuts = [];
+    for (const number of App.ROMAN) {
+      const at = piece.text.indexOf(`(${number}) `, cuts.at(-1) || 0);
+      if (at < 0 || (at > 0 && !/[—:;,.] (?:and |or )?$/.test(piece.text.slice(0, at)))) {
+        break;
+      }
+      cuts.push(at);
+    }
+    if (cuts.length < 2) {
+      return [piece];
+    }
+    const items = cuts.map((at, i) => ({ text: piece.text.slice(at, cuts[i + 1]), item: true, sub: true }));
+    return cuts[0] ? [{ ...piece, text: piece.text.slice(0, cuts[0]) }, ...items] : items;
+  }
+
+  /**
+   * The numbers of a list inside a lettered paragraph.
+   */
+  static ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"];
 
   /**
    * Put two columns side by side (stacked on narrow screens).

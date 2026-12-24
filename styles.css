@@ -101,12 +101,13 @@ button:hover { background: var(--action-dark); }
 .page { padding: 20px 22px 28px; container-type: inline-size; }
 .page:focus-visible { outline-offset: -4px; }
 
+.law-name { white-space: pre; }
+@media (max-width: 59.99em) { .law-name { display: none; } }
 #book-loading { min-height: min(420px, 60vh); }
 .contents h2 { font-size: 1.6rem; }
-.contents .shelf { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 18px; border: 0; }
-.shelf a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; text-align: center; line-height: 1.25; border: 2px solid var(--action-dark); text-decoration: none; }
-.shelf a:first-child { border-radius: 6px 0 0 6px; }
-.shelf a:last-child { border-left: 0; border-radius: 0 6px 6px 0; }
+.contents .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0 0 18px; border: 2px solid var(--action-dark); border-radius: 8px; overflow: hidden; background: var(--action-dark); }
+.shelf a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 10px; text-align: center; line-height: 1.25; background: #fff; text-decoration: none; }
+.shelf a:focus-visible { outline-offset: -4px; }
 .shelf a:hover { background: var(--soft); }
 .shelf a[aria-current] { background: var(--action-dark); color: #fff; }
 .results h2.law { font-size: 1.1rem; margin-top: 16px; }
@@ -131,6 +132,7 @@ button:hover { background: var(--action-dark); }
 .provision.cited { background: var(--marker); box-shadow: -8px 0 0 var(--marker), -12px 0 0 var(--notice-line), 8px 0 0 var(--marker); }
 /* No indent: words after the last item often belong to the whole rule, and an indent would hide that. */
 .provision .item { display: block; margin-top: 4px; }
+.provision .item.sub { padding-left: 1.4em; }
 .sub-label { font-weight: 700; margin-right: 8px; }
 .schedule-text { white-space: pre-line; font: 1.15rem/1.5 var(--law); max-width: 70ch; }
 .states { border-collapse: collapse; width: 100%; font: 1.1rem/1.45 var(--law); margin: 4px 0 18px; }
