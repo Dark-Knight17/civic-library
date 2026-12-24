@@ -19,7 +19,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask about your rights, how government works, or something you bought. I answer from the law and name each section, so you can open it and check. I'm not a lawyer.";
+  static GREETING = "Ask about your rights, how government works, your job, or something you bought. I answer from the law and name each section, so you can open it and check. I'm not a lawyer.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -536,11 +536,17 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
    */
-  static PATTERN = /\b(?:(FCCPA|Police Act|Anti-Torture Act)(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)/g;
+  static NAMES = "FCCPA|Police Act|Anti-Torture Act|Labour Act";
+  static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**
-   * The Acts the library holds, whose sections have the same numbers as the Constitution's. PATTERN
-   * and unquoted() have their short names, and tests/library.test.mjs checks that none is missing.
+   * An Act's citation that starts a list, such as "FCCPA Section 122 and ", at the end of a text.
+   */
+  static LISTED = new RegExp(String.raw`\b(${CitationLinks.NAMES})(?:, \d{4},?)?\s+[Ss]ections?\s[^.;:A-Z]*(?:[Ss]ections?[^.;:A-Z]*)*$`);
+
+  /**
+   * The Acts the library holds, whose sections have the same numbers as the Constitution's. NAMES has
+   * their short names, and tests/library.test.mjs checks that none is missing.
    */
   static acts = [];
 
@@ -556,7 +562,7 @@ export class CitationLinks {
   static lawOf(match, message) {
     const after = match.input.slice(match.index + match[0].length, match.index + match[0].length + 90);
     const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w'-]*\s+(?:(?:and|of|the)\s+)?)*Act\b|FCCPA|Constitution)/)?.[1] || "";
-    const listed = match.input.slice(0, match.index).match(/\b(FCCPA|Police Act|Anti-Torture Act)(?:, \d{4},?)?\s+[Ss]ections?\s[^.;:A-Z]*(?:[Ss]ections?[^.;:A-Z]*)*$/)?.[1];
+    const listed = match.input.slice(0, match.index).match(CitationLinks.LISTED)?.[1];
     const act = CitationLinks.acts.find((a) => match[1] === a.short || (!match[1] && !named && listed === a.short) || named === a.short || (named.length > 3 && a.name.startsWith(named)));
     if (act) {
       return act;
@@ -579,7 +585,7 @@ export class CitationLinks {
    */
   static QUOTED = (() => {
     const part = String.raw`\([0-9A-Za-z]{1,4}\)`;
-    const cite = String.raw`(?:(?:FCCPA|Police Act|Anti-Torture Act)\s+)?(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
+    const cite = String.raw`(?:(?:${CitationLinks.NAMES})\s+)?(?:[Ss]ections?|[Ss]\.)\s*\d{1,3}[A-Z]?(?:\s*${part})*`;
     const more = String.raw`(?:,\s*(?:and\s+)?|\s+(?:and|or|to)\s+)(?:${cite}|${part}|\d{1,3}[A-Z]?(?:\s*${part})*)`;
     // The clause of a later Bill can follow, as in "Section 214(3) (Sixth Alteration Bill, 2026, clause 16)".
     const bill = String.raw`(?:\s*\([^()"“”]*(?:Alteration|clause)[^()"“”]*\))?`;

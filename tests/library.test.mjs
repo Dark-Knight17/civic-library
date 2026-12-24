@@ -285,7 +285,7 @@ test("a citation links to the law it names", () => {
   assert.deepEqual(link("Section 122 of the Federal Competition and Consumer Protection Act, 2018"), ["#fccpa-122"]);
   assert.deepEqual(link("The FCCPA protects you. See Section 131(1)."), ["#fccpa-131-1"]);
   assert.deepEqual(link("Section 35(4)"), ["#s35-4"]);
-  assert.deepEqual(link("Section 66 of the Labour Act"), [""]);
+  assert.deepEqual(link("Section 66 of the Evidence Act"), [""]);
   assert.deepEqual(link("Police Act Section 35(2) and Section 62(1), then Anti-Torture Act Section 7(1)."), ["#police-35-2", "#police-62-1", "#torture-7-1"]);
   assert.deepEqual(link("Section 36 of the Nigeria Police Act, 2020 and Section 35(4) of the Constitution"), ["#police-36", "#s35-4"]);
   assert.deepEqual(link("The Police Act says so in Section 35(2). The Anti-Torture Act adds Section 7(1)."), ["#police-35-2", "#torture-7-1"]);
@@ -306,6 +306,23 @@ test("the Police Act and the Anti-Torture Act keep the shape and the words of th
   assert.deepEqual(torture.sections.map((s) => s.number), range(1, 14));
   assert.match(torture.section("9").text, /not exceeding 25 years/);
   assert.equal(library.getActSection("Anti-Torture Act", "5", "1").part, "");
+});
+
+test("the Labour Act keeps its words, and says who it covers", () => {
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
+  const labour = library.act("Labour Act");
+  assert.deepEqual(labour.sections.map((s) => s.number), [...range(1, 22), ...range(49, 65), ...range(71, 74), ...range(80, 89), "91", "92"]);
+  assert.match(labour.section("11").text, /\(d\) one month, where the contract had continued for five years or more\./);
+  assert.match(labour.section("54").text, /not less than fifty per cent of the wages/);
+  assert.match(labour.section("91").text, /persons exercising administrative, executive, technical or professional functions/);
+  assert.match(library.getActSection("Labour Act", "11", "2").who_it_covers, /manual or clerical work/);
+  assert.match(library.searchActs("I was sacked without notice").laws[0].who_it_covers, /manual or clerical work/);
+  const first = (q) => library.searchActs(q).laws[0].results.map((r) => r.section);
+  assert.equal(first("I was sacked without notice")[0], "11");
+  assert.ok(first("my boss has not paid my salary for three months").includes("15"));
+  assert.ok(first("maternity leave when pregnant").includes("54"));
+  assert.ok(first("sick leave").includes("16"));
+  assert.ok(first("can my employer deduct money from my salary").includes("5"));
 });
 
 test("questions about the police find the rule, and only the laws on the subject", () => {
