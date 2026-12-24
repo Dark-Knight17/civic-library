@@ -39,7 +39,7 @@ export class CivicMcpServer {
   /**
    * Brief grounding note returned to MCP clients on initialize.
    */
-  static INSTRUCTIONS = "Read-only tools for Nigeria's 1999 Constitution as altered to 2023, plus the Sixth Alteration (2026) clause by clause, and the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA). Quote only from tool results and name the section.";
+  static INSTRUCTIONS = "Read-only tools for Nigeria's 1999 Constitution as altered to 2023, plus the Sixth Alteration (2026) clause by clause, the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), the main parts of the Police Act, 2020, and the Anti-Torture Act, 2017. Quote only from tool results and name the section.";
 
   /**
    * Fallback origin used to fetch data/constitution.json, data/changes.json and data/acts.json.
@@ -86,7 +86,7 @@ export class CivicMcpServer {
       },
       {
         action: SiteActions.searchActsAction(),
-        run: (library, args) => library.searchActs(args.query, args.limit || 5),
+        run: (library, args) => library.searchActs(args.query, args.limit || 4),
       },
       {
         action: SiteActions.actSectionAction(),

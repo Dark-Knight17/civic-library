@@ -174,7 +174,7 @@ class SiteActions {
   static searchActsAction() {
     return {
       name: "search_acts",
-      description: "Search the Acts the library holds beside the Constitution. Now: the parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA) that protect consumers, on refunds, returns, faulty, fake or unsafe goods, bad service, prices, receipts, misleading adverts, unfair contract terms and complaints. Use it for any question about something bought or paid for. Results have citations such as 'FCCPA Section 122', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it.",
+      description: "Search the Acts the library holds beside the Constitution. Now: the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons and complaints about officers; and the Anti-Torture Act, 2017. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'Police Act Section 35(2)', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -182,10 +182,10 @@ class SiteActions {
         required: ["query"],
         properties: {
           query: { type: "string", minLength: 2, maxLength: 200, description: "Plain words for what to find, such as 'refund for defective goods' or 'price higher than displayed'." },
-          limit: { type: "integer", minimum: 1, maximum: 12, description: "How many results to return. Default 5." },
+          limit: { type: "integer", minimum: 1, maximum: 12, description: "How many results to return from each Act. Default 4." },
         },
       },
-      execute: async (args) => (await Library.load()).searchActs(args.query, args.limit || 5),
+      execute: async (args) => (await Library.load()).searchActs(args.query, args.limit || 4),
     };
   }
 
@@ -197,14 +197,14 @@ class SiteActions {
   static actSectionAction() {
     return {
       name: "get_act_section",
-      description: "Read the exact text of one section of an Act, or one subsection. FCCPA sections most asked about: 122 (return goods for a full refund), 132 (three months to return faulty goods), 131 (right to good quality), 130 (bad service), 115 (displayed price), 118 (receipt), 120 (cancel a booking), 125 (misleading claims), 127 and 129 (unfair terms), 136 (injury or damage), 145 (the seller must prove), 146 (how to complain), 167 (definitions).",
+      description: "Read the exact text of one section of an Act, or one subsection. FCCPA sections most asked about: 122 (return goods for a full refund), 132 (three months to return faulty goods), 131 (right to good quality), 130 (bad service), 115 (displayed price), 118 (receipt), 120 (cancel a booking), 125 (misleading claims), 127 and 129 (unfair terms), 136 (injury or damage), 145 (the seller must prove), 146 (how to complain), 167 (definitions). Police Act: 32 (no arrest over a debt or contract), 34 (handcuffs), 35 (rights on arrest), 36 (no arrest in place of someone else), 37 (humane treatment), 38 (arrest without a warrant), 43 (taken to a station), 49 to 51 and 54 (stop and search), 59 (search warrant), 60 (statements), 62 to 64 (bail), 83 (protests), 90 (missing persons), 131 and 133 (complaints about officers). Anti-Torture Act: 2 (what torture is), 4 (forced confessions), 5 and 6 (complaints), 7 (doctor), 9 (penalties).",
       effect: "read",
       inputSchema: {
         type: "object",
         additionalProperties: false,
         required: ["act", "section"],
         properties: {
-          act: { type: "string", enum: ["FCCPA"], description: "Which Act." },
+          act: { type: "string", enum: ["FCCPA", "Police Act", "Anti-Torture Act"], description: "Which Act." },
           section: { type: "string", minLength: 1, maxLength: 12, description: "The section number, such as '122'." },
           subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '2'." },
         },
