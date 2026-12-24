@@ -606,6 +606,16 @@ export class CitationLinks {
   }
 
   /**
+   * Take off the backslashes a model sometimes copies from a tool's result, as in \\"No person\\".
+   *
+   * :param text: The answer's text.
+   * :return: The text without them.
+   */
+  static unescaped(text) {
+    return text.replace(/\\+(?=["'“”‘’])/g, "");
+  }
+
+  /**
    * The page address a citation opens. "Section 35(7)(a)" opens subsection (7), because
    * paragraphs have no address of their own.
    *
@@ -653,6 +663,9 @@ export class CitationLinks {
     const nodes = [];
     while (walker.nextNode()) {
       const node = walker.currentNode;
+      if (!node.parentElement.closest("code, pre") && CitationLinks.unescaped(node.nodeValue) !== node.nodeValue) {
+        node.nodeValue = CitationLinks.unescaped(node.nodeValue);
+      }
       if (!node.parentElement.closest("a, code, pre, .ns-consent") && CitationLinks.PATTERN.test(node.nodeValue)) {
         nodes.push(node);
       }

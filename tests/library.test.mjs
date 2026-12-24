@@ -295,6 +295,7 @@ test("a citation links to the law it names", () => {
   assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
   assert.deepEqual(link("VAPP Act Section 19(1) and Section 28 of the Violence Against Persons (Prohibition) Act"), ["#vapp-19-1", "#vapp-28"]);
   assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
+  assert.equal(CitationLinks.unescaped('Section 21: \\"No person\\" and \\\\"valid\\\\"'), 'Section 21: "No person" and "valid"');
   assert.equal(CitationLinks.unquoted('See "FCCPA Section 122".'), "See FCCPA Section 122.");
   CitationLinks.acts = [];
 });
