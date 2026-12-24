@@ -11,6 +11,7 @@ export class Act {
    * Everyday words that show which Act a question is about, by the Act's topic in data/acts.json.
    */
   static TOPICS = {
+    work: /\b(?:jobs?|employ\w*|workers?|workplace|at work|working (?:hours|days?)|my work|wages?|salar(?:y|ies)|unpaid|sack(?:ed|ing)?|fired|dismiss\w*|resign\w*|retrench\w*|redundan\w*|lay ?offs?|laid off|boss|oga|madam|(?:sick|maternity|annual|casual) leave|on leave|maternity|pregnan\w*|overtime|apprentic\w*|house ?(?:helps?|girls?|boys?|maids?)|maids?|nann(?:y|ies)|domestic (?:staff|servants?|workers?)|child labour|forced labour|trade unions?|labour|gratuity|notice pay|probation)\b/i,
     goods: /\b(?:consumers?|customers?|refunds?|refunded|return(?:ed|ing)? (?:it|the|my|goods|item)|fake|faulty|defective|damaged (?:goods|product|item)|expired|receipts?|warrant(?:y|ies)|guarantees?|overcharg\w*|sold me|(?:i|we) (?:bought|ordered|paid for)|shops?|shopkeepers?|sellers?|supermarkets?|vendors?|products?|goods|advert\w*|price tags?|displayed price|hidden charges?|bad service|deliver(?:y|ed))\b/i,
     police: /\b(?:police\w*|polis|officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
     torture: /\b(?:tortur\w*|beat(?:en|ing)?|slapp?\w*|brutal\w*|confess\w*|electric shock\w*|blindfold\w*|solitary|strip(?:ped)? naked|degrading|inhuman\w*|maltreat\w*|ill-treat\w*|sars)\b/i,
@@ -21,6 +22,17 @@ export class Act {
    * stems. An empty meaning leaves the word out, because nearly every section has it.
    */
   static WORDS = {
+    work: {
+      worker: [], work: [], person: [], people: [], job: ["employment"], employ: ["employment"], company: ["employer"], boss: [], oga: [], madam: ["employer", "domestic"],
+      sack: ["terminate", "notice", "week"], fired: ["terminate", "notice", "week"], fire: ["terminate", "notice", "week"], dismiss: ["terminate", "notice", "week", "dismissal"], resign: ["terminate", "notice"], quit: ["terminate", "notice"], terminate: ["terminate", "notice"], notice: ["notice", "week"], retrench: ["redundancy"], redundant: ["redundancy"], laid: ["redundancy"], layoff: ["redundancy"],
+      salary: ["wages", "payable", "due"], pay: ["wages"], paid: ["payable", "due", "interval"], unpaid: ["wages", "payable"], money: ["wages"], owe: ["payable", "due"], late: ["payable", "due"], delay: ["payable", "due"], month: [], three: [], two: [], fine: ["fines", "deduction"], cut: ["deduction"], deduct: ["deduction", "deductions"], damage: ["loss", "injury"],
+      leave: ["holiday", "holidays"], holiday: ["holiday", "holidays"], vacation: ["holiday", "holidays"], annual: ["holiday", "holidays"], sick: ["sick", "illness"], ill: ["sick", "illness"], hospital: ["illness", "medical"],
+      pregnant: ["confinement", "maternity", "pregnancy"], pregnancy: ["confinement", "maternity", "pregnancy"], maternity: ["maternity", "confinement"], baby: ["confinement", "nursing"], birth: ["confinement", "maternity"], breastfeed: ["nursing"], breastfeeding: ["nursing"],
+      hour: ["hours"], long: ["hours"], weekend: ["rest"], sunday: ["rest"], break: ["rest", "interval"], rest: ["rest"], night: ["night"],
+      child: ["child", "young"], children: ["child", "young"], kid: ["child", "young"], age: ["age"], old: ["age"], school: ["technical", "schools"], maid: ["domestic"], nanny: ["domestic"], househelp: ["domestic"], housegirl: ["domestic"], houseboy: ["domestic"], housemaid: ["domestic"], help: [], house: ["domestic"],
+      letter: ["written", "statement"], offer: ["written", "statement"], contract: ["contract"], write: ["written", "statement"], complain: ["complaint"], report: ["complaint"], sue: ["complaint", "court"], court: ["court", "complaint"],
+      manager: ["administrative", "professional"], professional: ["administrative", "professional"], teacher: ["administrative", "professional"], banker: ["administrative", "professional"], agent: ["agency"], woman: ["woman", "women"], women: ["woman", "women"], injure: ["injuries", "injury"], accident: ["injuries", "injury"], force: ["forced"], join: ["union"],
+    },
     police: {
       police: [], officer: [], suspect: [], people: [], person: [], station: ["station"],
       brother: ["lieu"], sister: ["lieu"], relative: ["lieu", "relative"], family: ["lieu", "relative"], father: ["lieu"], mother: ["lieu"], wife: ["lieu"], husband: ["lieu"], son: ["lieu"], friend: ["lieu"], instead: ["lieu"], place: ["lieu"],
@@ -45,7 +57,7 @@ export class Act {
    * :param data: One entry of data/acts.json.
    */
   constructor(data) {
-    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, open: data.open, topic: data.topic });
+    Object.assign(this, { id: data.id, short: data.short, name: data.name, shelf: data.shelf, holds: data.holds, source: data.source, scope: data.scope, open: data.open, topic: data.topic });
     this.sections = data.sections.map((s) => ({
       ...s, chapter: s.part, part: null, subheading: null, alterations: [],
       text: s.subsections.map((p) => `${p.label} ${p.text}`.trim()).join(" "),
@@ -64,11 +76,11 @@ export class Act {
   }
 
   /**
-   * The Act that answers a question before the Constitution does: the one on things bought. The
-   * Constitution comes first on the police, since every other law must follow it.
+   * Whether the Act answers a question before the Constitution does, as on things bought and on
+   * jobs. The Constitution comes first on the police, where its own rights are the main rule.
    */
   get leads() {
-    return this.topic === "goods";
+    return ["goods", "work"].includes(this.topic);
   }
 
   /**
@@ -134,9 +146,9 @@ export class Act {
     if (!found.ok) {
       return found;
     }
-    return { ok: true, law: this.name, query, results: found.results.map(({ chapter, version, score, later_changes: _, ...r }) => this.own({
+    return { ok: true, law: this.name, ...(this.scope ? { who_it_covers: this.scope.text } : {}), query, results: found.results.map(({ chapter, version, score, later_changes: _, ...r }) => this.own({
       ...r, part: Act.partName(this.section(r.section)), link: this.link(r.section, r.subsection),
-    })) };
+    }, false)) };
   }
 
   /**
@@ -165,15 +177,19 @@ export class Act {
    * Give a result this Act's citations.
    *
    * :param result: A search result or a section, from the shared code.
+   * :param scope: Whether to add who the Act covers.
    * :return: The same, with cite and limits naming the Act.
    */
-  own(result) {
+  own(result, scope = true) {
     const out = { ...result, cite: this.cite(result.cite) };
     if (out.text) {
       out.text = out.text.replace("website_get_section", "website_get_act_section");
     }
     if (out.limits) {
       out.limits = out.limits.map((l) => ({ ...l, cite: this.cite(l.cite) }));
+    }
+    if (scope && this.scope) {
+      out.who_it_covers = `${this.scope.text} See ${this.cite(`Section ${this.scope.section}`)}.`;
     }
     return out;
   }

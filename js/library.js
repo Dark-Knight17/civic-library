@@ -772,7 +772,7 @@ export class Library {
   searchActs(query, limit = 5) {
     const about = this.acts.filter((a) => a.covers(query));
     const laws = (about.length ? about : this.acts).map((a) => a.search(query, limit));
-    return laws.every((l) => l.ok) ? { ok: true, laws: laws.map(({ law, results }) => ({ law, results })) } : laws.find((l) => !l.ok);
+    return laws.every((l) => l.ok) ? { ok: true, laws: laws.map(({ ok, query: _, ...law }) => law) } : laws.find((l) => !l.ok);
   }
 
   /**
@@ -804,7 +804,7 @@ export class Library {
       later_changes: this.changes.map(Library.changeSummary),
       source_copy: this.source.copy_url,
       does_not_hold: [
-        "Other Acts of the National Assembly, such as the Labour Act or the Electoral Act",
+        "Other Acts of the National Assembly, such as the Electoral Act or the Evidence Act",
         "State laws and bye-laws, such as a state's own criminal procedure law",
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
