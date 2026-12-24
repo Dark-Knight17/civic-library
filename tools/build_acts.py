@@ -55,6 +55,25 @@ ACTS = [{
     "sections": 14,
     "open": "",
     "topic": "torture",
+}, {
+    "id": "labour",
+    "short": "Labour Act",
+    "name": "Labour Act",
+    "shelf": "Labour Act",
+    "file": "labour-act.txt",
+    "source": {
+        "edition": "Cap. L1, Laws of the Federation of Nigeria, 2004",
+        "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+        "url": "https://lawsofnigeria.placng.org/laws/L1.pdf",
+    },
+    "holds": "The parts on pay, contracts, notice, hours, leave, redundancy, apprentices, women, young people, domestic workers, forced labour and complaints: sections 1 to 22, 49 to 65, 71 to 74, 80 to 89, 91 and 92. The parts on recruiting, registration, records and labour officers are not here.",
+    "scope": {
+        "text": "Most of this Act protects only a \"worker\": someone employed to do manual or clerical work. It leaves out people whose work is administrative, executive, technical or professional, members of the employer's family, and some others. Their rights are mostly in their contract.",
+        "section": "91",
+    },
+    "sections": 55,
+    "open": "I",
+    "topic": "work",
 }]
 
 
@@ -111,7 +130,7 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
-        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "open", "topic")}, "sections": sections})
+        out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "open", "topic") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
