@@ -190,6 +190,16 @@ export class Act {
   }
 
   /**
+   * The note to give with a section, when a law the library does not hold is stricter.
+   *
+   * :param number: The section number.
+   * :return: The note, or "".
+   */
+  noteFor(number) {
+    return (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +number >= from && +number <= to)?.text || "";
+  }
+
+  /**
    * Give a result this Act's citations.
    *
    * :param result: A search result or a section, from the shared code.
@@ -204,12 +214,16 @@ export class Act {
     if (out.limits) {
       out.limits = out.limits.map((l) => ({ ...l, cite: this.cite(l.cite) }));
     }
-    const note = (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +result.section >= from && +result.section <= to);
+    const note = this.noteFor(result.section);
     if (note) {
-      out.note = note.text;
+      out.note = note;
     }
     if (scope && this.scope) {
       out.who_it_covers = `${this.scope.text} See ${this.cite(`Section ${this.scope.section}`)}.`;
+      if (result.section === this.scope.section) {
+        // The section is too long to give whole, and this is the definition that matters.
+        out.definition = this.section(result.section).subsections.find((p) => p.text.startsWith(`“${this.scope.term}”`)).text;
+      }
     }
     return out;
   }

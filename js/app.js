@@ -827,8 +827,8 @@ export class App {
     this.act = act;
     const where = Object.assign(document.createElement("p"), { className: "where", textContent: [act.name, Act.partName(section)].filter(Boolean).join(", ") });
     const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
-    const note = act.getSection(number).note;
-    const aside = note && !section.extract ? [Object.assign(document.createElement("p"), { className: "scope", textContent: note })] : [];
+    const note = act.noteFor(number);
+    const aside = note ? [Object.assign(document.createElement("p"), { className: "scope", textContent: note })] : [];
     this.reader.replaceChildren(where, h, ...App.scopeNote(act, number), ...aside, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
     this.appendHistory([], act.pageUrl(section));
     this.reader.querySelector(".sources a").textContent = "See this page in the official copy";

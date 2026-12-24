@@ -3369,7 +3369,8 @@
    "holds": "The parts on pay, contracts, notice, hours, leave, redundancy, apprentices, women, young people, domestic workers, forced labour and complaints: sections 1 to 22, 49 to 65, 71 to 74, 80 to 89, 91 and 92. The parts on recruiting, registration, records and labour officers are not here.",
    "scope": {
     "text": "Most of this Act protects only a \"worker\": someone employed to do manual or clerical work. It leaves out people whose work is administrative, executive, technical or professional, members of the employer's family, and some others. Their rights are mostly in their contract.",
-    "section": "91"
+    "section": "91",
+    "term": "worker"
    },
    "open": "I",
    "topic": "work",

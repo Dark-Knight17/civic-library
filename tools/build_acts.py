@@ -70,6 +70,7 @@ ACTS = [{
     "scope": {
         "text": "Most of this Act protects only a \"worker\": someone employed to do manual or clerical work. It leaves out people whose work is administrative, executive, technical or professional, members of the employer's family, and some others. Their rights are mostly in their contract.",
         "section": "91",
+        "term": "worker",
     },
     "sections": 55,
     "open": "I",
