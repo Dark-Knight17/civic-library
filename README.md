@@ -1,7 +1,7 @@
 # Civic Library
 
-Nigeria's 1999 Constitution (as altered to 2023) and its consumer protection law, searchable in plain
-words, with a change log and an assistant that answers from the text and names the section. An open agentic website for the Open
+Nigeria's 1999 Constitution (as altered to 2023), Police Act, Anti-Torture Act and consumer protection
+law, searchable in plain words, with a change log and an assistant that answers from the text and names the section. An open agentic website for the Open
 Agentic Web Challenge.
 
 ## Layout
@@ -18,9 +18,10 @@ Agentic Web Challenge.
 - `bridge/bridge-actions.js`: the reads other agentic sites may call.
 - `data/constitution.json`, `data/changes.json`: the text and the later-changes log.
 - `data/acts.json`: the Acts. Now the consumer parts of the Federal Competition and Consumer Protection
-  Act, 2018 (FCCPA): sections 1, 2, 114 to 155 and some definitions of section 167.
+  Act, 2018 (FCCPA), the main parts of the Nigeria Police Act, 2020, and the Anti-Torture Act, 2017. Each
+  entry says which sections it has.
 - `tools/build_acts.py`: builds `data/acts.json` from `tools/sources/`, which holds the text typed out
-  from the gazette's scan, misprints included.
+  from the official scans, misprints included.
 - `tools/parse_constitution.py`: rebuilds `data/constitution.json` from the PLAC PDF.
 - `tools/check_constitution.py`: fails if any word of the PDF's text is missing from
   `data/constitution.json`, or was added to it. Run it after every rebuild.
@@ -55,7 +56,7 @@ Any assistant that supports custom Model Context Protocol (MCP) connectors (Stre
   - `get_schedule` — Read any of the seven Schedules (optionally filtered by keywords), with later changes.
   - `list_changes` — List the First to Fifth Alterations (2010–2023) and later changes such as the Sixth Alteration (2026).
   - `get_library_info` — Read what the library holds and does not hold, edition, currency, and the non-legal-advice notice.
-  - `search_acts` — Search the Acts, such as the FCCPA on refunds, faulty goods, prices and complaints.
+  - `search_acts` — Search the Acts on the question's subject, such as the Police Act on arrest and bail.
   - `get_act_section` — Read the exact text of a section or subsection of an Act.
 
 ## Build, serve, check
