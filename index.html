@@ -98,10 +98,16 @@
               <div class="small-print">
                 <details class="privacy">
                   <summary>Who sees my messages?</summary>
-                  <p>They go to the AI provider in the settings, with the text the assistant reads. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key.</p>
+                  <p>They go to an AI provider, with the text the assistant reads. The free one is Google's Gemini, and Google may use those chats to improve its products. To avoid that, add your own key under "How this assistant works".</p>
                   <p>If you ask who can help you, the assistant first asks your permission to contact <a href="https://legal-aid-finder.pages.dev/">Legal Aid Finder</a>, our sister site.</p>
                 </details>
-                <div data-ns-slot="settings"></div>
+                <details id="how-it-works">
+                  <summary>How this assistant works</summary>
+                  <p>Two AI agents work on each question. One talks with you. The other searches the laws in this library and reads the sections that fit.</p>
+                  <p>The page then checks that quotes match the law word for word, and links each section so you can read it yourself.</p>
+                  <p>You can ask without touching anything here. If you like, choose another AI, or watch what the agents do.</p>
+                  <details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+                </details>
               </div>
               <div id="agent-steps" data-ns-slot="agents"></div>
             </div>
