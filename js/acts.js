@@ -12,6 +12,43 @@ const CHILDREN = {
 };
 
 /**
+ * Subjects people ask about whose law the library does not hold. A search then says so before its
+ * results, because sections that only sound close would make an answer look better grounded than it is.
+ */
+export class Gap {
+  static ALL = [{
+    about: /\b(?:landlords?|landlady|landladies|tenan(?:ts?|cy|cies)|rent(?:s|ed|ing|al)?|evict\w*|quit notice|notice to quit|house agents?|caretakers?)\b/i,
+    law: "tenancy law",
+    note: "Renting a home is governed by each state's own tenancy law, and the library does not hold any state's tenancy law. So it cannot say whether a landlord or a tenant is right about rent, notice, a lockout or eviction.",
+  }];
+
+  /**
+   * Find the gap a question falls in.
+   *
+   * :param question: The question or keywords.
+   * :return: The gap, or null. Being put out of the home by a spouse is abuse, which the library covers.
+   */
+  static of(question) {
+    const gap = Gap.ALL.find((g) => g.about.test(question));
+    return gap && !Act.TOPICS.violence.test(question) && !/\b(?:husband|wife|spouse|in-?laws?)\b/i.test(question) ? gap : null;
+  }
+
+  /**
+   * Put the gap in front of a search's results, for the agents.
+   *
+   * :param question: The question or keywords.
+   * :param found: The search's result.
+   * :return: The result, with not_held first when the question falls in a gap.
+   */
+  static mark(question, found) {
+    const gap = Gap.of(question);
+    return gap
+      ? { not_held: `${gap.note} Say this first. Do not say who is right, and do not offer the sections below as support unless one is directly about what was asked, such as an arrest by the police.`, ...found }
+      : found;
+  }
+}
+
+/**
  * One Act: the same search and reading as the Constitution's, over the Act's own sections.
  */
 export class Act {

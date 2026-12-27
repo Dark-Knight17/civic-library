@@ -5,6 +5,7 @@
 // Every action here only reads. Each wraps a method of the shared Library in
 // js/library.js, which the page's own search and reader use too, so the assistant
 // and the page give the same answers.
+import { Gap } from "./js/acts.js";
 import { Library, ALTERATIONS } from "./js/library.js";
 
 /**
@@ -39,7 +40,7 @@ class SiteActions {
   static searchAction() {
     return {
       name: "search_constitution",
-      description: "Search the full text of Nigeria's 1999 Constitution (as altered to 2023) for the sections and subsections that match a question. Returns citations such as 'Section 35(4)', titles, chapters and short snippets, best match first. The first three results also have the provision's full text, which you may quote without reading it again, its later_changes, and limits: the other subsections that limit it, define its words or set a condition for it. Always read limits before you answer: they can reverse the answer. A result with related was found only through a related word. For any other result, read the provision with website_get_section before quoting it. Search again with other words if the results do not fit, for example the Constitution's own terms ('personal liberty', 'expression', 'assembly', 'compulsory acquisition').",
+      description: "Search the full text of Nigeria's 1999 Constitution (as altered to 2023) for the sections and subsections that match a question. Returns citations such as 'Section 35(4)', titles, chapters and short snippets, best match first. The first three results also have the provision's full text, which you may quote without reading it again, its later_changes, and limits: the other subsections that limit it, define its words or set a condition for it. Always read limits before you answer: they can reverse the answer. not_held means the law that answers the question is not in the library: say so first. A result with related was found only through a related word. For any other result, read the provision with website_get_section before quoting it. Search again with other words if the results do not fit, for example the Constitution's own terms ('personal liberty', 'expression', 'assembly', 'compulsory acquisition').",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -63,7 +64,7 @@ class SiteActions {
    */
   static async search(args) {
     const library = await Library.load();
-    return library.search(args.query, args.limit || 6, args.chapter || "");
+    return Gap.mark(args.query, library.search(args.query, args.limit || 6, args.chapter || ""));
   }
 
   /**
@@ -174,7 +175,7 @@ class SiteActions {
   static searchActsAction() {
     return {
       name: "search_acts",
-      description: "Search the Acts the library holds beside the Constitution. Now: the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons and complaints about officers; the Anti-Torture Act, 2017; the Child's Rights Act, 2003, on child marriage, child work, abuse, schooling, custody and children accused of an offence; the Violence Against Persons (Prohibition) Act, 2015 (VAPP Act), on domestic violence, rape, stalking, threats, harmful traditions and protection orders; the Protection Against Domestic Violence Law of Lagos State, 2007; the Labour Act, on pay, deductions, notice, sacking, leave, maternity, hours, redundancy, apprentices and domestic workers; the Freedom of Information Act, 2011, on asking public bodies for records; and the Data Protection Act, 2023, on personal data, privacy, consent, leaks and unwanted marketing. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'FOI Act Section 4', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it. who_it_covers says who or where an Act covers when that is not everyone, urgent says whom to call in danger, and what_next says how to act on the right.",
+      description: "Search the Acts the library holds beside the Constitution. Now: the consumer parts of the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons and complaints about officers; the Anti-Torture Act, 2017; the Child's Rights Act, 2003, on child marriage, child work, abuse, schooling, custody and children accused of an offence; the Violence Against Persons (Prohibition) Act, 2015 (VAPP Act), on domestic violence, rape, stalking, threats, harmful traditions and protection orders; the Protection Against Domestic Violence Law of Lagos State, 2007; the Labour Act, on pay, deductions, notice, sacking, leave, maternity, hours, redundancy, apprentices and domestic workers; the Freedom of Information Act, 2011, on asking public bodies for records; and the Data Protection Act, 2023, on personal data, privacy, consent, leaks and unwanted marketing. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'FOI Act Section 4', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it. who_it_covers says who or where an Act covers when that is not everyone, urgent says whom to call in danger, what_next says how to act on the right, and not_held means the law that answers the question is not in the library: say so first.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -186,7 +187,7 @@ class SiteActions {
           state: { type: "string", maxLength: 40, description: "The visitor's state, such as 'Lagos', whenever they gave it. Some laws apply in one state only." },
         },
       },
-      execute: async (args) => (await Library.load()).searchActs(args.query, args.limit || 4, args.state || ""),
+      execute: async (args) => Gap.mark(args.query, (await Library.load()).searchActs(args.query, args.limit || 4, args.state || "")),
     };
   }
 

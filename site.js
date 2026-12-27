@@ -4,6 +4,7 @@
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
 import { Library } from "./js/library.js";
+import { Gap } from "./js/acts.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
@@ -393,6 +394,13 @@ export class AnswerNotice {
   static QUOTE_TEXT = "Some words in quotation marks here are not exactly what the law says. Open the section to read the real wording before you rely on it.";
   static SOURCE_TEXT = "The Sixth Alteration wording here is from the Bill as sent to the State Houses of Assembly. We have not yet seen the Act as published in the Official Gazette.";
 
+  static UNBACKED_TEXT = "Part of this answer rests on general ideas about the law, not on a section you can open. Do not rely on that part.";
+
+  /**
+   * Words a model uses when it states a rule without a section behind it.
+   */
+  static UNBACKED = /\b(?:(?:general|basic|broad|established) (?:legal |law )?(?:principles?|rules?)|legal principles?|principles? of (?:law|fairness|justice|natural justice)|common law|(?:in|under) most states|generally (?:illegal|unlawful|against the law|not allowed|considered))\b/i;
+
   /**
    * Check each answer when its turn ends.
    *
@@ -422,6 +430,14 @@ export class AnswerNotice {
         if (library && AnswerNotice.wrongQuotes(answer.textContent, library).length) {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
+        const asked = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop()?.textContent || "";
+        const gap = last.status !== "error" && Gap.of(asked);
+        if (gap) {
+          AnswerNotice.add(answer, `${gap.note} `).append(AnswerNotice.helpLink());
+        }
+        if (AnswerNotice.isUnbacked(answer.textContent)) {
+          AnswerNotice.add(answer, AnswerNotice.UNBACKED_TEXT);
+        }
         last = undefined;
       }
     }).observe(bar, { attributes: true, attributeFilter: ["data-turn-active"] });
@@ -439,6 +455,27 @@ export class AnswerNotice {
     return !AnswerNotice.COMPLETE.has(finishReason)
       || (quotes % 2 === 1 && /[\w,;]\s*$/.test(text))
       || /(?:[,;:]|\s(?:or|and|the|an?|to|of|on|at|in|for|with|by|call))\s*$/i.test(text);
+  }
+
+  /**
+   * Tell whether an answer leans on general principles. The agents are told not to, because the site
+   * promises a section for every rule, but a model can still do it. The law's own words, in quotation
+   * marks, do not count.
+   *
+   * :param text: The answer's text.
+   * :return: True when it does.
+   */
+  static isUnbacked(text) {
+    return AnswerNotice.UNBACKED.test(text.replace(/["“][^"“”]*["”]/g, ""));
+  }
+
+  /**
+   * A link to who can help when the library does not hold the law.
+   *
+   * :return: The link.
+   */
+  static helpLink() {
+    return Object.assign(document.createElement("a"), { href: "https://legal-aid-finder.pages.dev/", textContent: "Find free legal help in your state." });
   }
 
   /**
@@ -483,6 +520,7 @@ export class AnswerNotice {
    *
    * :param answer: The answer's chat bubble.
    * :param text: The notice.
+   * :return: The notice's element.
    */
   static add(answer, text) {
     const note = document.createElement("p");
@@ -490,6 +528,7 @@ export class AnswerNotice {
     note.setAttribute("role", "status");
     note.textContent = text;
     answer.after(note);
+    return note;
   }
 }
 
@@ -510,6 +549,12 @@ export class MatchingSections {
    * :return: The elements to show, or none when nothing matches.
    */
   static list(library, question) {
+    const gap = Gap.of(question);
+    if (gap) {
+      const note = Object.assign(document.createElement("p"), { textContent: `${gap.note} ` });
+      note.append(AnswerNotice.helpLink());
+      return [note];
+    }
     // The best of each law in turn, so that a question about the police shows both the
     // Constitution and the Police Act.
     const lists = library.booksFor(question).map((book) => book.search(question, MatchingSections.COUNT)).map((found) => found.results || []);

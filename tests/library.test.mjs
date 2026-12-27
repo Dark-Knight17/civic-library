@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { App } from "../js/app.js";
 import { Library } from "../js/library.js";
+import { Gap } from "../js/acts.js";
 import { CitationLinks, AnswerNotice, PartnerNumbers } from "../site.js";
 import { PhoneLinks } from "../js/phone-links.js";
 import { GeminiProxy } from "../proxy/src/index.js";
@@ -176,6 +177,23 @@ test("the partner is named the same in the manifest, the network and the headers
   for (const rule of ["connect-src", "frame-src"]) {
     assert.match(headers, new RegExp(`${rule} [^;]*https://${PartnerNumbers.HOST}`));
   }
+});
+
+test("a question about a landlord is told the library does not hold tenancy law", () => {
+  for (const text of ["My landlord don lock me out for Ibadan", "Can I be evicted without notice?", "My landlord threatened me over rent"]) {
+    assert.ok(Gap.of(text), text);
+    assert.match(Gap.mark(text, library.searchActs(text)).not_held, /does not hold any state's tenancy law/);
+  }
+  for (const text of ["My husband threw me out", "My wife evicted me from our house", "Can the police detain me?", "What is Section 43?", "My parents want to marry me off"]) {
+    assert.equal(Gap.of(text), null, text);
+  }
+});
+
+test("an answer that rests on general principles is noticed", () => {
+  assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
+  assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);
+  assert.equal(AnswerNotice.isUnbacked("Generally no: you must be taken to court within one or two days (Section 35(4))."), false);
+  assert.equal(AnswerNotice.isUnbacked('Section 6 speaks of "the common law powers of a court".'), false);
 });
 
 test("a quote that is not word for word is noticed", () => {
