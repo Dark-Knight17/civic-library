@@ -431,9 +431,9 @@ export class AnswerNotice {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
         const asked = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop()?.textContent || "";
-        const gap = last.status !== "error" && Gap.of(asked);
+        const gap = last.status !== "error" && Gap.noteFor(asked);
         if (gap) {
-          AnswerNotice.add(answer, `${gap.note} `).append(AnswerNotice.helpLink());
+          AnswerNotice.add(answer, `${gap} `).append(AnswerNotice.helpLink());
         }
         if (AnswerNotice.isUnbacked(answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.UNBACKED_TEXT);
@@ -549,9 +549,9 @@ export class MatchingSections {
    * :return: The elements to show, or none when nothing matches.
    */
   static list(library, question) {
-    const gap = Gap.of(question);
+    const gap = Gap.noteFor(question);
     if (gap) {
-      const note = Object.assign(document.createElement("p"), { textContent: `${gap.note} ` });
+      const note = Object.assign(document.createElement("p"), { textContent: `${gap} ` });
       note.append(AnswerNotice.helpLink());
       return [note];
     }

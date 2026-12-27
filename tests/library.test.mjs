@@ -189,6 +189,12 @@ test("a question about a landlord is told the library does not hold tenancy law"
   }
 });
 
+test("the page's note about a gap is in Pidgin when the question is", () => {
+  assert.match(Gap.noteFor("My landlord don lock me out for Ibadan"), /no get any state tenancy law/);
+  assert.match(Gap.noteFor("My landlord locked me out in Ibadan"), /does not hold any state's tenancy law/);
+  assert.equal(Gap.noteFor("Can the police detain me?"), null);
+});
+
 test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);

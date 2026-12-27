@@ -20,7 +20,13 @@ export class Gap {
     about: /\b(?:landlords?|landlady|landladies|tenan(?:ts?|cy|cies)|rent(?:s|ed|ing|al)?|evict\w*|quit notice|notice to quit|house agents?|caretakers?)\b/i,
     law: "tenancy law",
     note: "Renting a home is governed by each state's own tenancy law, and the library does not hold any state's tenancy law. So it cannot say whether a landlord or a tenant is right about rent, notice, a lockout or eviction.",
+    pidgin: "Each state get im own tenancy law, and this library no get any state tenancy law. So e no fit talk whether na landlord or tenant dey right for rent, notice, lockout or eviction.",
   }];
+
+  /**
+   * Words that show a message is in Nigerian Pidgin.
+   */
+  static PIDGIN = /\b(?:don|dey|wetin|abeg|una|dem|sabi|comot|no fit|no get|na (?:so|the|my|landlord)|make i|wey)\b/i;
 
   /**
    * Find the gap a question falls in.
@@ -34,6 +40,17 @@ export class Gap {
   }
 
   /**
+   * The gap in the visitor's own words, for the page to show.
+   *
+   * :param question: The visitor's message.
+   * :return: The note in Pidgin when they wrote in it, or in English. Null when there is no gap.
+   */
+  static noteFor(question) {
+    const gap = Gap.of(question);
+    return gap && (Gap.PIDGIN.test(question) ? gap.pidgin : gap.note);
+  }
+
+  /**
    * Put the gap in front of a search's results, for the agents.
    *
    * :param question: The question or keywords.
@@ -43,7 +60,7 @@ export class Gap {
   static mark(question, found) {
     const gap = Gap.of(question);
     return gap
-      ? { not_held: `${gap.note} Say this first. Do not say who is right, and do not offer the sections below as support unless one is directly about what was asked, such as an arrest by the police.`, ...found }
+      ? { not_held: `${gap.note} Say this first. Do not say who is right, and do not offer the sections below as support unless one is directly about what was asked, such as an arrest by the police. Tell the visitor in the language they wrote in. In Pidgin: ${gap.pidgin}`, ...found }
       : found;
   }
 }
