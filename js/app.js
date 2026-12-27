@@ -77,7 +77,7 @@ export class App {
       if (this.library) {
         this.followHash();
       } else {
-        this.showPage(["#changes", "#about"].includes(location.hash) ? location.hash.slice(1) : "home", location.hash);
+        this.showPage(location.hash === "#about" ? "about" : "home", location.hash);
       }
     };
     window.addEventListener("hashchange", turn);
@@ -583,16 +583,26 @@ export class App {
 
   /**
    * Show what the address names: a section (#s35), a subsection (#s35-4), a schedule
-   * (#sch-second), the contents (#contents), or another page (#changes, #about).
+   * (#sch-second), the contents (#contents), the list of what changed in
+   * the Constitution (#changes), or the other page (#about).
    */
   followHash() {
     const hash = decodeURIComponent(location.hash.slice(1));
-    if (hash === "changes" || hash === "about") {
+    if (hash === "about") {
       this.showPage(hash);
       return;
     }
     const wasHome = document.body.dataset.view === "home";
     this.showPage("home", hash);
+    if (hash === "changes") {
+      document.querySelector("#not-found").hidden = true;
+      this.showContents(true);
+      const log = document.querySelector("#changes");
+      log.open = true;
+      log.scrollIntoView({ block: "start" });
+      log.querySelector("summary").focus({ preventScroll: true });
+      return;
+    }
     const place = hash.match(/^s(\d+[A-Za-z]?)(?:-(\d+[A-Za-z]?))?$/);
     const act = this.library.acts.find((a) => hash === a.id || hash.startsWith(`${a.id}-`));
     if (act) {
@@ -627,9 +637,9 @@ export class App {
   }
 
   /**
-   * Show one of the site's three pages and mark it in the menu.
+   * Show one of the site's two pages and mark it in the menu.
    *
-   * :param view: "home", "changes" or "about".
+   * :param view: "home" or "about".
    * :param hash: What the address names on the home page, if anything.
    */
   showPage(view, hash = "") {
@@ -720,7 +730,7 @@ export class App {
    */
   close() {
     const from = this.from;
-    history.pushState(null, "", from?.closest("#changes-page") ? "#changes" : location.pathname + location.search);
+    history.pushState(null, "", from?.closest("#changes") ? "#changes" : location.pathname + location.search);
     this.followHash();
     from?.scrollIntoView({ block: "center" });
     from?.focus({ preventScroll: true });

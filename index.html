@@ -74,7 +74,6 @@
       <p class="name"><a class="brand" href="#">Civic Library</a> <span class="tagline">Your rights in Nigerian law, explained</span></p>
       <nav aria-label="Main">
         <a href="#" data-view="home" aria-current="page">Ask and read</a>
-        <a href="#changes" data-view="changes">What changed</a>
         <a href="#about" data-view="about">About</a>
       </nav>
     </header>
@@ -141,6 +140,11 @@
               <div data-book="contents">
                 <h2 id="contents-heading" tabindex="-1">The Constitution of Nigeria, 1999</h2>
                 <p id="currency-note" class="muted"></p>
+                <details id="changes" class="change-log">
+                  <summary>What has changed since 1999</summary>
+                  <p>The Constitution has been altered six times. The newest is first. Choose a section to read it.</p>
+                  <ol id="change-list" class="changes"></ol>
+                </details>
                 <nav id="chapter-list" aria-label="Chapters and sections"></nav>
                 <p class="key muted"><span class="altered-dot later" aria-hidden="true"></span> Changed by the Sixth Alteration in 2026. <span class="altered-dot" aria-hidden="true"></span> Changed between 2010 and 2023.</p>
               </div>
@@ -149,12 +153,6 @@
           </div>
         </section>
       </div>
-
-      <section id="changes-page" class="plain" data-page="changes" aria-labelledby="changes-heading" hidden>
-        <h1 id="changes-heading" tabindex="-1">What changed, and when</h1>
-        <p>The Constitution of 1999 has been altered six times. The newest is first. Choose a section to read it.</p>
-        <ol id="change-list" class="changes"></ol>
-      </section>
 
       <section id="about-page" class="plain" data-page="about" aria-labelledby="about-heading" hidden>
         <h1 id="about-heading" tabindex="-1">About this library</h1>
