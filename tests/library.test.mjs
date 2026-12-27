@@ -195,6 +195,33 @@ test("the page's note about a gap is in Pidgin when the question is", () => {
   assert.equal(Gap.noteFor("Can the police detain me?"), null);
 });
 
+test("yes or no opens an answer only when that was the question", () => {
+  const open = (text, asked) => AnswerNotice.plainOpening(text, asked);
+  for (const asked of ["I was sacked without notice.", "I was sacked without notice. What does the law say?", "Police don hold my brother. Wetin law talk?", "How do I get a refund?"]) {
+    assert.equal(open("Generally yes: your employer must give notice.", asked), "Your employer must give notice.", asked);
+  }
+  for (const asked of ["Can the police detain me for days?", "I was sacked without notice. Is that allowed?", "My boss sacked me, can he do that?", "Police fit hold person for five days?"]) {
+    assert.equal(open("Generally no: you must be taken to court.", asked), "Generally no: you must be taken to court.", asked);
+  }
+  assert.equal(open("No person may be tortured.", "Tell me about torture"), "No person may be tortured.");
+});
+
+test("a visitor is told when Legal Aid Finder was declined, blocked or failed", () => {
+  const tool = "legal_aid_finder";
+  assert.equal(PartnerNumbers.trouble(tool, "The user declined to contact legal-aid-finder.pages.dev."), PartnerNumbers.DECLINED);
+  assert.equal(PartnerNumbers.trouble(tool, "Error from tool 'legal_aid_finder': Failed to fetch"), PartnerNumbers.FAILED);
+  assert.equal(PartnerNumbers.trouble(tool, "Skipped Legal Aid Finder: a limit was reached."), PartnerNumbers.FAILED);
+  assert.equal(PartnerNumbers.trouble(tool, "Call the Legal Aid Council on 0805 989 0539."), "");
+  assert.equal(PartnerNumbers.trouble("website_get_section", "Error from tool"), "");
+});
+
+test("too many steps is not blamed on the connection", async () => {
+  const { ChatManners } = await import("../js/chat-manners.js");
+  assert.equal(ChatManners.trouble("⚠️ Agent civic_librarian used all 12 of its steps on tool calls and gave no answer.").text, "This question took too many steps. Try a shorter one.");
+  assert.match(ChatManners.trouble("⚠️ Could not reach https://example.org (CORS)").text, /Check your connection/);
+  assert.doesNotMatch(ChatManners.trouble("⚠️ agent 'x' not found").text, /connection/);
+});
+
 test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);

@@ -61,19 +61,19 @@ export class AssistantMount {
       status.classList.toggle("quiet", !needsKey);
       document.querySelector("#agent-app").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "Assistant needs your AI provider key. Add it below, under \"How this assistant works\"."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
         StarterQuestions.show(booted.engine);
       }
-      AnswerNotice.watch(booted.engine, library);
       new AgentSteps();
       AssistantMount.renameUnsaved();
       new ChatManners(([question]) => MatchingSections.list(library, question));
       CitationLinks.acts = library.acts;
       CitationLinks.watch(document.querySelector("#agent-app"));
       const partner = new PartnerNumbers(booted.engine);
+      AnswerNotice.watch(booted.engine, library, partner);
       PhoneLinks.watch(document.querySelector("#agent-app"), partner.numbers, () => (partner.loaded ? null : partner.loading));
       return booted.engine;
     } catch (error) {
@@ -406,21 +406,42 @@ export class AnswerNotice {
    *
    * :param engine: The runtime's engine, whose trace reports each model reply.
    * :param library: The loaded Library, to check quotes against, or null.
+   * :param numbers: The PartnerNumbers, to say when a partner's numbers could not be checked, or null.
    */
-  static watch(engine, library = null) {
+  static watch(engine, library = null, numbers = null) {
     const bar = document.querySelector("#agent-app .ns-inputbar");
     if (!bar || !engine.trace?.addEventListener) {
       return;
     }
     let last;
+    let partner = "";
+    let askedPartner = false;
     engine.trace.addEventListener("event", (event) => {
+      if (event.detail.kind === "tool_result") {
+        partner = PartnerNumbers.trouble(event.detail.tool, event.detail.preview) || partner;
+        askedPartner ||= PartnerNumbers.TOOL.test(event.detail.tool);
+      }
       if (event.detail.kind === "model_call" && event.detail.phase === "end") {
         last = event.detail;
       }
     });
     new MutationObserver(() => {
       const answer = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].pop();
+      if (bar.dataset.turnActive === "false" && partner && answer) {
+        const text = partner;
+        // Added after ChatManners has looked at the last message, which must still be the answer.
+        queueMicrotask(() => AnswerNotice.add(answer, `${text} `).append(AnswerNotice.helpLink("Open Legal Aid Finder yourself.")));
+      }
+      if (bar.dataset.turnActive === "false" && askedPartner && !partner && answer) {
+        numbers?.loading?.then(() => numbers.failed && AnswerNotice.add(answer, `${PartnerNumbers.UNCHECKED} `).append(AnswerNotice.helpLink("Open Legal Aid Finder yourself.")));
+      }
+      if (bar.dataset.turnActive === "false") {
+        partner = "";
+        askedPartner = false;
+      }
       if (bar.dataset.turnActive === "false" && last && answer) {
+        const asked = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop()?.textContent || "";
+        AnswerNotice.fixOpening(answer, asked);
         if (last.status !== "error" && AnswerNotice.isCut(last.finishReason, answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.TEXT);
         }
@@ -430,7 +451,6 @@ export class AnswerNotice {
         if (library && AnswerNotice.wrongQuotes(answer.textContent, library).length) {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
-        const asked = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop()?.textContent || "";
         const gap = last.status !== "error" && Gap.noteFor(asked);
         if (gap) {
           AnswerNotice.add(answer, `${gap} `).append(AnswerNotice.helpLink());
@@ -470,12 +490,55 @@ export class AnswerNotice {
   }
 
   /**
-   * A link to who can help when the library does not hold the law.
+   * Tell whether a message asks something that yes or no can answer, in English or Pidgin.
    *
+   * :param text: The visitor's message.
+   * :return: True when it does.
+   */
+  static asksYesNo(text) {
+    return /(?:^|[.!?,;:\n]\s*)(?:(?:so|and|but|then|please|abeg|hello|hi) )*(?:can|could|may|must|should|shall|will|would|is|isn't|are|aren't|am|was|were|do|does|don't|doesn't|did|has|have)\b(?! been)/i.test(text.trim())
+      || /\b(?:fit|suppose|allowed|legal|illegal|right|abi)\b[^.!]*\?\s*$/i.test(text) && !/\b(?:what|which|who|how|when|where|why|wetin|who dey|how far)\b/i.test(text);
+  }
+
+  /**
+   * Take "Generally yes" or "Generally no" off an answer to something that was not a yes or no
+   * question, where it confuses: "I was sacked without notice" has nothing to say yes to.
+   *
+   * :param text: The answer's opening words.
+   * :param asked: The visitor's message.
+   * :return: The words without it.
+   */
+  static plainOpening(text, asked) {
+    if (AnswerNotice.asksYesNo(asked)) {
+      return text;
+    }
+    return text.replace(/^\s*(?:generally|usually|mostly)?,?\s*(?:yes|no)\s*[:,.;\u2013\u2014-]\s*(?:but\s+|because\s+)?(\S)/i, (_, first) => first.toUpperCase());
+  }
+
+  /**
+   * Put the plain opening in the first words of an answer.
+   *
+   * :param answer: The answer's chat bubble.
+   * :param asked: The visitor's message.
+   */
+  static fixOpening(answer, asked) {
+    const first = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT, (n) => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)).nextNode();
+    if (first) {
+      const plain = AnswerNotice.plainOpening(first.nodeValue, asked);
+      if (plain !== first.nodeValue) {
+        first.nodeValue = plain;
+      }
+    }
+  }
+
+  /**
+   * A link to who can help when the library cannot.
+   *
+   * :param text: The link's words.
    * :return: The link.
    */
-  static helpLink() {
-    return Object.assign(document.createElement("a"), { href: "https://legal-aid-finder.pages.dev/", textContent: "Find free legal help in your state." });
+  static helpLink(text = "Find free legal help in your state.") {
+    return Object.assign(document.createElement("a"), { href: "https://legal-aid-finder.pages.dev/", textContent: text });
   }
 
   /**
@@ -747,6 +810,35 @@ export class CitationLinks {
  */
 export class PartnerNumbers {
   /**
+   * What the visitor reads when the partner did not help.
+   */
+  static DECLINED = "You chose not to contact Legal Aid Finder, so this answer has nothing from it.";
+  static FAILED = "Legal Aid Finder did not answer, so this answer has nothing from it.";
+  static UNCHECKED = "We could not check the phone numbers in this answer with Legal Aid Finder, so we removed them.";
+
+  /**
+   * The partner's name among the agents' tools.
+   */
+  static TOOL = /legal_aid_finder/;
+
+  /**
+   * Read from an agent's tool result whether the partner failed.
+   *
+   * :param tool: The tool's name.
+   * :param result: The start of its result, as the runtime writes it.
+   * :return: What to tell the visitor, or "" when it answered or was not asked.
+   */
+  static trouble(tool, result) {
+    if (!PartnerNumbers.TOOL.test(tool)) {
+      return "";
+    }
+    if (/^The user declined/.test(result)) {
+      return PartnerNumbers.DECLINED;
+    }
+    return /^(?:Error\b|Skipped\b)/.test(result) || !result.trim() ? PartnerNumbers.FAILED : "";
+  }
+
+  /**
    * The partner's host, as the runtime's trace names it, and its public data files.
    */
   static HOST = "legal-aid-finder.pages.dev";
@@ -761,8 +853,12 @@ export class PartnerNumbers {
     this.numbers = new Set();
     this.loading = null;
     this.loaded = false;
+    this.failed = false;
     engine.trace?.addEventListener?.("event", (event) => {
-      if (!this.loading && event.detail.kind === "agent_result" && event.detail.origin === PartnerNumbers.HOST) {
+      // After a failure, the partner's next answer is a chance to read them again.
+      if ((!this.loading || this.failed) && event.detail.kind === "agent_result" && event.detail.origin === PartnerNumbers.HOST) {
+        this.failed = false;
+        this.loaded = false;
         this.loading = this.load();
       }
     });
@@ -775,6 +871,9 @@ export class PartnerNumbers {
     try {
       const files = await Promise.all(PartnerNumbers.FILES.map(async (file) => {
         const response = await fetch(`https://${PartnerNumbers.HOST}/${file}`);
+        if (!response.ok) {
+          throw new Error(`${file}: ${response.status}`);
+        }
         return response.text();
       }));
       // Every whole number in the files' quotes is a phone number: "08059890539", "6472", "112".
@@ -784,6 +883,7 @@ export class PartnerNumbers {
       this.loaded = true;
     } catch (error) {
       console.warn("Could not read Legal Aid Finder's numbers", error);
+      this.failed = true;
       this.loaded = true;
     }
   }
