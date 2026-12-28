@@ -8,6 +8,7 @@ import { Gap } from "./js/acts.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
+import { ModelChoice } from "./js/model-choice.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -68,6 +69,7 @@ export class AssistantMount {
         StarterQuestions.show(booted.engine);
       }
       new AgentSteps();
+      new ModelChoice();
       AssistantMount.renameUnsaved();
       new ChatManners(([question]) => MatchingSections.list(library, question));
       CitationLinks.acts = library.acts;
@@ -391,7 +393,8 @@ export class AnswerNotice {
    */
   static COMPLETE = new Set(["stop", "tool_calls"]);
   static TEXT = "This answer stopped early, so part of it is missing. Open the sections it names to read them in full, or ask again.";
-  static QUOTE_TEXT = "Some words in quotation marks here are not exactly what the law says. Open the section to read the real wording before you rely on it.";
+  static QUOTE_TEXT = "The AI misquoted the law here, so we took out its wrong words or their quotation marks. Open the section to read the real wording.";
+  static REMOVED = "[words removed: they are not in the law]";
   static SOURCE_TEXT = "The Sixth Alteration wording here is from the Bill as sent to the State Houses of Assembly. We have not yet seen the Act as published in the Official Gazette.";
 
   static UNBACKED_TEXT = "Part of this answer rests on general ideas about the law, not on a section you can open. Do not rely on that part.";
@@ -448,7 +451,7 @@ export class AnswerNotice {
         if (AnswerNotice.needsSource(answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.SOURCE_TEXT);
         }
-        if (library && AnswerNotice.wrongQuotes(answer.textContent, library).length) {
+        if (library && AnswerNotice.fixQuotes(answer, library)) {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
         const gap = last.status !== "error" && Gap.noteFor(asked);
@@ -562,6 +565,84 @@ export class AnswerNotice {
    * :return: The quotes that do not match.
    */
   static wrongQuotes(text, library) {
+    return AnswerNotice.misquotes(text, library).map((x) => x.piece);
+  }
+
+  /**
+   * How much of a wrong quote must stand in the law in one unbroken run for it to pass as a loose
+   * retelling. Less than that is made up, even when it uses the law's phrases.
+   */
+  static CLOSE = 0.6;
+
+  /**
+   * How much of some words stands in the law in one unbroken run.
+   *
+   * :param words: The words, plain. The corpus must be ready.
+   * :return: The length of the longest run it holds, as a share of all the words.
+   */
+  static closeness(words) {
+    const list = words.split(" ");
+    let longest = 0;
+    for (let start = 0; start + longest < list.length; start += 1) {
+      while (start + longest < list.length && AnswerNotice.corpus.includes(` ${list.slice(start, start + longest + 1).join(" ")} `)) {
+        longest += 1;
+      }
+    }
+    return longest / list.length;
+  }
+
+  /**
+   * Take wrong quotes out of an answer, so nobody reads made-up words as the law. A quote that is
+   * nearly right stays as a retelling, without its quotation marks.
+   *
+   * :param answer: The answer's chat bubble, before its citations are linked.
+   * :param library: The loaded Library.
+   * :return: True when there was a wrong quote.
+   */
+  static fixQuotes(answer, library) {
+    const wrong = AnswerNotice.misquotes(answer.textContent, library);
+    const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+    for (const node of nodes) {
+      const before = node.nodeValue;
+      node.nodeValue = AnswerNotice.withoutWrong(before, wrong);
+      const item = node.parentElement?.closest("li, p");
+      if (node.nodeValue !== before && item?.textContent.trim() === AnswerNotice.REMOVED && item.previousElementSibling?.textContent.trim() === AnswerNotice.REMOVED) {
+        // One note is enough for a list of wrong quotes.
+        item.remove();
+      }
+    }
+    return wrong.length > 0;
+  }
+
+  /**
+   * A text without its wrong quotes.
+   *
+   * :param text: The text.
+   * :param wrong: What misquotes() gave.
+   * :return: The text, with made-up quotes replaced and near ones unmarked.
+   */
+  static withoutWrong(text, wrong) {
+    return text.replace(/["“]([^"“”]+)["”]/g, (whole, quote) => {
+      const found = wrong.filter((x) => x.quote === quote);
+      if (!found.length) {
+        return whole;
+      }
+      return found.every((x) => x.close) ? quote : AnswerNotice.REMOVED;
+    });
+  }
+
+  /**
+   * Find the quotes that are not the law's words.
+   *
+   * :param text: The answer's text.
+   * :param library: The loaded Library.
+   * :return: For each, its whole quote, the wrong piece, and whether it is close to the law.
+   */
+  static misquotes(text, library) {
     const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes, library.acts.map((a) => a.sections)]))} `;
     const wrong = [];
@@ -571,7 +652,7 @@ export class AnswerNotice {
       for (const piece of quote.split(/\.{3}|…|\[[^\]]*\]/)) {
         const words = plain(piece);
         if (words.split(" ").length >= 6 && !AnswerNotice.corpus.includes(` ${words} `)) {
-          wrong.push(piece.trim());
+          wrong.push({ quote, piece: piece.trim(), close: AnswerNotice.closeness(words) >= AnswerNotice.CLOSE });
         }
       }
     }

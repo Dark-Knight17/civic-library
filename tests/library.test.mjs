@@ -235,6 +235,25 @@ test("a report by email does not name the laws on violence, because sent mail st
   assert.doesNotMatch(report("Violence Against Persons Act Section 19", "vapp", "vapp-19"), /viol|vapp/i);
 });
 
+test("made-up quotes are taken out, and near ones lose their quotation marks", () => {
+  const madeUp = '"(a) in the case of a person arrested or detained in custody upon reasonable suspicion of having committed a criminal offence, other than an offence punishable with death, within a period of one day; or"';
+  const near = '"in any other case, within a period of two days or such longer period as in the circumstances may be considered by the court to be reasonable."';
+  const right = '"a period of two days or such longer period as in the circumstances may be considered by the court to be reasonable"';
+  const fix = (text) => AnswerNotice.withoutWrong(text, AnswerNotice.misquotes(text, library));
+  assert.equal(fix(`See ${madeUp}`), `See ${AnswerNotice.REMOVED}`);
+  assert.equal(fix(near), near.slice(1, -1));
+  assert.equal(fix(right), right);
+});
+
+test("the list of AI models leaves out what cannot answer, and puts the site's own first", async () => {
+  const { ModelChoice } = await import("../js/model-choice.js");
+  const host = "generativelanguage.googleapis.com";
+  const data = ["models/gemini-3.8-flash", "models/gemini-embedding-2", "models/gemini-3.8-flash-tts", "models/gemini-3.5-flash-lite", "models/veo-3"].map((id) => ({ id }));
+  assert.deepEqual(ModelChoice.suitable({ data }, host), ["models/gemini-3.5-flash-lite", "models/gemini-3.8-flash"]);
+  assert.equal(ModelChoice.isProvider("https://civic-library-proxy.civic-library.workers.dev/v1"), false);
+  assert.equal(ModelChoice.refusal(host, 400, [{ error: { message: "Bad key abc123" } }], "abc123"), `${host} did not accept this key (400). It said: "Bad key [key removed]"`);
+});
+
 test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);
