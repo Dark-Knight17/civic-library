@@ -259,7 +259,7 @@ test("the list of AI models leaves out what cannot answer, and puts the site's o
 test("the section that protects a child says it does not settle punishment", () => {
   const { results } = library.searchActs("my teacher beats me, I am a child").laws ? { results: library.searchActs("my teacher beats me, I am a child").laws.flatMap((law) => law.results) } : library.searchActs("my teacher beats me, I am a child");
   const eleven = results.find((x) => x.cite.startsWith("Child's Rights Act Section 11"));
-  assert.match(eleven.note, /does not name beating/);
+  assert.match(eleven.note, /^Only for a question about ordinary punishment\. If anyone is injured.*does not name beating/s);
 });
 
 test("an answer that rests on general principles is noticed", () => {

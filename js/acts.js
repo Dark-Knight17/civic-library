@@ -181,12 +181,13 @@ export class Act {
 
   /**
    * Notes to give with certain sections, by the Act's topic, when another law matters to the
-   * same thing. Each has the first and last section it goes with, and the section to see, if the library
-   * holds it.
+   * same thing. Each has the first and last section it goes with, the section to see, if the library
+   * holds it, and what only the agents read, on when to pass the note on.
    */
   static NOTES = {
     children: [
-      { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed." },
+      { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",
+        agents: "Only for a question about ordinary punishment. If anyone is injured (a wound, burn, blister, bleeding, bad pain), leave this note out completely: " },
     ],
     work: [
       { sections: [49, 53], ...CHILDREN },
@@ -375,7 +376,7 @@ export class Act {
     }
     const note = this.noteFor(result.section);
     if (note) {
-      out.note = note.see ? `${note.text} See ${note.see.act} Section ${note.see.section}.` : note.text;
+      out.note = `${note.agents || ""}${note.text}${note.see ? ` See ${note.see.act} Section ${note.see.section}.` : ""}`;
     }
     if (scope && this.scope) {
       out.who_it_covers = this.scope.text + (this.scope.section ? ` See ${this.cite(`Section ${this.scope.section}`)}.` : "");
