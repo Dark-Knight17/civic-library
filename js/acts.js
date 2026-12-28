@@ -120,7 +120,7 @@ export class Act {
       work: ["labour", "employed"], job: ["labour", "employed"], maid: ["domestic", "employed", "help"], househelp: ["domestic", "employed", "help"], housegirl: ["domestic", "employed", "help"], houseboy: ["domestic", "employed", "help"], house: ["domestic", "employed"], nanny: ["domestic", "employed", "help"], labour: ["labour"], factory: ["industrial"],
       sell: ["hawking", "sell"], hawk: ["hawking"], hawker: ["hawking"], street: ["hawking", "streets"], beg: ["begging"], almajiri: ["begging"], traffic: ["trafficking", "sell"],
       school: ["school"], fee: ["free", "education"], teacher: ["school", "education"], pregnant: ["pregnant", "education"], expel: ["education", "pregnant"],
-      beat: ["dignity", "injury", "abuse"], flog: ["dignity", "corporal", "subjected"], flogg: ["dignity", "corporal", "subjected"], beaten: ["dignity", "injury", "abuse"], cane: ["dignity", "corporal", "subjected"], punish: ["punishment", "corporal"], abuse: ["abuse", "abuses"], rape: ["rape", "intercourse"], rap: ["rape", "intercourse"], defile: ["rape", "intercourse"], sex: ["intercourse", "sexual"], molest: ["sexual", "abuses"], touch: ["sexual", "abuses"],
+      beat: ["dignity", "injury", "abuse"], flog: ["dignity", "corporal", "subjected"], flogg: ["dignity", "corporal", "subjected"], beaten: ["dignity", "injury", "abuse"], cane: ["dignity", "corporal", "subjected"], punish: ["punishment", "corporal"], abuse: ["abuse", "abuses"], rape: ["rape", "intercourse"], rap: ["rape", "intercourse"], defile: ["rape", "intercourse"], sex: ["intercourse", "sexual"], sleep: ["intercourse", "sexual"], slept: ["intercourse", "sexual"], man: [], girl: [], boy: [], molest: ["sexual", "abuses"], touch: ["sexual", "abuses"],
       police: ["apprehension", "detention"], arrest: ["apprehension", "detention"], detain: ["detention"], cell: ["detention"], prison: ["imprisoned", "punishment"], jail: ["imprisoned", "punishment"], steal: ["offence", "offender"], court: ["court"], lawyer: ["legal", "counsel"],
       custody: ["custody"], divorce: ["custody"], father: ["father", "custody"], mother: ["mother", "custody"], maintain: ["maintenance"], support: ["maintenance"], upkeep: ["maintenance"], abandon: ["maintenance", "care"], money: ["maintenance"],
       vaccine: ["immunisation", "immunised"], vaccination: ["immunisation", "immunised"], immunise: ["immunisation"], immunize: ["immunisation"], hospital: ["health"], sick: ["health"], doctor: ["health"], kidnap: ["remove", "abduction"], take: ["remove", "custody"], tattoo: ["tattoo"], mark: ["mark"], drug: ["narcotic"], soldier: ["armed", "recruited"], phone: ["privacy"], photo: ["photograph", "publish"], picture: ["photograph", "publish"], loan: ["contract", "loan"], contract: ["contract"], inherit: ["estate", "intestate"],
@@ -185,11 +185,11 @@ export class Act {
    * holds it, and what only the agents read, on when to pass the note on.
    */
   static NOTES = {
-    children: [
+    child: [
       { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",
         agents: "Only for a question about ordinary punishment. If anyone is injured (a wound, burn, blister, bleeding, bad pain), leave this note out completely: " },
     ],
-    work: [
+    labour: [
       { sections: [49, 53], ...CHILDREN },
       { sections: [59, 65], ...CHILDREN },
     ],
@@ -234,8 +234,8 @@ export class Act {
 
   /**
    * Pick and order the Acts that a question's place calls for. A law of one state comes first for
-   * that state, and is left out for the others. The Act for Abuja stays for
-   * the rest, as the model for most states' own, and a law that the question names always stays.
+   * that state, takes the place of a federal Act on the same subject there, and is left out for the
+   * others. The Act for Abuja stays for the rest, as the model for most states' own, and a law that the question names always stays.
    *
    * :param acts: The Acts on the question's subject.
    * :param query: The question.
@@ -243,11 +243,14 @@ export class Act {
    */
   static forPlace(acts, query) {
     const place = Act.placeOf(query);
+    const named = (a) => query.toLowerCase().replace(/’/g, "'").includes(a.short.toLowerCase());
     if (!place) {
-      return acts;
+      // Without a state, the federal Act answers, and its scope says that a state has its own version.
+      return acts.filter((a) => named(a) || !a.state || !acts.some((b) => !b.state && b.topic === a.topic));
     }
     const local = acts.filter((a) => a.state === place);
-    return [...local, ...acts.filter((a) => !local.includes(a) && (!a.state || (a.state === "Abuja" && !local.length) || query.toLowerCase().includes(a.short.toLowerCase())))];
+    const replaced = (a) => !a.state && local.some((b) => b.topic === a.topic) && !named(a);
+    return [...local, ...acts.filter((a) => !local.includes(a) && !replaced(a) && (!a.state || (a.state === "Abuja" && !local.length) || named(a)))];
   }
 
   /**
@@ -345,7 +348,7 @@ export class Act {
     return this.own({
       ...rest, law: this.name, part: Act.partName(section), source_page: this.pageUrl(section),
       link: this.link(found.section, subsection ? `(${subsection.replace(/[()\s]/g, "")})` : ""),
-      ...(section.extract ? { note: "These are only some of this section's definitions." } : {}),
+      ...(section.extract ? { note: section.title.startsWith("Interpretation") ? "These are only some of this section's definitions." : "This is only part of this section." } : {}),
     });
   }
 
@@ -356,7 +359,7 @@ export class Act {
    * :return: The note, with its text and the section to see, or undefined.
    */
   noteFor(number) {
-    return (Act.NOTES[this.topic] || []).find(({ sections: [from, to] }) => +number >= from && +number <= to);
+    return (Act.NOTES[this.id] || []).find(({ sections: [from, to] }) => +number >= from && +number <= to);
   }
 
   /**
@@ -388,6 +391,9 @@ export class Act {
     return out;
   }
 }
+
+// The Lagos law's section on dignity says the same as the federal Act's.
+Act.NOTES.lagoschild = [{ ...Act.NOTES.child[0], sections: [10, 10] }];
 
 // A state law on violence at home answers the same questions as the Act for Abuja.
 Act.TOPICS.home = Act.TOPICS.violence;

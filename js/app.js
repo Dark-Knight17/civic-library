@@ -794,7 +794,7 @@ export class App {
    * :return: The mailto address.
    */
   static reportAddress(email, name, act, id) {
-    const quiet = ["vapp", "lagos"].includes(act);
+    const quiet = ["vapp", "lagos", "child", "lagoschild"].includes(act);
     const subject = quiet ? "Civic Library: a mistake" : `Civic Library: a mistake in ${name}`;
     const body = quiet ? "What is wrong, and in which section?\n\n" : `Page: https://civic-library.pages.dev/#${id}\n\nWhat is wrong?\n\n`;
     return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

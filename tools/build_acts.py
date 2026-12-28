@@ -130,6 +130,28 @@ ACTS = [{
     "topic": "home",
     "next": "To ask a court for a protection order in Lagos, see Lagos Domestic Violence Law Section 2. Someone else can apply for you: Section 2(3).",
 }, {
+    "id": "lagoschild",
+    "short": "Lagos Child's Rights Law",
+    "name": "Child's Rights Law of Lagos State, 2007",
+    "shelf": "Lagos Child's Rights Law",
+    # In this print section 207 has a second subsection (2) after (7), which stays inside (7) here.
+    "file": "lagos-childs-rights-law-2015.txt",
+    "source": {
+        "edition": "Ch. C7, Laws of Lagos State, 2015, Volume 3",
+        "publisher": "Lagos State Domestic and Sexual Violence Agency",
+        "url": "https://lagosdsva.org/wp-content/uploads/2025/01/C7_Childs-Right-Law.pdf",
+    },
+    "holds": "The parts on a child's rights, child marriage, work, abuse, custody, court and children accused of an offence: sections 1 to 30, 62 to 66, 68, 142 to 144, 147, 190, 191, 196 to 200, 202, 207 and 208, the main penalties in section 210 and some definitions from section 261. The parts on care orders, fostering, adoption, day care and children's homes are not here. The print's misprints are kept.",
+    "scope": {
+        "text": "This is a Lagos State law. In Lagos it applies in place of the federal Child's Rights Act.",
+    },
+    "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
+    "state": "Lagos",
+    "sections": 52,
+    "open": "",
+    "topic": "children",
+    "next": "In Lagos, a child has the right to a lawyer and to free legal aid in the Family Court: see Lagos Child's Rights Law Section 142.",
+}, {
     "id": "labour",
     "short": "Labour Act",
     "name": "Labour Act",

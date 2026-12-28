@@ -386,6 +386,8 @@ test("a citation links to the law it names", () => {
   }
   assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
   assert.deepEqual(link("Lagos Domestic Violence Law Section 2(1) and Section 15 of the Lagos State Protection Against Domestic Violence Law"), ["#lagos-2-1", "#lagos-15"]);
+  assert.deepEqual(link("Lagos Child's Rights Law Section 20, Section 27 of the Child's Rights Law of Lagos State, and Child's Rights Act Section 21"), ["#lagoschild-20", "#lagoschild-27", "#child-21"]);
+  assert.deepEqual(link("Lagos State Child’s Rights Law Section 10(1)"), ["#lagoschild-10-1"]);
   assert.deepEqual(link("VAPP Act Section 19(1) and Section 28 of the Violence Against Persons (Prohibition) Act"), ["#vapp-19-1", "#vapp-28"]);
   assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
   assert.equal(CitationLinks.unescaped('Section 21: \\"No person\\" and \\\\"valid\\\\"'), 'Section 21: "No person" and "valid"');
@@ -513,6 +515,29 @@ test("the Lagos law is whole, and answers for Lagos only", () => {
   assert.ok(first("how do I get a protection order").includes("2"));
   assert.ok(first("he broke the protection order").includes("15"));
   assert.ok(first("which court for domestic violence").includes("12"));
+});
+
+test("the Lagos law on children stands in for the federal Act in Lagos only", () => {
+  const lagos = library.act("Lagos Child's Rights Law");
+  assert.equal(lagos.section("20").text, "A child will not be capable of contracting a valid marriage. Accordingly, a marriage so contracted will be null and void and of no effect whatsoever.");
+  assert.match(lagos.section("210").text, /section 27 of this Law will be guilty of an offence and liable on conviction to imprisonment for life/);
+  const laws = (q, state = "") => library.searchActs(q, 5, state).laws.map((l) => l.law);
+  const q = "can a 15 year old be married off";
+  const has = (list, name) => list.some((l) => l.startsWith(name));
+  assert.ok(has(laws(q, "Lagos"), "Child's Rights Law of Lagos") && !has(laws(q, "Lagos"), "Child's Rights Act"));
+  assert.ok(has(laws(q, "Kano"), "Child's Rights Act") && !has(laws(q, "Kano"), "Child's Rights Law"));
+  assert.ok(has(laws(q), "Child's Rights Act") && !has(laws(q), "Child's Rights Law"));
+  const first = (words, n) => assert.ok(library.searchActs(words, 5, "Lagos").laws.find((l) => l.law.startsWith("Child's Rights Law")).results.slice(0, 3).some((r) => n.includes(r.section)), words);
+  first(q, ["20", "21"]);
+  first("my teacher beats me at school", ["10"]);
+  first("can my child sell things on the street", ["26"]);
+  first("police arrested my 14 year old son", ["197", "198"]);
+  first("who gets custody of my child after divorce", ["62", "64", "65"]);
+  first("the father does not pay for his child", ["13", "62"]);
+  first("does my child have a right to go to school", ["14"]);
+  first("a man slept with a 14 year old girl", ["27"]);
+  assert.match(lagos.getSection("10").note, /ordinary punishment/);
+  assert.match(lagos.getSection("210").note, /only part of this section/);
 });
 
 test("each Act's next step names sections it has", () => {
