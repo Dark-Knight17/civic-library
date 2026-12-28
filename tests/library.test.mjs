@@ -256,6 +256,12 @@ test("the list of AI models leaves out what cannot answer, and puts the site's o
   assert.equal(ModelChoice.refusal(host, 400, [{ error: { message: "Bad key abc123" } }], "abc123"), `${host} did not accept this key (400). It said: "Bad key [key removed]"`);
 });
 
+test("the section that protects a child says it does not settle punishment", () => {
+  const { results } = library.searchActs("my teacher beats me, I am a child").laws ? { results: library.searchActs("my teacher beats me, I am a child").laws.flatMap((law) => law.results) } : library.searchActs("my teacher beats me, I am a child");
+  const eleven = results.find((x) => x.cite.startsWith("Child's Rights Act Section 11"));
+  assert.match(eleven.note, /does not name beating/);
+});
+
 test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);

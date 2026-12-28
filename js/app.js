@@ -891,7 +891,9 @@ export class App {
     const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
     const note = act.noteFor(number);
     const aside = note ? [Object.assign(document.createElement("p"), { className: "scope", textContent: `${note.text} ` })] : [];
-    aside[0]?.append(Object.assign(document.createElement("a"), { href: `#${note.see.id}-${note.see.section}`, textContent: `Read ${note.see.act} Section ${note.see.section}` }));
+    if (note?.see) {
+      aside[0].append(Object.assign(document.createElement("a"), { href: `#${note.see.id}-${note.see.section}`, textContent: `Read ${note.see.act} Section ${note.see.section}` }));
+    }
     this.reader.replaceChildren(where, h, ...App.scopeNote(act, number), ...aside, this.column("", section.subsections, { address: `${act.id}-${section.number}` }));
     this.appendHistory([], act.pageUrl(section));
     this.reader.querySelector(".sources a").textContent = "See this page in the official copy";
