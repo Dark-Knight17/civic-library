@@ -4,7 +4,7 @@
 // Every action on this site only reads, so no action needs the confirmation dialog, and
 // this file does not import the page script.
 import { Library } from "./js/library.js";
-import { Gap } from "./js/acts.js";
+import { Act, Gap } from "./js/acts.js";
 import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
@@ -430,6 +430,13 @@ export class AnswerNotice {
     });
     new MutationObserver(() => {
       const answer = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].pop();
+      if (bar.dataset.turnActive === "false" && (last?.status === "error" || answer?.matches(".trouble") || answer?.textContent.startsWith("⚠️"))) {
+        // No answer came, so there is no law, quote or partner's reply in it to check.
+        partner = "";
+        askedPartner = false;
+        last = undefined;
+        return;
+      }
       if (bar.dataset.turnActive === "false" && partner && answer) {
         const text = partner;
         // Added after ChatManners has looked at the last message, which must still be the answer.
@@ -681,6 +688,11 @@ export class AnswerNotice {
  */
 export class MatchingSections {
   /**
+   * Words that ask for a person to help, not for the law.
+   */
+  static HELP = /\bwho (?:can|could|will|go|fit|go fit) help|\bfree (?:legal )?(?:help|aid|lawyers?)\b|\blegal aid\b|\blawyers?\b/i;
+
+  /**
    * How many sections to offer.
    */
   static COUNT = 4;
@@ -697,6 +709,12 @@ export class MatchingSections {
     if (gap) {
       const note = Object.assign(document.createElement("p"), { textContent: `${gap} ` });
       note.append(AnswerNotice.helpLink());
+      return [note];
+    }
+    if (MatchingSections.HELP.test(question)) {
+      const place = Act.placeOf(question) === "Lagos" ? "#lagos" : "";
+      const note = Object.assign(document.createElement("p"), { textContent: "To find who to call without the AI: " });
+      note.append(Object.assign(document.createElement("a"), { href: `https://legal-aid-finder.pages.dev/${place}`, textContent: place ? "see free legal help in Lagos" : "choose your state on Legal Aid Finder" }), ".");
       return [note];
     }
     // The best of each law in turn, so that a question about the police shows both the
