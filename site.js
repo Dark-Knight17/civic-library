@@ -402,7 +402,12 @@ export class AnswerNotice {
   /**
    * Words a model uses when it states a rule without a section behind it.
    */
-  static UNBACKED = /\b(?:(?:general|basic|broad|established) (?:legal |law )?(?:principles?|rules?)|legal principles?|principles? of (?:law|fairness|justice|natural justice)|common law|(?:in|under) most states|generally (?:illegal|unlawful|against the law|not allowed|considered))\b/i;
+  static UNBACKED = /\b(?:(?:general|basic|broad|established) (?:legal |law )?(?:principles?|rules?)|legal principles?|principles? of (?:law|fairness|justice|natural justice)|common law|(?:in|under) most states)\b/i;
+
+  /**
+   * Words that state a rule loosely. They are fine beside a section, and a guess without one.
+   */
+  static LOOSE = /\bgenerally (?:illegal|unlawful|against the law|not allowed|considered)\b/i;
 
   /**
    * Check each answer when its turn ends.
@@ -496,7 +501,8 @@ export class AnswerNotice {
    * :return: True when it does.
    */
   static isUnbacked(text) {
-    return AnswerNotice.UNBACKED.test(text.replace(/["“][^"“”]*["”]/g, ""));
+    const own = text.replace(/["“][^"“”]*["”]/g, "");
+    return AnswerNotice.UNBACKED.test(own) || (AnswerNotice.LOOSE.test(own) && !/\bsections?\s*\d/i.test(own));
   }
 
   /**

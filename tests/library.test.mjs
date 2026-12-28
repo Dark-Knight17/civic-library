@@ -260,6 +260,7 @@ test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);
   assert.equal(AnswerNotice.isUnbacked("Generally no: you must be taken to court within one or two days (Section 35(4))."), false);
+  assert.equal(AnswerNotice.isUnbacked("Beating a child is generally not allowed. See Child's Rights Act Section 11."), false);
   assert.equal(AnswerNotice.isUnbacked('Section 6 speaks of "the common law powers of a court".'), false);
 });
 
