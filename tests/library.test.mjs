@@ -220,10 +220,12 @@ test("too many steps is not blamed on the connection", async () => {
   assert.equal(ChatManners.trouble("⚠️ Agent civic_librarian used all 12 of its steps on tool calls and gave no answer.").text, "This question took too many steps. Try a shorter one.");
   assert.match(ChatManners.trouble("⚠️ Could not reach https://example.org (CORS)").text, /Check your connection/);
   const google = (rest) => ChatManners.trouble(`⚠️ The AI provider at generativelanguage.googleapis.com ${rest}`).text;
-  assert.match(google('refused the request (HTTP 400). It said: "Please pass a valid API key"'), /did not accept your key\. It said: "Please pass a valid API key"/);
-  assert.match(google('refused the request (HTTP 403). Check the key and the model in ⚙ AI model settings. It said: "Requests from referer <empty> are blocked."'), /are blocked/);
-  assert.match(google('has reached its limit (HTTP 429). Wait a minute and try again.'), /your key has reached its limit/);
-  assert.match(google('refused the request (HTTP 404). It said: "models/x is not found"'), /could not use the chosen model/);
+  assert.match(google('refused the request (HTTP 400). It said: "Please pass a valid API key"'), /^Google did not accept your key\./);
+  assert.match(google('refused the request (HTTP 403). Check the key and the model in ⚙ AI model settings. It said: "Requests from referer <empty> are blocked."'), /did not accept your key/);
+  assert.match(google('has reached its limit (HTTP 429). Wait a minute and try again.'), /key has reached its limit/);
+  assert.match(google('refused the request (HTTP 404). It said: "models/x is not found"'), /cannot use the model/);
+  const limit = ChatManners.trouble('⚠️ The AI provider at generativelanguage.googleapis.com has reached its limit (HTTP 429). Wait. It said: "You exceeded your current quota, please check your plan."');
+  assert.deepEqual([limit.said, limit.free, limit.text.includes("quota")], ["You exceeded your current quota, please check your plan.", true, false]);
   assert.match(ChatManners.trouble("⚠️ The AI provider at civic-library-proxy.civic-library.workers.dev is busy or unavailable (HTTP 503).").text, /free AI is very busy/);
   assert.doesNotMatch(ChatManners.trouble("⚠️ agent 'x' not found").text, /connection/);
 });
