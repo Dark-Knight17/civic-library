@@ -222,6 +222,13 @@ test("too many steps is not blamed on the connection", async () => {
   assert.doesNotMatch(ChatManners.trouble("⚠️ agent 'x' not found").text, /connection/);
 });
 
+test("a report by email does not name the laws on violence, because sent mail stays on the phone", async () => {
+  const { App } = await import("../js/app.js");
+  const report = (...open) => decodeURIComponent(App.reportAddress("a@b.c", ...open));
+  assert.match(report("Section 35", "", "s35"), /a mistake in Section 35.*#s35/s);
+  assert.doesNotMatch(report("Violence Against Persons Act Section 19", "vapp", "vapp-19"), /viol|vapp/i);
+});
+
 test("an answer that rests on general principles is noticed", () => {
   assert.equal(AnswerNotice.isUnbacked("Under general legal principles, a landlord cannot do this."), true);
   assert.equal(AnswerNotice.isUnbacked("E dey generally illegal to lock person out."), true);

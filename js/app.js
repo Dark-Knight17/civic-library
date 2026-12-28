@@ -770,6 +770,37 @@ export class App {
   }
 
   /**
+   * A line that reports a mistake in what is open, by email.
+   *
+   * :param name: What is open, such as "Section 35".
+   * :param act: The open Act's id, or "" for the Constitution.
+   * :param id: Its address on this page.
+   * :return: The line.
+   */
+  static reportLine(name, act, id) {
+    const line = Object.assign(document.createElement("p"), { className: "sources" });
+    line.append(Object.assign(document.createElement("a"), { href: App.reportAddress(document.querySelector("#contact-email").textContent, name, act, id), textContent: "Report a mistake on this page" }));
+    return line;
+  }
+
+  /**
+   * The email link that reports a mistake. A sent email stays on the phone, so it does not name the
+   * laws on violence, for someone whose phone is checked at home.
+   *
+   * :param email: Who reads the reports.
+   * :param name: What is open.
+   * :param act: The open Act's id, or "".
+   * :param id: Its address on this page.
+   * :return: The mailto address.
+   */
+  static reportAddress(email, name, act, id) {
+    const quiet = ["vapp", "lagos"].includes(act);
+    const subject = quiet ? "Civic Library: a mistake" : `Civic Library: a mistake in ${name}`;
+    const body = quiet ? "What is wrong, and in which section?\n\n" : `Page: https://civic-library.pages.dev/#${id}\n\nWhat is wrong?\n\n`;
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  /**
    * Point Previous and Next at the neighbours of what is open.
    *
    * :param id: The open section's or schedule's address, such as "s35", or "" for the contents.
@@ -788,6 +819,9 @@ export class App {
       link.href = `#${neighbour}`;
       link.setAttribute("aria-label", `${word}: ${name(neighbour)}`);
     };
+    if (id) {
+      this.reader.append(App.reportLine(name(id), this.act?.id || "", id));
+    }
     point("#book-prev", at > 0 ? order[at - 1] : "", "Previous");
     point("#book-next", at >= 0 ? order[at + 1] : "", "Next");
     const contents = document.querySelector("#book-contents");

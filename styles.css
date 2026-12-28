@@ -172,6 +172,7 @@ button:hover { background: var(--action-dark); }
 .plain h2 { font-size: 1.3rem; margin: 28px 0 6px; }
 .plain p { max-width: 68ch; }
 .plain h1 + p { margin-top: 8px; }
+.plain p + p { margin-top: 10px; }
 .mcp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .mcp code { background: #fff; border: 1px solid var(--muted); border-radius: 6px; padding: 9px 12px; overflow-wrap: anywhere; font-size: 0.98rem; }
 .changes { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 14px; }
