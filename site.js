@@ -774,7 +774,10 @@ export class MatchingSections {
     }
     // The best of each law in turn, so that a question about the police shows both the
     // Constitution and the Police Act.
-    const lists = library.booksFor(question).map((book) => book.search(question, MatchingSections.COUNT)).map((found) => found.results || []);
+    // Renting is a matter for the state's law, so the Constitution only adds noise there.
+    const books = library.booksFor(question);
+    const renting = books.filter((book) => book.topic === "rent");
+    const lists = (renting.length ? renting : books).map((book) => book.search(question, MatchingSections.COUNT)).map((found) => found.results || []);
     const results = Array.from({ length: MatchingSections.COUNT }, (_, i) => lists.map((l) => l[i])).flat().filter(Boolean).slice(0, MatchingSections.COUNT);
     if (!results.length) {
       return [];
