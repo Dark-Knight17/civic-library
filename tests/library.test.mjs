@@ -243,6 +243,7 @@ test("made-up quotes are taken out, and near ones lose their quotation marks", (
   const right = '"a period of two days or such longer period as in the circumstances may be considered by the court to be reasonable"';
   const fix = (text) => AnswerNotice.withoutWrong(text, AnswerNotice.misquotes(text, library));
   assert.equal(fix(`See ${madeUp}`), `See ${AnswerNotice.REMOVED}`);
+  assert.equal(fix(`The police must bring you to court. Section 35(5): ${madeUp}`), "The police must bring you to court. Section 35(5).");
   assert.equal(fix(near), near.slice(1, -1));
   assert.equal(fix(right), right);
 });
@@ -417,6 +418,8 @@ test("the Labour Act keeps its words, and says who it covers", () => {
   assert.match(labour.section("91").text, /persons exercising administrative, executive, technical or professional functions/);
   const work = (query) => library.searchActs(query, 3).laws.find((l) => l.law === "Labour Act").results.map((r) => r.section);
   assert.ok(work("an agent wants to take me to work abroad").some((n) => Number(n) >= 23 && Number(n) <= 48));
+  assert.deepEqual(library.searchActs("If I report my boss to the labour officer, will he know it was me?", 1).laws.map((l) => l.law + " " + l.results[0].section), ["Labour Act 77"]);
+  assert.equal(work("tricked into working abroad")[0], "45");
   assert.ok(work("I was sacked without notice").includes("11"));
   assert.ok(work("they have not paid my salary").some((n) => ["1", "15", "81"].includes(n)));
   assert.match(labour.section("77").text, /absolutely confidential the source of any complaint/);

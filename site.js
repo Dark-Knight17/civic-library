@@ -639,7 +639,10 @@ export class AnswerNotice {
    * :return: The text, with made-up quotes replaced and near ones unmarked.
    */
   static withoutWrong(text, wrong) {
-    return text.replace(/["“]([^"“”]+)["”]/g, (whole, quote) => {
+    const madeUp = (quote) => wrong.some((x) => x.quote === quote) && !wrong.filter((x) => x.quote === quote).every((x) => x.close);
+    // After its citation, at the end of a line, a made-up quote goes without a trace: the notice below the answer tells of it.
+    const ended = text.replace(/(\S): ["“]([^"“”]+)["”]\.?(?=\s*$)/, (whole, before, quote) => (/\d|\)/.test(before) && madeUp(quote) ? `${before}.` : whole));
+    return ended.replace(/["“]([^"“”]+)["”]/g, (whole, quote) => {
       const found = wrong.filter((x) => x.quote === quote);
       if (!found.length) {
         return whole;
