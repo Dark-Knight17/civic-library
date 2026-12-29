@@ -1160,6 +1160,9 @@ export class App {
     const cuts = [];
     for (const number of App.ROMAN) {
       const at = piece.text.indexOf(`(${number}) `, cuts.at(-1) || 0);
+      if (at < 0 && number === "xx") {
+        continue; // The Police Act's list of ranks is printed without one.
+      }
       if (at < 0 || (at > 0 && !/[—:;,.] (?:and |or )?$/.test(piece.text.slice(0, at)))) {
         break;
       }
@@ -1175,7 +1178,8 @@ export class App {
   /**
    * The numbers of a list inside a lettered paragraph.
    */
-  static ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"];
+  static ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv",
+    "xvi", "xvii", "xviii", "xix", "xx", "xxi", "xxii", "xxiii", "xxiv", "xxv", "xxvi", "xxvii"];
 
   /**
    * Put two columns side by side (stacked on narrow screens).
