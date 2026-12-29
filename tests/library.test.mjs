@@ -411,10 +411,15 @@ test("the Police Act and the Anti-Torture Act keep the shape and the words of th
 test("the Labour Act keeps its words, and says who it covers", () => {
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
   const labour = library.act("Labour Act");
-  assert.deepEqual(labour.sections.map((s) => s.number), [...range(1, 22), ...range(49, 65), ...range(71, 74), ...range(80, 89), "91", "92"]);
+  assert.deepEqual(labour.sections.map((s) => s.number), [...range(1, 92), "S1"]);
   assert.match(labour.section("11").text, /\(d\) one month, where the contract had continued for five years or more\./);
   assert.match(labour.section("54").text, /not less than fifty per cent of the wages/);
   assert.match(labour.section("91").text, /persons exercising administrative, executive, technical or professional functions/);
+  const work = (query) => library.searchActs(query, 3).laws.find((l) => l.law === "Labour Act").results.map((r) => r.section);
+  assert.ok(work("an agent wants to take me to work abroad").some((n) => Number(n) >= 23 && Number(n) <= 48));
+  assert.ok(work("I was sacked without notice").includes("11"));
+  assert.ok(work("they have not paid my salary").some((n) => ["1", "15", "81"].includes(n)));
+  assert.match(labour.section("77").text, /absolutely confidential the source of any complaint/);
   assert.match(library.getActSection("Labour Act", "11", "2").who_it_covers, /manual or clerical work/);
   assert.match(library.searchActs("I was sacked without notice").laws[0].who_it_covers, /manual or clerical work/);
   assert.match(library.getActSection("Labour Act", "59").note, /Child's Rights Act/);
@@ -550,7 +555,7 @@ test("the Lagos law on children stands in for the federal Act in Lagos only", ()
   assert.match(one.text, /^2\.\n\(1\) If on an application by a person who has attained the age of eighteen/);
   assert.match(library.getActSection("Lagos Child's Rights Law", "Schedule 1").note, /its text is cut/);
   assert.equal(library.getActSection("Lagos Child's Rights Law", "Schedule 12").ok, false);
-  assert.equal(library.getActSection("Labour Act", "Schedule 1").ok, false);
+  assert.equal(library.getActSection("Labour Act", "Schedule 2").ok, false);
   assert.deepEqual(lagos.section("207").subsections.at(-1), { label: "", text: "(2) In this section, a ‘‘fit and proper person’’ includes an appropriate authority." });
   assert.deepEqual(lagos.section("116").chapter, { number: "", title: "Adoption", range: "115 to 135" });
   assert.match(lagos.getSection("10").note, /ordinary punishment/);
