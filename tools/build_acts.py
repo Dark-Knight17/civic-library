@@ -21,8 +21,12 @@ ACTS = [{
         "publisher": "Federal Competition and Consumer Protection Commission",
         "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf",
     },
-    "holds": "The parts that protect consumers: sections 1 and 2, Parts XV to XVII (sections 114 to 155) and the definitions they use from section 167. The parts on competition, mergers and running the Commission are not here.",
-    "sections": 45,
+    "holds": "The whole Act, 168 sections, and its two Schedules.",
+    "sections": 168,
+    "main": [1, 2, *range(114, 156), 167],
+    "schedules": {"file": "fccpa-2018-schedules.txt", "titles": ["Professional associations", "Transitional provisions"], "main": [], "aside": 0.2},
+    "aside": 0.2,
+    "weights": {"167": 0.6},
     "open": "XV",
     "topic": "goods",
     "next": "To complain, see FCCPA Section 146.",
@@ -285,7 +289,7 @@ def read_schedules(path, facts):
         if line.startswith("@schedule "):
             number, page = [f.strip() for f in line.removeprefix("@schedule ").split("|")]
             out.append({"number": f"S{number}", "title": facts["titles"][int(number) - 1], "pdf_page": int(page), "extract": False, "subsections": [],
-                        "part": {"number": "", "title": "Schedules", "range": f"1 to {len(facts['titles'])}" if len(facts["titles"]) > 1 else "1"}, **({} if number in facts["main"] else {"aside": True})})
+                        "part": {"number": "", "title": "Schedules", "range": f"1 to {len(facts['titles'])}" if len(facts["titles"]) > 1 else "1"}, **({} if number in facts["main"] else {"aside": facts.get("aside", 0.5)})})
         else:
             kind = {"heading": True} if line.startswith("# ") else {"form": True} if "\\n" in line else {}
             out[-1]["subsections"].append({"label": "", "text": line.removeprefix("# ").replace("\\n", "\n"), **kind})
@@ -331,7 +335,10 @@ def main(target):
         check(act, sections)
         for s in sections if "main" in act else []:
             if int(s["number"]) not in act["main"]:
-                s["aside"] = True
+                s["aside"] = act.get("aside", 0.5)
+        for s in sections:
+            if s["number"] in act.get("weights", {}):
+                s["aside"] = act["weights"][s["number"]]
         starts = [*act.get("groups", {}), len(sections) + 1]
         for first, after in zip(starts, starts[1:]):
             for s in sections[first - 1:after - 1]:

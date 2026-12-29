@@ -311,7 +311,8 @@ export class Library {
   }
 
   /**
-   * Index each subsection (or each section without subsections) for BM25 search.
+   * Index each subsection (or each section without subsections) for BM25 search. An aside counts only
+   * by its weight when words are counted, so an Act's official sections hardly change how the others rank.
    */
   buildIndex() {
     this.docs = [];
@@ -334,11 +335,12 @@ export class Library {
         const doc = { section, label: part.label, text: part.text, counts, length: words.length + 3 * titleTokens.length };
         this.docs.push(doc);
         for (const w of counts.keys()) {
-          this.df.set(w, (this.df.get(w) || 0) + 1);
+          this.df.set(w, (this.df.get(w) || 0) + (section.aside || 1));
         }
       }
     }
-    this.avgLength = this.docs.reduce((n, d) => n + d.length, 0) / this.docs.length;
+    this.count = this.docs.reduce((n, d) => n + (d.section.aside || 1), 0);
+    this.avgLength = this.docs.reduce((n, d) => n + d.length * (d.section.aside || 1), 0) / this.count;
   }
 
   /**
@@ -403,7 +405,7 @@ export class Library {
       return { ok: false, reason: "The search needs at least one meaningful word, such as 'arrest' or 'freedom of expression'." };
     }
     const terms = this.queryTerms(query);
-    const n = this.docs.length;
+    const n = this.count;
     const k1 = 1.2;
     const b = 0.75;
     const scored = [];
@@ -440,13 +442,13 @@ export class Library {
         // Parts that match more of the visitor's words rank higher, and wording that a later
         // change replaced ranks lower. So does a section that an Act marks as an aside.
         const replaced = !doc.section.version && this.newSections.has(doc.section.number);
-        scored.push({ doc, own, related, score: score * (1 + matched / groups.length) * (replaced || doc.section.aside ? 0.5 : 1) });
+        scored.push({ doc, own, related, first: own > 0 && !doc.section.aside, score: score * (1 + matched / groups.length) * (replaced ? 0.5 : 1) * (doc.section.aside || 1) });
       }
     }
-    // For one word, every part that uses it comes before parts with only a related word. With
+    // For one word, every part that uses it, asides apart, comes before parts with only a related word. With
     // more words, the score decides, because the related word can be the one that matters.
     const ownFirst = groups.length === 1;
-    scored.sort((a, b2) => (ownFirst ? Math.sign(b2.own) - Math.sign(a.own) : 0) || b2.score - a.score);
+    scored.sort((a, b2) => (ownFirst ? b2.first - a.first : 0) || b2.score - a.score);
     const results = [];
     const seen = new Set();
     for (const { doc, score, own, related } of scored) {

@@ -340,8 +340,7 @@ test("quotation marks come off a section's name, and stay on the Constitution's 
 
 test("the consumer Act keeps the shape and the words of the gazette", () => {
   const act = library.act("FCCPA");
-  assert.equal(act.sections.length, 45);
-  assert.deepEqual(act.sections.map((s) => s.number), ["1", "2", ...Array.from({ length: 42 }, (_, i) => String(114 + i)), "167"]);
+  assert.deepEqual(act.sections.map((s) => s.number), [...Array.from({ length: 168 }, (_, i) => String(1 + i)), "S1", "S2"]);
   for (const s of act.sections) {
     assert.ok(s.title && s.pdf_page && s.subsections.every((p) => p.text), s.number);
   }
@@ -356,6 +355,8 @@ test("consumer questions find the sections on refunds, prices and complaints", (
   assert.ok(fake.includes("FCCPA Section 132(2)"));
   assert.match(found("They charged me more than the displayed price")[0], /^FCCPA Section 115/);
   assert.match(found("How do I complain?")[0], /^FCCPA Section 146/);
+  assert.match(found("They refuse to give me a receipt")[0], /^FCCPA Section 118/);
+  assert.match(found("I want a refund for faulty goods")[0], /^FCCPA Section 13[02]/);
   assert.equal(library.searchActs("").ok, false);
 });
 
@@ -364,7 +365,13 @@ test("a section of the Act is read with the Act's own citation, address and gaze
   assert.equal(read.cite, "FCCPA Section 132(2)");
   assert.equal(read.link, "#fccpa-132-2");
   assert.match(read.source_page, /FCCPA-2018\.pdf#page=\d+$/);
-  assert.equal(library.getActSection("FCCPA", "60").ok, false);
+  assert.equal(library.getActSection("FCCPA", "169").ok, false);
+  const fccpa = library.act("FCCPA");
+  assert.equal(fccpa.sections.length, 168 + 2);
+  assert.match(fccpa.section("29").text, /powers stated in subsection \(3\) \(c\), \(d\) and \(e\) of this section/);
+  assert.match(fccpa.section("69").text, /a fine not exceeding ₦5,000,000\.00 or both the fine and imprisonment/);
+  assert.match(fccpa.section("107").text, /attempt to influence or conspire to influence upward/);
+  assert.match(fccpa.section("167").text, /“dealer” means a person who buys goods or services for resale;/);
   assert.equal(library.getActSection("CAMA", "1").ok, false);
 });
 

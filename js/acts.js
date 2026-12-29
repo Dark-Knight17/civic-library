@@ -111,6 +111,9 @@ export class Act {
    * stems. An empty meaning leaves the word out, because nearly every section has it.
    */
   static WORDS = {
+    goods: {
+      complain: ["enforce", "seek"], report: ["enforce", "seek", "complaint"], receipt: ["receipt", "sales", "record"], merge: ["merger"], cartel: ["conspire", "undertakings"], monopoly: ["monopoly", "dominant"],
+    },
     work: {
       worker: [], work: [], person: [], people: [], job: ["employment"], employ: ["employment"], company: ["employer"], boss: [], oga: [], madam: ["employer", "domestic"],
       sack: ["terminate", "notice", "week"], fired: ["terminate", "notice", "week"], fire: ["terminate", "notice", "week"], dismiss: ["terminate", "notice", "week", "dismissal"], resign: ["terminate", "notice"], quit: ["terminate", "notice"], terminate: ["terminate", "notice"], notice: ["notice", "week"], retrench: ["redundancy"], redundant: ["redundancy"], laid: ["redundancy"], layoff: ["redundancy"],
