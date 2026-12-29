@@ -199,6 +199,7 @@ export class App {
       const nav = document.createElement("nav");
       nav.setAttribute("aria-label", "Parts and sections");
       const parts = new Map();
+      let start = null;
       for (const s of act.sections) {
         // A law printed without parts can have headings of the library's own, which have no number.
         const part = s.chapter.number || s.chapter.title;
@@ -209,6 +210,9 @@ export class App {
           summary.append(Object.assign(document.createElement("span"), { className: "chapter-num", textContent: s.chapter.number ? `Part ${s.chapter.number}` : s.chapter.range }), Object.assign(document.createElement("span"), { textContent: s.chapter.title }));
           const list = Object.assign(document.createElement("ol"), { className: "section-list" });
           details.append(summary, list);
+          if (details.open && parts.size) {
+            start = App.startAt(summary, s.chapter.title);
+          }
           nav.append(part ? details : list);
           parts.set(part, list);
         }
@@ -219,9 +223,28 @@ export class App {
         item.append(a);
         parts.get(part).append(item);
       }
-      box.append(title, note, ...App.scopeNote(act), nav);
+      box.append(title, note, ...App.scopeNote(act), ...(start ? [start] : []), nav);
       this.contents.append(box);
     }
+  }
+
+  /**
+   * A button to the part of an Act that most people need, when other parts come before it.
+   *
+   * :param summary: The part's heading, which opens and closes it.
+   * :param title: The part's title.
+   * :return: The button, in a paragraph.
+   */
+  static startAt(summary, title) {
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "quiet", textContent: `Go to ${title}` });
+    button.addEventListener("click", () => {
+      summary.parentElement.open = true;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: "start" });
+    });
+    const p = Object.assign(document.createElement("p"), { className: "start-at" });
+    p.append(button);
+    return p;
   }
 
   /**

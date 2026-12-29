@@ -112,6 +112,7 @@ button:hover { background: var(--action-dark); }
 .shelf a:focus-visible { outline-offset: -4px; }
 .shelf a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .shelf a:hover { background: var(--soft); }
+.start-at { margin-top: 14px; }
 .shelf a[aria-current] { background: var(--action-dark); color: #fff; }
 .results h2.law { font-size: 1.1rem; margin-top: 16px; }
 .contents details { border-top: 1px solid var(--line); }
