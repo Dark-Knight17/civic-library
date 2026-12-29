@@ -433,7 +433,7 @@ test("the Labour Act keeps its words, and says who it covers", () => {
 test("the Child's Rights Act keeps its words, and says the state's own version applies", () => {
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
   const child = library.act("Child’s Rights Act");
-  assert.deepEqual(child.sections.map((s) => s.number), [...range(1, 34), "69", ...range(155, 158), "204", "205", ...range(209, 217), ...range(221, 223), "274", "277"]);
+  assert.deepEqual(child.sections.map((s) => s.number), range(1, 278));
   assert.match(child.section("21").text, /^No person under the age of 18 years is capable of contracting a valid marriage/);
   assert.match(child.section("28").text, /\(d\) employed as a domestic help outside his own home or family environment\./);
   assert.match(child.section("277").text, /“child” means, a person under the age of eighteen years;/);

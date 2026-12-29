@@ -69,14 +69,22 @@ ACTS = [{
         "publisher": "Policy and Legal Advocacy Centre (PLAC)",
         "url": "https://placng.org/lawsofnigeria/laws/C50.pdf",
     },
-    "holds": "The parts on a child's rights, child marriage, work, abuse, custody and children accused of an offence: sections 1 to 34, 69, 155 to 158, 204, 205, 209 to 217, 221 to 223, 274 and 277. The parts on care orders, adoption, fostering and children's homes are not here. PLAC typed out this copy, and its typing slips are kept.",
+    "holds": "The whole Act, 278 sections in 24 parts, on a child's rights, marriage, work, abuse, custody, protection from danger, guardians, fostering, adoption, the Family Court, day care, children's homes and children accused of an offence. PLAC typed out this copy, and its typing slips are kept. The 11 Schedules, with court forms and detailed rules, are not here.",
     "scope": {
         "text": "This is a federal Act. In a state it applies through the state's own version. Nearly every state is reported to have passed one, and it can differ from this text, so check your state's law.",
     },
     "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
-    # The source has no full stop here.
-    "unended": ["7(1)", "25(1)", "156"],
-    "sections": 55,
+    # Where PLAC's letters or full stops slip, and how it numbers some sections' subsections.
+    "unended": ["7(1)", "25(1)", "38(5)", "47(2)", "55(12)", "56(10)", "56(11)", "58(4)", "59(7)", "68(8)", "71", "75", "77", "80(3)", "95(4)", "96(1)",
+                "97", "98", "121(2)", "130(2)", "135(3)", "142(7)", "142(8)", "151(2)", "153(3)", "156", "159(3)", "160(1)", "164(3)", "165(4)", "165(5)",
+                "165(7)", "168(2)", "168(4)", "172(2)", "172(5)", "179(8)", "186(4)", "194(4)", "194(9)", "197(4)", "199(1)", "200(1)", "207(1)", "226(6)",
+                "248", "260(1)", "277", "277(5)"],
+    "slips": ["124(3)", "144(2)", "145(2)", "150", "163(1)", "169(1)", "169(2)", "174(5)", "178(6)", "181(7)", "188(1)", "250(1)"],
+    "numbering": {"38": [1, 2, 3, 5], "248": [2, 3], "277": [2, 3, 4, 5, 6]},
+    # The sections that answer what people ask. A search puts the others, on procedure and officials, lower.
+    "main": [*range(1, 35), 41, 42, 44, 45, 50, 63, 68, 69, 70, 71, 83, 84, 100, 101, 103, 105, 126, 128, 129, 131, 132, 133, 141,
+             *range(155, 159), 163, 171, 204, 205, *range(209, 218), 221, 222, 223, 274],
+    "sections": 278,
     "open": "II",
     "topic": "children",
 }, {
