@@ -407,7 +407,18 @@ test("a citation links to the law it names", () => {
 test("the Police Act and the Anti-Torture Act keep the shape and the words of the certified copies", () => {
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
   const police = library.act("Police Act");
-  assert.deepEqual(police.sections.map((s) => s.number), [...range(1, 5), ...range(31, 90), ...range(96, 104), ...range(131, 137), "141", "142"]);
+  assert.deepEqual(police.sections.map((s) => s.number), [...range(1, 142), "S1"]);
+  assert.match(police.section("7").text, /shall hold office for four years\./);
+  assert.match(police.section("108").text, /a fine not exceeding ₦10,000\./);
+  assert.match(police.section("S1").text, /\(i\) The Inspector-General of Police;/);
+  assert.equal(police.section("S1").text.match(/\((?:x{0,2}(?:ix|iv|v?i{0,3}))\) /g).length, 26);
+  assert.match(library.getActSection("Police Act", "18").note, /18\(8A\)/);
+  assert.equal(library.getActSection("Police Act", "36").note, undefined);
+  const top = (query) => library.searchActs(query).laws.find((l) => l.law === "Nigeria Police Act, 2020").results[0].section;
+  assert.equal(top("I want to complain about a police officer"), "133");
+  assert.equal(top("How long can the IGP serve?"), "7");
+  assert.equal(top("Can a police officer run a business?"), "95");
+  assert.ok(["120", "124"].includes(top("What can a traffic warden do?")));
   assert.equal(police.section("36").text, "A person shall not be arrested in place of a suspect.");
   assert.equal(police.section("32").subsections[1].text, "A person shall not be arrested merely on a civil wrong or breach of contract.");
   const torture = library.act("Anti-Torture Act");

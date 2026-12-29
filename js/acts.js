@@ -11,6 +11,9 @@ const GIVEN_AWAY = {
   see: { act: "Lagos Child's Rights Law", id: "lagoschild", section: "10" },
 };
 
+// The Police Act (Amendment) Act, 2024: placng.org has the Bill, and it was signed that year.
+const TENURE = { text: "This is the 2020 text. A 2024 change, section 18(8A), which is not in this copy, lets an Inspector-General of Police finish the four-year term even after 35 years of service or the age of 60." };
+
 /**
  * The note on children's work, and the section it points to.
  */
@@ -181,6 +184,7 @@ export class Act {
       arrest: ["arrest"], detain: ["detained", "bail"], hold: ["detained", "bail"], cell: ["detained", "bail"], long: ["hours"], day: ["hours"], days: ["hours"], jail: ["detained", "bail"], prison: ["detained", "bail"], search: ["search"],
       beat: ["torture", "humane"], torture: ["torture", "humane"], slap: ["torture", "humane"], brutality: ["torture", "misconduct"], handcuff: ["handcuffed", "restraint"],
       refuse: ["refuse", "released"], protest: ["procession", "rally"], rally: ["rally", "procession"], permit: ["notifies"], lawyer: ["practitioner"], write: ["statement"], silent: ["silent"], talk: ["silent"],
+      igp: ["inspector", "four"], inspector: ["inspector", "four"], join: ["recruitment", "candidates"], retire: ["attains", "whichever"], retirement: ["attains", "whichever"], hire: ["supernumerary"], guard: ["supernumerary"], indebted: ["indebtedness"],
       woman: ["sex"], women: ["sex"], female: ["sex"], male: ["sex"], man: ["sex"], right: ["rights"], rights: ["rights"], kill: ["killed", "wounded"], shot: ["shot", "wounded"], lost: ["lost"], fake: ["pretends"],
     },
     torture: {
@@ -196,6 +200,10 @@ export class Act {
    * holds it, and what only the agents read, on when to pass the note on.
    */
   static NOTES = {
+    police: [
+      { sections: [7, 7], ...TENURE },
+      { sections: [18, 18], ...TENURE },
+    ],
     child: [
       { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",
         agents: "Only for a question about ordinary punishment. If anyone is injured (a wound, burn, blister, bleeding, bad pain), leave this note out completely: " },
