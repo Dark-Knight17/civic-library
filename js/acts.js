@@ -218,7 +218,7 @@ export class Act {
     police: [
       { sections: [7, 7], ...TENURE },
       { sections: [18, 18], ...TENURE },
-      { sections: [62, 62], text: "A recognisance is a written promise to come back. This section names no fee to pay to an officer for bail.",
+      { sections: [62, 62], text: "When the station cannot take a person to court within 24 hours, it should release them on bail, unless the offence is punished with death. A recognisance is a written promise to come back. This section names no fee to pay to an officer for bail.",
         agents: "Do not write that bail is free by law, or that the police cannot ask for money: no section here says so. Say this instead, in plain words: " },
     ],
     child: [
