@@ -24,7 +24,7 @@ Agentic Web Challenge.
 - `tools/build_acts.py`: builds `data/acts.json` from `tools/sources/`, which holds the text of
   the official copies, misprints included.
 - `tools/parse_lagos_child.py`: writes the typed copy of the Lagos Child's Rights Law from its PDF, and
-  stops if a word is missing.
+  stops if a word is missing. It copies the Schedules too.
 - `tools/parse_constitution.py`: rebuilds `data/constitution.json` from the PLAC PDF.
 - `tools/check_constitution.py`: fails if any word of the PDF's text is missing from
   `data/constitution.json`, or was added to it. Run it after every rebuild.

@@ -131,6 +131,8 @@ button:hover { background: var(--action-dark); }
 .reader h3 { font-size: 1.05rem; margin: 22px 0 6px; }
 .provision { font: 1.25rem/1.55 var(--law); margin: 0 0 14px; max-width: 66ch; }
 .provision:focus { outline: none; }
+.provision.heading { font-weight: 700; margin-top: 26px; }
+.provision.form { white-space: pre-line; }
 /* The words an answer relies on, marked as you would mark them in a book. */
 .provision.cited { background: var(--marker); box-shadow: -8px 0 0 var(--marker), -12px 0 0 var(--notice-line), 8px 0 0 var(--marker); }
 /* No indent: words after the last item often belong to the whole rule, and an indent would hide that. */

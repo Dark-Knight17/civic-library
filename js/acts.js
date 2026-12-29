@@ -122,7 +122,7 @@ export class Act {
       school: ["school"], fee: ["free", "education"], teacher: ["school", "education"], pregnant: ["pregnant", "education"], expel: ["education", "pregnant"],
       beat: ["dignity", "injury", "abuse"], flog: ["dignity", "corporal", "subjected"], flogg: ["dignity", "corporal", "subjected"], beaten: ["dignity", "injury", "abuse"], cane: ["dignity", "corporal", "subjected"], punish: ["punishment", "corporal"], abuse: ["abuse", "abuses"], rape: ["rape", "intercourse"], rap: ["rape", "intercourse"], defile: ["rape", "intercourse"], sex: ["intercourse", "sexual"], sleep: ["intercourse", "sexual"], slept: ["intercourse", "sexual"], man: [], girl: [], boy: [], adopt: ["adoption", "adopt"], starv: ["neglect", "maltreatment"], hungry: ["neglect", "maltreatment"], neglect: ["neglect", "maltreatment"], lock: ["neglect", "maltreatment"], adoption: ["adoption"], foster: ["fostering", "foster"], orphan: ["guardian", "orphan"], creche: ["day", "minder"], daycare: ["day", "minder"], paternity: ["blood", "samples", "scientific"], dna: ["blood", "samples", "scientific"], danger: ["emergency", "protection"], unsafe: ["emergency", "protection"], molest: ["sexual", "abuses"], touch: ["sexual", "abuses"],
       police: ["apprehension", "detention"], arrest: ["apprehension", "detention", "arresting"], detain: ["detention"], cell: ["detention"], prison: ["imprisoned", "punishment"], jail: ["imprisoned", "punishment"], steal: ["offence", "offender"], court: ["court"], lawyer: ["legal", "counsel"],
-      custody: ["custody"], divorce: ["custody"], father: ["father", "custody"], mother: ["mother", "custody"], maintain: ["maintenance"], support: ["maintenance"], upkeep: ["maintenance"], abandon: ["maintenance", "care"], money: ["maintenance"],
+      custody: ["custody"], divorce: ["custody"], father: ["father", "custody"], mother: ["mother", "custody"], maintain: ["maintenance"], support: ["maintenance", "periodical"], upkeep: ["maintenance", "periodical"], abandon: ["maintenance", "care"], money: ["maintenance"],
       vaccine: ["immunisation", "immunised"], vaccination: ["immunisation", "immunised"], immunise: ["immunisation"], immunize: ["immunisation"], hospital: ["health"], sick: ["health"], doctor: ["health"], kidnap: ["remove", "abduction"], take: ["remove", "custody"], tattoo: ["tattoo"], mark: ["mark"], drug: ["narcotic"], soldier: ["armed", "recruited"], phone: ["privacy"], photo: ["photograph", "publish"], picture: ["photograph", "publish"], loan: ["contract", "loan"], contract: ["contract"], inherit: ["estate", "intestate"],
     },
     violence: {
@@ -282,13 +282,23 @@ export class Act {
   }
 
   /**
+   * What a section is called. A Schedule is kept as a section whose number starts with S.
+   *
+   * :param number: The number, such as "122" or "S1".
+   * :return: "Section 122" or "Schedule 1".
+   */
+  static place(number) {
+    return /^S\d/.test(number) ? `Schedule ${number.slice(1)}` : `Section ${number}`;
+  }
+
+  /**
    * The Act's citation of a section, such as "FCCPA Section 122".
    *
    * :param cite: The section, such as "Section 122" or "Section 131(1)".
    * :return: The citation.
    */
   cite(cite) {
-    return `${this.short} ${cite}`;
+    return `${this.short} ${cite.replace(/^Section (?=S\d)/, "").replace(/^S(?=\d)/, "Schedule ")}`;
   }
 
   /**
@@ -338,6 +348,10 @@ export class Act {
    * :return: The section, or {ok: false, reason}.
    */
   getSection(number, subsection = "") {
+    const schedule = String(number).match(/^\s*(?:schedule\s*|S)(\d+)\s*$/i);
+    if (schedule) {
+      return this.getSchedule(schedule[1], subsection);
+    }
     const found = this.index.getSection(number, subsection);
     if (!found.ok) {
       return this.section(number) ? { ok: false, reason: found.reason }
@@ -350,6 +364,40 @@ export class Act {
       link: this.link(found.section, subsection ? `(${subsection.replace(/[()\s]/g, "")})` : ""),
       ...(section.extract ? { note: section.title.startsWith("Interpretation") ? "These are only some of this section's definitions." : "This is only part of this section." } : {}),
     });
+  }
+
+  /**
+   * Read one Schedule, or one of its numbered paragraphs.
+   *
+   * :param number: The Schedule's number.
+   * :param paragraph: Optional paragraph, such as "2".
+   * :return: The Schedule, or {ok: false, reason}.
+   */
+  getSchedule(number, paragraph = "") {
+    const schedule = this.section(`S${number}`);
+    if (!schedule) {
+      const held = this.sections.filter((s) => /^S\d/.test(s.number)).length;
+      return { ok: false, reason: `The library holds ${held ? `Schedules 1 to ${held}` : "no Schedule"} of the ${this.name}.` };
+    }
+    const parts = schedule.subsections;
+    const wanted = String(paragraph).match(/\d+/)?.[0];
+    const headings = parts.filter((p) => p.heading).map((p) => p.text);
+    // A Schedule in two halves can number its paragraphs twice, so every one with the number is given.
+    let inside = !wanted;
+    const text = parts.filter((p) => {
+      inside = p.heading && wanted ? p.text.startsWith(`${wanted}.`) : inside;
+      return inside;
+    }).map((p) => p.text).join("\n");
+    if (!text) {
+      return { ok: false, reason: `Schedule ${number} has no paragraph ${paragraph}. It has: ${headings.join("; ")}.` };
+    }
+    const long = text.length > 6000;
+    return {
+      ok: true, section: schedule.number, title: schedule.title, law: this.name, cite: `${this.cite(`Section S${number}`)}${wanted ? `, paragraph ${wanted}` : ""}`,
+      source_page: this.pageUrl(schedule), link: this.link(schedule.number), text: long ? text.slice(0, 6000) : text,
+      ...(long ? { note: `The Schedule is long, so its text is cut. Read one paragraph by its number, as the subsection: ${headings.join("; ")}.` } : {}),
+      ...(this.scope ? { who_it_covers: this.scope.text } : {}),
+    };
   }
 
   /**

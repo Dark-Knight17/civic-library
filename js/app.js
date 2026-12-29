@@ -215,7 +215,7 @@ export class App {
         const item = document.createElement("li");
         const a = document.createElement("a");
         a.href = act.link(s.number);
-        a.append(Object.assign(document.createElement("span"), { className: "sec-num", textContent: s.number }), s.title);
+        a.append(Object.assign(document.createElement("span"), { className: "sec-num", textContent: s.number.replace("S", "") }), s.title);
         item.append(a);
         parts.get(part).append(item);
       }
@@ -830,7 +830,7 @@ export class App {
     // The Act's name is left out on a phone, where the section names it just below.
     const bar = document.querySelector("#book-where");
     if (id && this.act) {
-      bar.replaceChildren(Object.assign(document.createElement("span"), { className: "law-name", textContent: `${this.act.short} ` }), `Section ${id.split("-")[1]}`);
+      bar.replaceChildren(Object.assign(document.createElement("span"), { className: "law-name", textContent: `${this.act.short} ` }), Act.place(id.split("-")[1]));
     } else {
       bar.textContent = id ? name(id) : "";
     }
@@ -890,7 +890,7 @@ export class App {
     }
     this.act = act;
     const where = Object.assign(document.createElement("p"), { className: "where", textContent: [act.name, Act.partName(section)].filter(Boolean).join(", ") });
-    const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `Section ${section.number}. ${section.title}` });
+    const h = Object.assign(document.createElement("h2"), { id: "reader-heading", tabIndex: -1, textContent: `${Act.place(section.number)}. ${section.title}` });
     const note = act.noteFor(number);
     const aside = note ? [Object.assign(document.createElement("p"), { className: "scope", textContent: `${note.text} ` })] : [];
     if (note?.see) {
@@ -1083,7 +1083,7 @@ export class App {
     }
     for (const p of parts) {
       const para = document.createElement("p");
-      para.className = "provision";
+      para.className = p.heading ? "provision heading" : p.form ? "provision form" : "provision";
       if (p.label && address) {
         para.id = `${address}-${p.label.replace(/[()]/g, "")}`;
         para.tabIndex = -1;
@@ -1115,7 +1115,7 @@ export class App {
     for (const match of text.matchAll(/ \(([a-z])\) /g)) {
       const before = text.slice(0, match.index);
       // "paragraph (a) of this subsection" and "subsection (1) (a)" only refer to a paragraph.
-      if (match[1] !== next || /(paragraphs?|subsections?|sections?|\))$/i.test(before) || /^\W*(of this|of sub|of para|and \()/.test(text.slice(match.index + match[0].length))) {
+      if (match[1] !== next || /(paragraphs?|subsections?|sections?|\)|\([a-z]\) (?:and|or|to))$/i.test(before) || /^\W*(of this|of sub|of para|and \()/.test(text.slice(match.index + match[0].length))) {
         continue;
       }
       cuts.push(match.index + 1);

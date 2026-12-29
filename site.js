@@ -747,10 +747,10 @@ export class MatchingSections {
  */
 export class CitationLinks {
   /**
-   * A citation: "Section"/"Sections"/"s."/"S." and a number, with an optional subsection.
+   * A citation: "Section"/"Sections"/"s."/"S."/"Schedule" and a number, with an optional subsection.
    */
   static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
-  static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
+  static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.|Schedule)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**
    * An Act's citation that starts a list, such as "FCCPA Section 122 and ", at the end of a text.
@@ -843,6 +843,23 @@ export class CitationLinks {
   }
 
   /**
+   * The page address of a citation, if the library holds what it names. Only an Act's Schedules have
+   * numbers: the Constitution's are the First to the Seventh.
+   *
+   * :param match: A match of PATTERN.
+   * :param act: The law it is from, as lawOf() gives it.
+   * :return: The address, or "".
+   */
+  static addressOf(match, act) {
+    const schedule = /Schedule\s*\d/.test(match[0]);
+    const number = schedule ? `S${match[2]}` : match[2];
+    if (act === undefined || (schedule && !act) || (act && !act.section(number))) {
+      return "";
+    }
+    return CitationLinks.target(number, schedule ? "" : match[3], act);
+  }
+
+  /**
    * Link citations in bot messages now and whenever the chat changes.
    *
    * :param root: The assistant's container.
@@ -890,13 +907,14 @@ export class CitationLinks {
       let end = 0;
       for (const match of node.nodeValue.matchAll(CitationLinks.PATTERN)) {
         const act = CitationLinks.lawOf(match, element.textContent);
-        if (act === undefined || (act && !act.section(match[2]))) {
+        const address = CitationLinks.addressOf(match, act);
+        if (!address) {
           continue;
         }
         fragment.append(node.nodeValue.slice(end, match.index));
         const a = document.createElement("a");
         a.className = "cite-link";
-        a.href = CitationLinks.target(match[2], match[3], act);
+        a.href = address;
         a.textContent = match[0];
         a.title = `Open ${match[0]} in the reader`;
         fragment.append(a);

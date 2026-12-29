@@ -140,7 +140,7 @@ ACTS = [{
         "publisher": "Lagos State Domestic and Sexual Violence Agency",
         "url": "https://lagosdsva.org/wp-content/uploads/2025/01/C7_Childs-Right-Law.pdf",
     },
-    "holds": "The whole Law, 263 sections, on a child's rights, marriage, work, abuse, custody, protection from danger, guardians, fostering, adoption, the Family Court, day care, children's homes and children accused of an offence. The print has no part headings, so the headings in this list are ours. Its misprints are kept, and a few subsection numbers that it skips or repeats. The 11 Schedules, with court forms and detailed rules, are not here.",
+    "holds": "The whole Law, 263 sections and 11 Schedules, on a child's rights, marriage, work, abuse, custody, protection from danger, guardians, fostering, adoption, the Family Court, day care, children's homes and children accused of an offence. The print has no part headings, so the headings in this list are ours, and so are the Schedules' titles. Its misprints are kept, and a few subsection numbers that it skips or repeats. Its 11 Schedules are here too, from the rules on parents paying for a child to the court forms.",
     "scope": {
         "text": "This is a Lagos State law. In Lagos it applies in place of the federal Child's Rights Act.",
     },
@@ -160,6 +160,14 @@ ACTS = [{
     # The sections that answer what people ask. A search puts the others, on procedure and officials, lower.
     "main": [*range(1, 31), 36, 37, 39, 40, 57, 61, *range(62, 67), 68, 74, 75, 76, 92, 93, 94, 95, 96, 97, 116, 118, 119, 120, 121, 122, 131,
              *range(142, 146), 147, 150, 157, 158, 190, 191, *range(196, 201), 202, 207, 208],
+    "schedules": {
+        "file": "lagos-childs-rights-law-2015-schedules.txt",
+        "titles": ["Orders for parents to pay for a child", "Supervision orders", "Applying for wardship", "Fostering: how many children, and private fostering",
+                   "Children fostered privately: visits and notices", "Who may not foster or run a home", "Form of the Adopted Children's Register",
+                   "Registering as a child minder or day care", "Help from the State for children and families", "Running and registering children's homes", "Court forms"],
+        # What people ask about. A search puts the others lower.
+        "main": ["1"],
+    },
     # Where the print's letters or spacing slip, and how it numbers some sections' subsections.
     "slips": ["99(2)", "112(4)", "138(3)", "161(1)", "216(1)"],
     "numbering": {"113": [1, 2, 3, 5], "133": [1, 2, 3, 5], "261": [2, 3, 4, 5, 6, 7, 8, 9]},
@@ -251,6 +259,28 @@ def read(path):
     return sections
 
 
+def read_schedules(path, facts):
+    """Read the typed copy of a law's Schedules.
+
+    :param path: The file. "@schedule number | PDF page" starts a Schedule and "# " a heading. Every other line
+        is a paragraph, and one with "\\n" in it is a form, whose lines stay apart.
+    :param facts: The Act's entry on its Schedules.
+    :return: The Schedules, in the shape of sections. Their numbers start with S.
+    """
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("@schedule "):
+            number, page = [f.strip() for f in line.removeprefix("@schedule ").split("|")]
+            out.append({"number": f"S{number}", "title": facts["titles"][int(number) - 1], "pdf_page": int(page), "extract": False, "subsections": [],
+                        "part": {"number": "", "title": "Schedules", "range": f"1 to {len(facts['titles'])}"}, **({} if number in facts["main"] else {"aside": True})})
+        else:
+            kind = {"heading": True} if line.startswith("# ") else {"form": True} if "\\n" in line else {}
+            out[-1]["subsections"].append({"label": "", "text": line.removeprefix("# ").replace("\\n", "\n"), **kind})
+    if len(out) != len(facts["titles"]):
+        raise SystemExit(f"{len(out)} Schedules, not {len(facts['titles'])}")
+    return out
+
+
 def check(act, sections):
     """Stop when a copy has a gap: a missing section, subsection or lettered paragraph.
 
@@ -293,6 +323,8 @@ def main(target):
         for first, after in zip(starts, starts[1:]):
             for s in sections[first - 1:after - 1]:
                 s["part"] = {"number": "", "title": act["groups"][first], "range": f"{first} to {after - 1}"}
+        if "schedules" in act:
+            sections += read_schedules(Path(__file__).with_name("sources") / act["schedules"]["file"], act["schedules"])
         out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic", "next", "state") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
