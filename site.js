@@ -658,13 +658,16 @@ export class AnswerNotice {
   static misquotes(text, library) {
     const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     AnswerNotice.corpus ||= ` ${plain(JSON.stringify([library.sections, library.schedules, library.changes, library.acts.map((a) => a.sections)]))} `;
+    // A quote may leave out the letters of a list, "(a)" or "(ii)", but no other word.
+    const bare = (x) => plain(x.replace(/\((?:[a-z]|[ivx]{2,5})\)/g, " "));
+    AnswerNotice.bareCorpus ||= ` ${bare(JSON.stringify([library.sections, library.schedules, library.acts.map((a) => a.sections)]))} `;
     const wrong = [];
     // A section's name in quotation marks is not a quote.
     for (const [, quote] of CitationLinks.unquoted(text).matchAll(/["“]([^"“”]+)["”]/g)) {
       // Words in square brackets are the writer's own, and "..." marks a cut.
       for (const piece of quote.split(/\.{3}|…|\[[^\]]*\]/)) {
         const words = plain(piece);
-        if (words.split(" ").length >= 6 && !AnswerNotice.corpus.includes(` ${words} `)) {
+        if (words.split(" ").length >= 6 && !AnswerNotice.corpus.includes(` ${words} `) && !AnswerNotice.bareCorpus.includes(` ${bare(piece)} `)) {
           wrong.push({ quote, piece: piece.trim(), close: AnswerNotice.closeness(words) >= AnswerNotice.CLOSE });
         }
       }
@@ -851,6 +854,13 @@ export class CitationLinks {
    * :return: The address, or "".
    */
   static addressOf(match, act) {
+    // "Schedule 1 Section 2(1)" and "Section 2 of Schedule 1" are the Schedule's own paragraphs, not the
+    // law's sections. The Schedule itself is linked beside them.
+    const inSchedule = /Schedule\s*\d+[\s,:]+(?:(?:sections?|paragraphs?)\s*[\d()a-z]+(?:[\s,]|and\b|or\b)*)*$/i.test(match.input.slice(0, match.index))
+      || /^\s*(?:of|in|to)\s+(?:the\s+)?Schedule\s*\d/i.test(match.input.slice(match.index + match[0].length));
+    if (inSchedule) {
+      return "";
+    }
     const schedule = /Schedule\s*\d/.test(match[0]);
     const number = schedule ? `S${match[2]}` : match[2];
     if (act === undefined || (schedule && !act) || (act && !act.section(number))) {

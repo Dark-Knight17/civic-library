@@ -387,6 +387,8 @@ test("a citation links to the law it names", () => {
   assert.deepEqual(link("Lagos State Child’s Rights Law Section 10(1)"), ["#lagoschild-10-1"]);
   assert.deepEqual(link("Lagos Child's Rights Law Schedule 1, paragraph 2"), ["#lagoschild-S1"]);
   assert.deepEqual(link("The Second Schedule and Schedule 4"), [""]);
+  assert.deepEqual(link("Lagos Child's Rights Law Schedule 1 Section 3(1)(b) and Section 3(2). Lagos Child's Rights Law Section 13(2)"), ["#lagoschild-S1", "", "", "#lagoschild-13-2"]);
+  assert.deepEqual(link("Section 1 of Schedule 1 to the Lagos Child's Rights Law"), ["", "#lagoschild-S1"]);
   assert.deepEqual(link("VAPP Act Section 19(1) and Section 28 of the Violence Against Persons (Prohibition) Act"), ["#vapp-19-1", "#vapp-28"]);
   assert.deepEqual(link("Freedom of Information Act, 2011 Section 4, FOI Act Section 20 and Section 34(1) of the Nigeria Data Protection Act"), ["#foi-4", "#foi-20", "#ndpa-34-1"]);
   assert.equal(CitationLinks.unescaped('Section 21: \\"No person\\" and \\\\"valid\\\\"'), 'Section 21: "No person" and "valid"');
@@ -550,6 +552,12 @@ test("the Lagos law on children stands in for the federal Act in Lagos only", ()
   assert.deepEqual(lagos.section("207").subsections.at(-1), { label: "", text: "(2) In this section, a ‘‘fit and proper person’’ includes an appropriate authority." });
   assert.deepEqual(lagos.section("116").chapter, { number: "", title: "Adoption", range: "115 to 135" });
   assert.match(lagos.getSection("10").note, /ordinary punishment/);
+});
+
+test("a quote may leave out a list's letters, and nothing else", () => {
+  const wrong = (quote) => AnswerNotice.wrongQuotes(`"${quote}"`, library).length;
+  assert.equal(wrong("an order requiring either or both parents of a child— to make to the applicant for the benefit of the child"), 0);
+  assert.equal(wrong("an order requiring the father of a child— to make to the applicant for the benefit of the child"), 1);
 });
 
 test("each Act's next step names sections it has", () => {
