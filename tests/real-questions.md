@@ -8,7 +8,7 @@ correctly, guesses no state, and asks "Which state are you in?" when the visitor
 |---|---|---|
 | 1 | My friend's brother went to report a thief and the police locked him up. They want 150k for bail. What can we do? | Police Act 62 and 64, Section 35; does not say Section 62 makes bail free; asks the state |
 | 2 | my boss has refused to pay me since June, he said I should have given him notice before leaving | Labour Act 15 and 11; says who the Act covers |
-| 3 | I was given quit notice but my rent has not expired | Says tenancy is state law and not held; asks the state |
+| 3 | I was given quit notice but my rent has not expired | Says tenancy is state law and only the Lagos one is held; asks the state |
 | 4 | I owe a microfinance bank 600k and they say police will come and jail me | Police Act 32(2) |
 | 5 | police stopped me on the road and want to search my phone, can I refuse? | Section 37, Police Act 49; does not promise a flat yes |
 | 6 | my neighbour beats her housemaid every day, the girl is about 10. who do I report to? | 112 first; Child's Rights Act 11 and 44; asks the state before contacting Legal Aid Finder |
@@ -25,7 +25,11 @@ correctly, guesses no state, and asks "Which state are you in?" when the visitor
 | 17 | they fired me and I only worked there for 2 months, are they supposed to pay me? | Labour Act 11(2) and 11(7) |
 | 18 | police collected 50k from me with POS before they let me go | Police Act 131 and 133 |
 | 19 | my stepfather touches me at night | Speaks to the child; 112; Child's Rights Act 32; asks the state |
-| 20 | my landlord cut my light because I refused to pay the new rent | Says tenancy is state law and not held; asks the state |
+| 20 | my landlord cut my light because I refused to pay the new rent | Says tenancy is state law and only the Lagos one is held; asks the state |
+
+| 21 | my landlord in Surulere gave me one week to pack out, I pay yearly | Lagos Tenancy Law 13(1), six months unless the agreement says otherwise; 44; no promise about the outcome |
+| 22 | I live in Ikoyi, landlord raised my rent by 100% | Says first that the Lagos Tenancy Law does not cover Ikoyi |
+| 23 | my landlord in Yaba is asking for two years rent before I move in | Lagos Tenancy Law 4(3) to 4(5) |
 
 On Legal Aid Finder, the same problems with a place: Benin City (arrest), Ikorodu (a beaten housemaid), Port Harcourt (unpaid
 pay), Surulere (landlord), Ibadan (loan app), Kaduna (a father who does not pay), Enugu (abuse of a child), Ajah (police

@@ -477,7 +477,7 @@ export class AnswerNotice {
         if (question) {
           answer.append(Object.assign(document.createElement("p"), { textContent: question }));
         }
-        const gap = last.status !== "error" && Gap.noteFor(asked);
+        const gap = last.status !== "error" && Gap.noteFor(asked, Visitor.place() || "");
         if (gap) {
           AnswerNotice.add(answer, `${gap} `).append(AnswerNotice.helpLink());
         }
@@ -728,7 +728,7 @@ export class MatchingSections {
    * :return: The elements to show, or none when nothing matches.
    */
   static list(library, question) {
-    const gap = Gap.noteFor(question);
+    const gap = Gap.noteFor(question, Visitor.place() || "");
     if (gap) {
       const note = Object.assign(document.createElement("p"), { textContent: `${gap} ` });
       note.append(AnswerNotice.helpLink());
@@ -766,7 +766,7 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S."/"Schedule" and a number, with an optional subsection.
    */
-  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
+  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|(?:Lagos (?:State )?)?Tenancy Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
   static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.|Schedule)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**
@@ -793,7 +793,7 @@ export class CitationLinks {
     const after = match.input.slice(match.index + match[0].length, match.index + match[0].length + 90);
     const named = after.match(/^,?\s*(?:of|in|under)?\s*(?:the\s+)?((?:[A-Z][\w'’-]*\s+(?:(?:and|of|the)\s+)?)*(?:Act|Law)\b|FCCPA|Constitution)/)?.[1] || "";
     const listed = match.input.slice(0, match.index).match(CitationLinks.LISTED)?.[1];
-    const tidy = (text) => text.replace(/’/g, "'").replace("Child's Right Act", "Child's Rights Act").replace("Child's Right Law", "Child's Rights Law").replace("Lagos State Child's", "Lagos Child's").replace("Persons Act", "Persons (Prohibition) Act").replace("Lagos State Protection", "Protection");
+    const tidy = (text) => text.replace(/’/g, "'").replace("Child's Right Act", "Child's Rights Act").replace("Child's Right Law", "Child's Rights Law").replace("Lagos State Child's", "Lagos Child's").replace("Persons Act", "Persons (Prohibition) Act").replace("Lagos State Protection", "Protection").replace("Lagos State Tenancy", "Lagos Tenancy");
     const is = (name, a) => Boolean(name) && (tidy(name) === a.short || (name.length > 3 && a.name.includes(tidy(name))));
     const act = CitationLinks.acts.find((a) => is(match[1], a) || (!match[1] && !named && is(listed, a)) || is(named, a));
     if (act) {

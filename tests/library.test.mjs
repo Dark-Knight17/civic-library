@@ -182,16 +182,18 @@ test("the partner is named the same in the manifest, the network and the headers
 test("a question about a landlord is told the library does not hold tenancy law", () => {
   for (const text of ["My landlord don lock me out for Ibadan", "Can I be evicted without notice?", "My landlord threatened me over rent"]) {
     assert.ok(Gap.of(text), text);
-    assert.match(Gap.mark(text, library.searchActs(text)).not_held, /does not hold any state's tenancy law/);
+    assert.match(Gap.mark(text, library.searchActs(text)).not_held, /holds only the one for Lagos/);
   }
+  assert.equal(Gap.of("My landlord in Surulere locked me out"), null);
+  assert.equal(Gap.of("My landlord locked me out", "Lagos"), null);
   for (const text of ["My husband threw me out", "My wife evicted me from our house", "Can the police detain me?", "What is Section 43?", "My parents want to marry me off"]) {
     assert.equal(Gap.of(text), null, text);
   }
 });
 
 test("the page's note about a gap is in Pidgin when the question is", () => {
-  assert.match(Gap.noteFor("My landlord don lock me out for Ibadan"), /no get any state tenancy law/);
-  assert.match(Gap.noteFor("My landlord locked me out in Ibadan"), /does not hold any state's tenancy law/);
+  assert.match(Gap.noteFor("My landlord don lock me out for Ibadan"), /na only Lagos own dey this library/);
+  assert.match(Gap.noteFor("My landlord locked me out in Ibadan"), /holds only the one for Lagos/);
   assert.equal(Gap.noteFor("Can the police detain me?"), null);
 });
 
@@ -607,4 +609,22 @@ test("questions about the police find the rule, and only the laws on the subject
   assert.deepEqual(found("The shop refused a refund").map(([law]) => law), ["Federal Competition and Consumer Protection Act, 2018"]);
   assert.deepEqual(library.booksFor("arrested by police").map((b) => b.id || "constitution"), ["constitution", "police"]);
   assert.deepEqual(library.booksFor("fake phone refund").map((b) => b.id || "constitution"), ["fccpa", "constitution"]);
+});
+
+test("the Lagos Tenancy Law keeps its words, says where it applies, and finds the rule that fits", () => {
+  const law = library.act("Lagos Tenancy Law");
+  assert.deepEqual(law.sections.map((s) => s.number), Array.from({ length: 49 }, (_, i) => String(i + 1)));
+  assert.match(law.section("13").text, /\(b\) one \(1\) month’s notice for a monthly tenant; .*\(e\) six months notice for a yearly tenant/);
+  assert.match(law.section("44").text, /attempts to forcibly eject or forcibly ejects a tenant/);
+  assert.match(law.section("4").text, /new or would be tenant rent in excess of one \(1\) year/);
+  assert.match(law.scope.text, /does not cover Apapa, Ikeja GRA, Ikoyi or Victoria Island/);
+  assert.match(library.getActSection("Lagos Tenancy Law", "25").note, /substantial repair/);
+  const first = (query) => library.searchActs(query, 4, "Lagos").laws.find((l) => l.law.startsWith("Tenancy")).results.map((r) => r.section);
+  for (const [query, section] of [["how many months quit notice should my landlord give me", "13"], ["my landlord locked me out of my flat", "44"], ["landlord wants to throw me out", "44"],
+    ["my landlord increased my rent by 100 percent", "37"], ["landlord is asking for two years rent in advance", "4"], ["landlord refused to give me receipt for my rent", "5"],
+    ["agent is asking for agency fee and agreement fee on the rent", "11"], ["landlord cut my light because of rent", "8"], ["who should repair the leaking roof, landlord or tenant", "8"],
+    ["my landlord refused to collect my rent", "29"], ["my tenant owes me rent for eight months", "13"], ["can a landlord seize my property over rent", "8"], ["caution fee refund from my landlord", "10"]]) {
+    assert.ok(first(query).slice(0, 3).includes(section), `${query}: ${first(query)}`);
+  }
+  assert.ok(!library.searchActs("landlord locked me out in Kano").laws.some((l) => l.law.startsWith("Tenancy")));
 });

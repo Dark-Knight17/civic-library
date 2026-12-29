@@ -30,8 +30,9 @@ export class Gap {
   static ALL = [{
     about: /\b(?:landlords?|landlady|landladies|tenan(?:ts?|cy|cies)|rent(?:s|ed|ing|al)?|evict\w*|quit notice|notice to quit|house agents?|caretakers?)\b/i,
     law: "tenancy law",
-    note: "Renting a home is governed by each state's own tenancy law, and the library does not hold any state's tenancy law. So it cannot say whether a landlord or a tenant is right about rent, notice, a lockout or eviction.",
-    pidgin: "Each state get im own tenancy law, and this library no get any state tenancy law. So e no fit talk whether na landlord or tenant dey right for rent, notice, lockout or eviction.",
+    held: "Lagos",
+    note: "Renting a home is governed by each state's own tenancy law, and the library holds only the one for Lagos. For any other state, it cannot say whether a landlord or a tenant is right about rent, notice, a lockout or eviction.",
+    pidgin: "Each state get im own tenancy law, and na only Lagos own dey this library. For any other state, e no fit talk whether na landlord or tenant dey right for rent, notice, lockout or eviction.",
   }];
 
   /**
@@ -43,10 +44,11 @@ export class Gap {
    * Find the gap a question falls in.
    *
    * :param question: The question or keywords.
-   * :return: The gap, or null. Being put out of the home by a spouse is abuse, which the library covers.
+   * :param place: The visitor's place, when it is known from elsewhere, as Act.placeOf() gives it.
+   * :return: The gap, or null. Lagos has no gap, because its law is here. Being put out of the home by a spouse is abuse, which the library covers.
    */
-  static of(question) {
-    const gap = Gap.ALL.find((g) => g.about.test(question));
+  static of(question, place = "") {
+    const gap = Gap.ALL.find((g) => g.about.test(question) && g.held !== (place || Act.placeOf(question)));
     return gap && !Act.TOPICS.violence.test(question) && !/\b(?:husband|wife|spouse|in-?laws?)\b/i.test(question) ? gap : null;
   }
 
@@ -54,10 +56,11 @@ export class Gap {
    * The gap in the visitor's own words, for the page to show.
    *
    * :param question: The visitor's message.
+   * :param place: The visitor's place, when it is known.
    * :return: The note in Pidgin when they wrote in it, or in English. Null when there is no gap.
    */
-  static noteFor(question) {
-    const gap = Gap.of(question);
+  static noteFor(question, place = "") {
+    const gap = Gap.of(question, place);
     return gap && (Gap.PIDGIN.test(question) ? gap.pidgin : gap.note);
   }
 
@@ -66,10 +69,11 @@ export class Gap {
    *
    * :param question: The question or keywords.
    * :param found: The search's result.
+   * :param place: The visitor's place, when it is known.
    * :return: The result, with not_held first when the question falls in a gap.
    */
-  static mark(question, found) {
-    const gap = Gap.of(question);
+  static mark(question, found, place = "") {
+    const gap = Gap.of(question, place);
     return gap
       ? { not_held: `${gap.note} Say this first. Do not say who is right, and do not offer the sections below as support unless one is directly about what was asked, such as an arrest by the police. Tell the visitor in the language they wrote in. In Pidgin: ${gap.pidgin}`, ...found }
       : found;
@@ -89,6 +93,7 @@ export class Act {
     police: /\b(?:police\w*|polis|(?<!labour )officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody(?!.*(?:divorce|child))|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
     children: /^(?!.*citizen).*(?:\b(?:child(?:ren|hood)?|kids?|minors?|juveniles?|under-?age|teen\w*|toddlers?|my (?:son|daughter|baby)|schools?|pupils?|custody (?:after|of)|divorc\w*|hawk(?:ing|ers?)|betroth\w*|immuni[sz]\w*|guardians?|borstal|adopt(?:s|ed|ing|ion|ive)?|foster\w*|orphan\w*|cr[eè]che|day ?care|paternity|dna test)\b|\b(?:[1-9]|1[0-7])[- ]?years?[- ]olds?\b)/i,
     violence: /^(?!.*landlord).*\b(?:threw me out|throws? me out|locked me out|(?:maid|house ?help|house ?girl|house ?boy) (?:\w+ ){0,3}(?:beaten|beat|slapped|abused|burnt|starved)|(?:beats?|beating|slaps?|burnt|starves?) (?:\w+ ){0,3}(?:maid|house ?help|house ?girl|house ?boy)|domestic (?:violence|abuse)|violen(?:ce|t)|vapp|rap(?:e|ed|ist|ing)|defil\w*|assault\w*|molest\w*|(?:sexual|sexually) \w+|sex for (?:grades|marks)|harass\w*|stalk\w*|threat\w*|intimidat\w*|blackmail\w*|acid|batter(?:ed|y|ing|s)?|(?:husband|wife|spouse|boyfriend|girlfriend|partner|in-?laws?) (?:\w+ ){0,3}(?:beats?|beating|slaps?|slapped|hits?|kicks?|abus\w+|threw|throws?|lock\w*|abandon\w*|refuses?)|(?:beaten|beats?|slapped|hit|abused|thrown out|chased out) (?:\w+ ){0,3}(?:husband|wife|spouse|boyfriend|girlfriend|partner)|protection orders?|restraining orders?|circumcis\w*|genital|fgm|widow\w*|harmful tradition\w*|abandon\w* (?:\w+ ){0,3}(?:family|wife|husband|children)|incest|indecent|drugged|spiked|my ex|(?:keeps?|kept) (?:following|calling))\b/i,
+    rent: /\b(?:landlords?|landlady|landladies|tenan(?:ts?|cy|cies)|rent(?:s|ed|ing|al)?|evict\w*|quit notice|notice to quit|house agents?|caretakers?|agency fees?|agreement fees?|caution fees?|service charges?|sub-?let\w*)\b/i,
     records: /\b(?:freedom of information|foia?|official secrets?|classified|whistle ?blow\w*|transparency|public (?:records?|information|documents?|funds?)|access (?:to )?(?:information|records)|(?:request|ask|apply|application|want)\w* (?:\w+ ){0,3}(?:information|records?|documents?)|(?:information|records?|documents?) (?:from|held by) (?:\w+ ){0,3}(?:government|ministry|agency|council|office|institution)|(?:government|ministry|council|agency|state|public|project) (?:records?|documents?|contracts?|spending|information|expenditure)|how (?:much )?(?:\w+ ){1,5}(?:spent|spends?)|refuse\w* (?:\w+ ){0,3}(?:information|records?|documents?))\b/i,
     data: /\b(?:personal (?:data|information|details)|data (?:protection|privacy|breach\w*|subjects?|controllers?)|my (?:personal )?(?:data|bvn|nin|photos?|pictures?|phone number|number|contacts|details|information|medical records?)|bvn|privacy|leak(?:ed|ing|s)?|hacked|loan apps?|spam|unsubscribe|(?:promotional|marketing|unwanted) (?:messages?|texts?|sms|calls?|emails?)|track(?:ing|s|ed)? (?:me|my)|cookies|ndpc|facial recognition)\b/i,
     torture: /\b(?:tortur\w*|beat(?:en|ing)?|slapp?\w*|brutal\w*|confess\w*|electric shock\w*|blindfold\w*|solitary|strip(?:ped)? naked|degrading|inhuman\w*|maltreat\w*|ill-treat\w*|sars)\b/i,
@@ -150,6 +155,16 @@ export class Act {
       circumcision: ["circumcision", "mutilation"], circumcise: ["circumcision", "mutilation"], fgm: ["circumcision", "mutilation"], genital: ["genital", "mutilation"], widow: ["widow", "widowhood"], widowhood: ["widow", "widowhood"], tradition: ["traditional"], shave: ["widow"], inheritance: ["inheritance"], phone: ["damage", "property"], destroy: ["damage", "property"],
       protect: ["protection", "application"], protection: ["protection", "application"], order: ["order"], restrain: ["protection", "application"], court: ["court"], police: ["police"], report: ["police", "complaint"], complain: ["police", "complaint"], help: ["rights", "assistance"], right: ["rights"], hospital: ["medical", "assistance"], shelter: ["shelter", "assistance"], compensation: ["compensation"], election: ["political"], punishment: ["imprisonment"], jail: ["imprisonment"], state: ["applies", "territory"], lago: ["applies", "territory"], apply: ["applies", "territory"],
     },
+    rent: {
+      house: [], flat: [], apartment: [], shop: ["business"], my: [], want: [], give: [], gave: [], sent: [], ask: [], asking: [], lagos: [], state: [], law: [],
+      quit: ["notice", "quit"], notice: ["notice", "month"], pack: ["quit", "eject"], leave: ["quit", "notice"], evict: ["eject", "possession"], evicted: ["eject", "possession"], eviction: ["eject", "possession"], throw: ["eject", "ejects"], threw: ["eject", "ejects"], chase: ["eject", "ejects"], pursue: ["eject", "ejects"],
+      lock: ["eject", "access", "seize"], locked: ["eject", "access", "seize"], padlock: ["eject", "access", "seize"], key: ["eject", "access"], property: ["property"], belongings: ["seize", "property"], seize: ["seize", "property"],
+      light: ["common", "facility", "disturb"], electricity: ["common", "facility", "disturb"], water: ["common", "facility", "disturb"], power: ["common", "facility", "disturb"], cut: ["restrict", "disturb"], disconnect: ["restrict", "disturb"], roof: ["external", "demolishes"], disturb: ["disturb", "disturbance"], enter: ["privacy", "view"], privacy: ["privacy"],
+      rent: [], landlord: [], percent: [], collect: ["accept", "refuses"], months: ["month", "notice"], room: ["privacy"], permission: ["privacy", "view"],
+      increase: ["increase", "unreasonable"], increased: ["increase", "unreasonable"], increas: ["increase", "unreasonable"], increment: ["increase", "unreasonable"], raise: ["increase", "unreasonable"], hike: ["increase", "unreasonable"], double: ["increase", "unreasonable"], high: ["increase", "unreasonable"], new: ["increase"],
+      advance: ["excess", "year"], year: ["year", "yearly"], two: ["excess"], upfront: ["excess"], receipt: ["receipt"], agent: ["professional", "fees"], agency: ["professional", "fees"], agreement: ["agreement"], commission: ["professional", "fees"], caution: ["security", "deposit"], deposit: ["security", "deposit"], service: ["charges", "facilities"],
+      owe: ["arrears"], owing: ["arrears"], arrears: ["arrears"], late: ["arrears"], repair: ["repairs", "repair"], leak: ["repairs", "repair"], leaking: ["external", "repairs"], fix: ["repairs", "repair"], thugs: ["threatens", "forcibly"], threaten: ["threatens", "molests"], beat: ["threatens", "molests"], force: ["forcibly"], expire: ["expired", "expiration"], court: ["court", "possession"], settle: ["mediation"],
+    },
     home: {
       person: [], people: [], law: [], my: [], lago: [], man: [], woman: [], state: [], victim: ["complainant"],
       husband: ["domestic", "violence"], wife: ["domestic", "violence"], partner: ["domestic", "relationship"], boyfriend: ["dating", "relationship"], girlfriend: ["dating", "relationship"], marriage: ["married"],
@@ -207,6 +222,10 @@ export class Act {
     child: [
       { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",
         agents: "Only for a question about ordinary punishment. If anyone is injured (a wound, burn, blister, bleeding, bad pain), leave this note out completely: " },
+    ],
+    tenancy: [
+      { sections: [25, 25], text: "This copy ends paragraph (c) with \"or\" and has nothing after it. Another copy of the Law has a paragraph (d): that the premises need substantial repair." },
+      { sections: [44, 44], text: "This makes it an offence to force a tenant out, or to threaten one to make them leave. A landlord who wants a home back has to ask a court for it: see sections 16, 24 and 25." },
     ],
     labour: [
       { sections: [49, 53], ...CHILDREN },

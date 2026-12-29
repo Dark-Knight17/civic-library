@@ -193,6 +193,37 @@ ACTS = [{
     "topic": "children",
     "next": "In Lagos, a child has the right to a lawyer and to free legal aid in the Family Court: see Lagos Child's Rights Law Section 142.",
 }, {
+    "id": "tenancy",
+    "short": "Lagos Tenancy Law",
+    "name": "Tenancy Law of Lagos State, 2011",
+    "shelf": "Lagos Tenancy Law",
+    "file": "lagos-tenancy-law-2011.txt",
+    "source": {
+        "edition": "Law No. 14 of 2011, in the Lagos State of Nigeria Official Gazette No. 37, Vol. 44, 26 August 2011",
+        "publisher": "Lagos State Ministry of Justice",
+        "url": "https://lagosstatemoj.org/wp-content/uploads/2020/12/Tenancy-Law-2011.pdf",
+    },
+    "holds": "The whole Law, 49 sections. The Ministry's typed copy leaves out the Schedule, which has the court forms. We corrected its clear typing slips, such as a line pasted twice in section 16.",
+    "scope": {
+        "text": "This is a Lagos State law. It does not cover Apapa, Ikeja GRA, Ikoyi or Victoria Island. The House of Assembly passed a new Bill on 4 December 2026 to replace it, but this Law applies until the Governor signs that Bill.",
+        "link": "Read where it applies",
+        "section": "1",
+    },
+    "state": "Lagos",
+    "sections": 49,
+    "open": "",
+    "topic": "rent",
+    "next": "In Lagos, the Citizens' Mediation Bureau helps landlords and tenants settle for free, and Legal Aid Finder has its offices. A court can also send a case to mediation: see Lagos Tenancy Law Section 32.",
+    # What people ask about. A search puts the others, on court procedure, lower.
+    "main": [1, *range(3, 12), 13, 16, 18, 25, 26, 28, 29, 32, 37, 44],
+    "aside": 0.4,
+    # Where the Ministry's copy leaves out a full stop, or stops at "or".
+    "unended": ["1(3)", "4(5)", "5(3)", "13(1)", "25(1)", "27(4)"],
+    # A colon stands for a semicolon, or "or" has a capital.
+    "slips": ["19", "44(3)"],
+    # How the print numbers these: section 30 has no (4).
+    "numbering": {"30": [1, 2, 3, 5]},
+}, {
     "id": "labour",
     "short": "Labour Act",
     "name": "Labour Act",

@@ -89,7 +89,7 @@ export class Visitor {
     if (place === null || place === "Lagos" || !act.startsWith("Lagos")) {
       return null;
     }
-    return { ok: false, reason: `This is a law of Lagos State only, and the visitor has ${place ? "named another state" : "not named a state. Do not guess: ask which state they are in"}. Use the federal Act: the Child's Rights Act or the VAPP Act.` };
+    return { ok: false, reason: `This is a law of Lagos State only, and the visitor has ${place ? "named another state" : "not named a state. Do not guess: ask which state they are in"}. ${act.includes("Tenancy") ? "The library holds no other tenancy law." : "Use the federal Act: the Child's Rights Act or the VAPP Act."}` };
   }
 
   /**
