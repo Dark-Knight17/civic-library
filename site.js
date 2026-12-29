@@ -473,9 +473,13 @@ export class AnswerNotice {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
         }
         const earlier = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].slice(1).filter((m) => m !== answer).map((m) => m.textContent).join("\n");
+        Visitor.askOnce(answer, Boolean(Visitor.place()));
         const question = last.status !== "error" && Visitor.question(asked, answer.textContent, earlier, Visitor.place());
         if (question) {
           answer.append(Object.assign(document.createElement("p"), { textContent: question }));
+        }
+        if (last.status !== "error" && Visitor.leftOut() && Act.TOPICS.rent.test(asked) && !/does not (?:cover|apply)|no (?:cover|dey apply)/i.test(answer.textContent.slice(0, 400))) {
+          answer.prepend(Object.assign(document.createElement("p"), { textContent: Visitor.LEFT_OUT }));
         }
         const gap = last.status !== "error" && Gap.noteFor(asked, Visitor.place() || "");
         if (gap) {

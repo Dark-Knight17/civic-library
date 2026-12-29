@@ -218,6 +218,8 @@ export class Act {
     police: [
       { sections: [7, 7], ...TENURE },
       { sections: [18, 18], ...TENURE },
+      { sections: [62, 62], text: "A recognisance is a written promise to come back. This section names no fee to pay to an officer for bail.",
+        agents: "Do not write that bail is free by law, or that the police cannot ask for money: no section here says so. Say this instead, in plain words: " },
     ],
     child: [
       { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",

@@ -30,6 +30,21 @@ test("no Lagos law is given until the visitor names Lagos, whatever the agent gu
   assert.equal(Visitor.refuse("Police Act", ""), null);
 });
 
+test("the Tenancy Law is kept from a visitor in the areas it leaves out", () => {
+  for (const text of ["I live in Ikoyi and my landlord raised my rent", "my flat is on V.I, landlord wants me out", "shop rent at Apapa", "landlord in Ikeja GRA"]) {
+    assert.ok(Visitor.leftOut([text]), text);
+  }
+  assert.ok(!Visitor.leftOut(["my landlord in Ikeja", "I have a visitor", "Section VI"].slice(0, 2)));
+  const args = { query: "landlord raised my rent" };
+  const found = Visitor.search(library, args, "Lagos", true);
+  assert.match(found.not_held, /does not cover Apapa, Ikeja GRA, Ikoyi or Victoria Island/);
+  assert.ok(!found.laws.some((l) => l.law.startsWith("Tenancy")));
+  assert.ok(Visitor.search(library, args, "Lagos", false).laws.some((l) => l.law.startsWith("Tenancy")));
+  assert.equal(Visitor.refuse("Lagos Tenancy Law", "Lagos", "37", true).ok, false);
+  assert.equal(Visitor.refuse("Lagos Tenancy Law", "Lagos", "1", true), null);
+  assert.equal(Visitor.refuse("Lagos Tenancy Law", "Lagos", "37", false), null);
+});
+
 test("an answer that forgot to ask for the state gets the question once", () => {
   const add = (asked, answer, earlier = "", place = "") => Visitor.question(asked, answer, earlier, place);
   assert.equal(add("my husband left us", "Child's Rights Act Section 14"), Visitor.QUESTION);

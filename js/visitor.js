@@ -23,6 +23,17 @@ export class Visitor {
   static PIDGIN = "Which state you dey? Tell me, make I check wetin your state law add and who fit help you free for there.";
 
   /**
+   * The areas of Lagos that section 1(3) of the Tenancy Law leaves out.
+   */
+  static NO_TENANCY_LAW = /\b(?:ikoyi|victoria island|v\.?i\.?(?=[\s,.?!]|$)|apapa|ikeja gra|gra,? ikeja)/i;
+  static LEFT_OUT = "The Lagos Tenancy Law does not cover Apapa, Ikeja GRA, Ikoyi or Victoria Island (Lagos Tenancy Law Section 1(3)). So its rules on rent, notice and eviction do not apply there, and this library does not hold the law that does.";
+
+  /**
+   * A sentence that asks for the state.
+   */
+  static ASKING = /\s*[^.?!:\n]*\bwhich state (?:(?:are )?you\b|you dey)[^.?!\n]*\?/gi;
+
+  /**
    * Work out the visitor's place from the messages, the newest first.
    *
    * :param said: The visitor's messages, oldest first.
@@ -57,14 +68,49 @@ export class Visitor {
   }
 
   /**
+   * Whether the visitor's own words put them in an area of Lagos that its Tenancy Law leaves out.
+   *
+   * :param said: The visitor's messages. Left out, they are read from the chat on this page.
+   * :return: True when they do.
+   */
+  static leftOut(said = typeof document === "undefined" ? [] : [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].map((m) => m.textContent)) {
+    return said.some((text) => Visitor.NO_TENANCY_LAW.test(text));
+  }
+
+  /**
+   * Take the question about the state out of an answer: every time when the state is known, and all
+   * but the last time when it is not.
+   *
+   * :param answer: The answer's element.
+   * :param known: Whether the visitor has named a place.
+   */
+  static askOnce(answer, known) {
+    const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      if (walker.currentNode.data.search(Visitor.ASKING) >= 0) {
+        nodes.push(walker.currentNode);
+      }
+    }
+    for (const node of known ? nodes : nodes.slice(0, -1)) {
+      node.data = node.data.replace(Visitor.ASKING, "").trimStart();
+      const block = node.parentElement.closest("p, li");
+      if (block && !block.textContent.trim()) {
+        block.remove();
+      }
+    }
+  }
+
+  /**
    * Keep a state's own laws out of a search until the visitor has named that state, and tell the agents to ask.
    *
    * :param library: The loaded Library.
    * :param args: The search's arguments, from the agent.
    * :param place: The visitor's place, from place().
+   * :param leftOut: Whether they are where the Tenancy Law does not apply, from leftOut().
    * :return: The search's result.
    */
-  static search(library, args, place = Visitor.place()) {
+  static search(library, args, place = Visitor.place(), leftOut = Visitor.leftOut()) {
     if (place === null) {
       return library.searchActs(args.query, args.limit || 4, args.state || "");
     }
@@ -72,6 +118,10 @@ export class Visitor {
     const found = library.searchActs(query, args.limit || 4, place === "other" ? "Kano" : place);
     if (found.ok && place !== "Lagos") {
       found.laws = found.laws.filter((law) => !law.law.includes("Lagos State"));
+    }
+    if (found.ok && leftOut && Act.TOPICS.rent.test(args.query)) {
+      found.laws = found.laws.filter((law) => !law.law.startsWith("Tenancy"));
+      return { not_held: `${Visitor.LEFT_OUT} Say this first, and cite only Section 1(3). Give no other section of that Law and no limit on rent or notice from it. Do not say who is right. Say that what the tenancy agreement says matters most, then offer to ask Legal Aid Finder: the Citizens' Mediation Bureau helps anyone living in Lagos.`, ...found };
     }
     return place || !found.ok
       ? found
@@ -83,9 +133,14 @@ export class Visitor {
    *
    * :param act: The Act's short name.
    * :param place: The visitor's place, from place().
+   * :param section: The section asked for.
+   * :param leftOut: Whether they are where the Tenancy Law does not apply, from leftOut().
    * :return: The refusal, or null.
    */
-  static refuse(act, place = Visitor.place()) {
+  static refuse(act, place = Visitor.place(), section = "", leftOut = Visitor.leftOut()) {
+    if (leftOut && act.includes("Tenancy") && section !== "1") {
+      return { ok: false, reason: Visitor.LEFT_OUT };
+    }
     if (place === null || place === "Lagos" || !act.startsWith("Lagos")) {
       return null;
     }

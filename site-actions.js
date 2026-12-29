@@ -212,7 +212,7 @@ class SiteActions {
           subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '2', or a Schedule's paragraph." },
         },
       },
-      execute: async (args) => Visitor.refuse(args.act) || (await Library.load()).getActSection(args.act, args.section, args.subsection || ""),
+      execute: async (args) => Visitor.refuse(args.act, undefined, args.section) || (await Library.load()).getActSection(args.act, args.section, args.subsection || ""),
     };
   }
 
