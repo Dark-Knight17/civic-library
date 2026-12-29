@@ -197,6 +197,16 @@ test("the page's note about a gap is in Pidgin when the question is", () => {
   assert.equal(Gap.noteFor("Can the police detain me?"), null);
 });
 
+test("no answer says that bail is free, as seen on the live site", () => {
+  const fix = (text, pidgin = false) => AnswerNotice.plainBail(text, {}, pidgin);
+  assert.equal(fix("Police bail is free, and officers cannot make you pay money to let someone go."), AnswerNotice.BAIL);
+  assert.equal(fix("Your friend's brother should be released on bail, and bail is free by law. The police must act within 24 hours."), `${AnswerNotice.BAIL} The police must act within 24 hours.`);
+  assert.equal(fix("Bail na free for Naija.", true), AnswerNotice.BAIL_PIDGIN);
+  for (const text of ["Call 112. It is free.", "They can help you for free. The station can grant bail."]) {
+    assert.equal(fix(text), text);
+  }
+});
+
 test("yes or no opens an answer only when that was the question", () => {
   const open = (text, asked) => AnswerNotice.plainOpening(text, asked);
   for (const asked of ["I was sacked without notice.", "I was sacked without notice. What does the law say?", "Police don hold my brother. Wetin law talk?", "How do I get a refund?"]) {

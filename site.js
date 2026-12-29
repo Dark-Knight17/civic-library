@@ -416,6 +416,29 @@ export class AnswerNotice {
   static LOOSE = /\bgenerally (?:illegal|unlawful|against the law|not allowed|considered)\b/i;
 
   /**
+   * A sentence that says bail is free. No section says so, whatever the agents are told.
+   */
+  static FREE_BAIL = /[^.?!:\n"“”]*\b(?:bail (?:is|na|be|must be|should be) (?:\w+ )?free|free bail)\b[^.?!\n"“”]*[.!]?/gi;
+  static BAIL = "The police can release a person on a written promise to come back. The law names no fee to pay to an officer for it.";
+  static BAIL_PIDGIN = "Police fit release person if e sign paper say e go come back. The law no mention any money wey person go pay officer for am.";
+
+  /**
+   * Put what the law says about bail in place of a claim that it is free, once.
+   *
+   * :param text: A piece of the answer.
+   * :param state: Remembers across pieces whether it has been said, in state.said.
+   * :param pidgin: Whether the visitor wrote in Pidgin.
+   * :return: The corrected text.
+   */
+  static plainBail(text, state, pidgin) {
+    return text.replace(AnswerNotice.FREE_BAIL, (claim) => {
+      const right = state.said ? "" : `${/^\s/.test(claim) ? " " : ""}${pidgin ? AnswerNotice.BAIL_PIDGIN : AnswerNotice.BAIL}`;
+      state.said = true;
+      return right;
+    });
+  }
+
+  /**
    * Check each answer when its turn ends.
    *
    * :param engine: The runtime's engine, whose trace reports each model reply.
@@ -474,6 +497,11 @@ export class AnswerNotice {
         }
         const earlier = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].slice(1).filter((m) => m !== answer).map((m) => m.textContent).join("\n");
         Visitor.askOnce(answer, Boolean(Visitor.place()));
+        const state = {};
+        const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          walker.currentNode.data = AnswerNotice.plainBail(walker.currentNode.data, state, Gap.PIDGIN.test(asked));
+        }
         const question = last.status !== "error" && Visitor.question(asked, answer.textContent, earlier, Visitor.place());
         if (question) {
           answer.append(Object.assign(document.createElement("p"), { textContent: question }));
