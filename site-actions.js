@@ -7,6 +7,7 @@
 // and the page give the same answers.
 import { Gap } from "./js/acts.js";
 import { Library, ALTERATIONS } from "./js/library.js";
+import { Visitor } from "./js/visitor.js";
 
 /**
  * The seven Schedules, by name.
@@ -175,7 +176,7 @@ class SiteActions {
   static searchActsAction() {
     return {
       name: "search_acts",
-      description: "Search the Acts the library holds beside the Constitution. Now: the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons, complaints about officers, and how the Force is run; the Anti-Torture Act, 2017; the Child's Rights Act, 2003, on child marriage, child work, abuse, schooling, custody and children accused of an offence; the Child's Rights Law of Lagos State, 2007, on the same for a child in Lagos; the Violence Against Persons (Prohibition) Act, 2015 (VAPP Act), on domestic violence, rape, stalking, threats, harmful traditions and protection orders; the Protection Against Domestic Violence Law of Lagos State, 2007; the Labour Act, on pay, deductions, notice, sacking, leave, maternity, hours, redundancy, apprentices, domestic workers, recruiting agents and jobs abroad; the Freedom of Information Act, 2011, on asking public bodies for records; and the Data Protection Act, 2023, on personal data, privacy, consent, leaks and unwanted marketing. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'FOI Act Section 4', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it. who_it_covers says who or where an Act covers when that is not everyone, urgent says whom to call in danger, what_next says how to act on the right, and not_held means the law that answers the question is not in the library: say so first.",
+      description: "Search the Acts the library holds beside the Constitution. Now: the Federal Competition and Consumer Protection Act, 2018 (FCCPA), on refunds, faulty or fake goods, bad service, prices, receipts, adverts, unfair terms and complaints; the Police Act, 2020, on arrest, search, statements, bail, warrants, protests, missing persons, complaints about officers, and how the Force is run; the Anti-Torture Act, 2017; the Child's Rights Act, 2003, on child marriage, child work, abuse, schooling, custody and children accused of an offence; the Child's Rights Law of Lagos State, 2007, on the same for a child in Lagos; the Violence Against Persons (Prohibition) Act, 2015 (VAPP Act), on domestic violence, rape, stalking, threats, harmful traditions and protection orders; the Protection Against Domestic Violence Law of Lagos State, 2007; the Labour Act, on pay, deductions, notice, sacking, leave, maternity, hours, redundancy, apprentices, domestic workers, recruiting agents and jobs abroad; the Freedom of Information Act, 2011, on asking public bodies for records; and the Data Protection Act, 2023, on personal data, privacy, consent, leaks and unwanted marketing. It searches only the Acts on the question's subject. Results have citations such as 'FCCPA Section 122' or 'FOI Act Section 4', best match first. The first three have the full text, which you may quote, and limits, the other subsections that change it. who_it_covers says who or where an Act covers when that is not everyone, urgent says whom to call in danger, what_next says how to act on the right, ask_state means the visitor has not said where they are, so end by asking, and not_held means the law that answers the question is not in the library: say so first.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -187,7 +188,7 @@ class SiteActions {
           state: { type: "string", maxLength: 40, description: "The visitor's state, such as 'Lagos', whenever they gave it. Some laws apply in one state only." },
         },
       },
-      execute: async (args) => Gap.mark(args.query, (await Library.load()).searchActs(args.query, args.limit || 4, args.state || "")),
+      execute: async (args) => Gap.mark(args.query, Visitor.search(await Library.load(), args)),
     };
   }
 
@@ -211,7 +212,7 @@ class SiteActions {
           subsection: { type: "string", minLength: 1, maxLength: 6, description: "Optional subsection, such as '2', or a Schedule's paragraph." },
         },
       },
-      execute: async (args) => (await Library.load()).getActSection(args.act, args.section, args.subsection || ""),
+      execute: async (args) => Visitor.refuse(args.act) || (await Library.load()).getActSection(args.act, args.section, args.subsection || ""),
     };
   }
 

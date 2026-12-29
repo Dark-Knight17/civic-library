@@ -9,6 +9,7 @@ import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
 import { ModelChoice } from "./js/model-choice.js";
+import { Visitor } from "./js/visitor.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -193,6 +194,11 @@ export class AssistantMount {
    *   allows the call when this returns nothing.
    */
   static async consent(info) {
+    // Help is listed by state. Without one from the visitor, the request would hold a guess.
+    if (Visitor.place() === "") {
+      PartnerNumbers.noState = true;
+      return "decline";
+    }
     // defaultConsent() adds the card at once. The card has no role, and the stylesheet
     // hides the status line while it waits, so name the card and focus its title.
     const answer = AssistantMount.defaultConsent(info);
@@ -465,6 +471,11 @@ export class AnswerNotice {
         }
         if (library && AnswerNotice.fixQuotes(answer, library)) {
           AnswerNotice.add(answer, AnswerNotice.QUOTE_TEXT);
+        }
+        const earlier = [...document.querySelectorAll("#ns-msgs > .ns-msg.bot")].slice(1).filter((m) => m !== answer).map((m) => m.textContent).join("\n");
+        const question = last.status !== "error" && Visitor.question(asked, answer.textContent, earlier, Visitor.place());
+        if (question) {
+          answer.append(Object.assign(document.createElement("p"), { textContent: question }));
         }
         const gap = last.status !== "error" && Gap.noteFor(asked);
         if (gap) {
@@ -969,7 +980,9 @@ export class PartnerNumbers {
       return "";
     }
     if (/^The user declined/.test(result)) {
-      return PartnerNumbers.DECLINED;
+      const noState = PartnerNumbers.noState;
+      PartnerNumbers.noState = false;
+      return noState ? "" : PartnerNumbers.DECLINED;
     }
     return /^(?:Error\b|Skipped\b)/.test(result) || !result.trim() ? PartnerNumbers.FAILED : "";
   }
@@ -978,6 +991,11 @@ export class PartnerNumbers {
    * The partner's host, as the runtime's trace names it, and its public data files.
    */
   static HOST = "legal-aid-finder.pages.dev";
+
+  /**
+   * True after the page stopped a request because the visitor had named no state.
+   */
+  static noState = false;
   static FILES = ["data/directory.json", "data/providers.json"];
 
   /**
