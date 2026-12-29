@@ -134,21 +134,35 @@ ACTS = [{
     "short": "Lagos Child's Rights Law",
     "name": "Child's Rights Law of Lagos State, 2007",
     "shelf": "Lagos Child's Rights Law",
-    # In this print section 207 has a second subsection (2) after (7), which stays inside (7) here.
     "file": "lagos-childs-rights-law-2015.txt",
     "source": {
         "edition": "Ch. C7, Laws of Lagos State, 2015, Volume 3",
         "publisher": "Lagos State Domestic and Sexual Violence Agency",
         "url": "https://lagosdsva.org/wp-content/uploads/2025/01/C7_Childs-Right-Law.pdf",
     },
-    "holds": "The parts on a child's rights, child marriage, work, abuse, custody, court and children accused of an offence: sections 1 to 30, 62 to 66, 68, 142 to 144, 147, 190, 191, 196 to 200, 202, 207 and 208, the main penalties in section 210 and some definitions from section 261. The parts on care orders, fostering, adoption, day care and children's homes are not here. The print's misprints are kept.",
+    "holds": "The whole Law, 263 sections, on a child's rights, marriage, work, abuse, custody, protection from danger, guardians, fostering, adoption, the Family Court, day care, children's homes and children accused of an offence. The print has no part headings, so the headings in this list are ours. Its misprints are kept, and a few subsection numbers that it skips or repeats. The 11 Schedules, with court forms and detailed rules, are not here.",
     "scope": {
         "text": "This is a Lagos State law. In Lagos it applies in place of the federal Child's Rights Act.",
     },
     "urgent": "If anyone is in danger now, call 112, the free national emergency number.",
     "state": "Lagos",
-    "sections": 52,
-    "open": "",
+    "sections": 263,
+    "open": "Rights and duties of a child",
+    # The first section under each heading. The headings are the library's own.
+    "groups": {
+        1: "Rights and duties of a child", 20: "Child marriage, work, sexual abuse and other harm", 36: "Protecting a child in danger",
+        44: "Care and supervision orders", 57: "Blood tests and parental responsibility", 62: "Custody", 74: "Guardians",
+        86: "Children under the Court's protection (wardship)", 92: "Fostering", 115: "Adoption", 136: "The Family Court",
+        150: "Child minders, day care and special needs", 161: "Housing and help from the State", 173: "Children's homes",
+        190: "Children accused of an offence", 214: "Supervision and help after court", 234: "Approved institutions",
+        247: "Committees that carry out this Law", 255: "General rules, and what words mean",
+    },
+    # The sections that answer what people ask. A search puts the others, on procedure and officials, lower.
+    "main": [*range(1, 31), 36, 37, 39, 40, 57, 61, *range(62, 67), 68, 74, 75, 76, 92, 93, 94, 95, 96, 97, 116, 118, 119, 120, 121, 122, 131,
+             *range(142, 146), 147, 150, 157, 158, 190, 191, *range(196, 201), 202, 207, 208],
+    # Where the print's letters or spacing slip, and how it numbers some sections' subsections.
+    "slips": ["99(2)", "112(4)", "138(3)", "161(1)", "216(1)"],
+    "numbering": {"113": [1, 2, 3, 5], "133": [1, 2, 3, 5], "261": [2, 3, 4, 5, 6, 7, 8, 9]},
     "topic": "children",
     "next": "In Lagos, a child has the right to a lawyer and to free legal aid in the Family Court: see Lagos Child's Rights Law Section 142.",
 }, {
@@ -231,6 +245,8 @@ def read(path):
                              "extract": "extract" in fields[3:], "subsections": []})
         elif line:
             label = re.match(r"\((\d+[A-Z]?)\) ", line)
+            if label and any(p["label"] == f"({label[1]})" for p in sections[-1]["subsections"]):
+                label = None  # The print repeats a number, so this one stays in the text and is no address.
             sections[-1]["subsections"].append({"label": f"({label[1]})" if label else "", "text": line[label.end():] if label else line})
     return sections
 
@@ -245,9 +261,11 @@ def check(act, sections):
         raise SystemExit(f"{act['short']}: {len(sections)} sections, not {act['sections']}")
     for s in sections:
         labels = [p["label"] for p in s["subsections"] if p["label"]]
-        if labels != [f"({n})" for n in range(1, len(labels) + 1)] or not s["subsections"]:
+        if labels != [f"({n})" for n in act.get("numbering", {}).get(s["number"], range(1, len(labels) + 1))] or not s["subsections"]:
             raise SystemExit(f"{act['short']} section {s['number']}: subsections {labels}")
         for p in s["subsections"]:
+            if s["number"] + p["label"] in act.get("slips", []):
+                continue
             letters = [m for m in re.findall(r"(?:[—:] |[;,.] (?:and |or )?|\d{4} )\(([a-z])\) ", p["text"])]
             want = "a"
             for letter in letters:
@@ -268,6 +286,13 @@ def main(target):
     for act in ACTS:
         sections = read(Path(__file__).with_name("sources") / act["file"])
         check(act, sections)
+        for s in sections if "main" in act else []:
+            if int(s["number"]) not in act["main"]:
+                s["aside"] = True
+        starts = [*act.get("groups", {}), len(sections) + 1]
+        for first, after in zip(starts, starts[1:]):
+            for s in sections[first - 1:after - 1]:
+                s["part"] = {"number": "", "title": act["groups"][first], "range": f"{first} to {after - 1}"}
         out.append({**{k: act[k] for k in ("id", "short", "name", "shelf", "source", "holds", "scope", "urgent", "open", "topic", "next", "state") if k in act}, "sections": sections})
         print(f"OK: {act['short']}, {len(sections)} sections")
     Path(target).write_text(json.dumps({"acts": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

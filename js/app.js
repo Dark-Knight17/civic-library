@@ -200,22 +200,24 @@ export class App {
       nav.setAttribute("aria-label", "Parts and sections");
       const parts = new Map();
       for (const s of act.sections) {
-        if (!parts.has(s.chapter.number)) {
+        // A law printed without parts can have headings of the library's own, which have no number.
+        const part = s.chapter.number || s.chapter.title;
+        if (!parts.has(part)) {
           const details = document.createElement("details");
-          details.open = s.chapter.number === act.open;
+          details.open = part === act.open;
           const summary = document.createElement("summary");
-          summary.append(Object.assign(document.createElement("span"), { className: "chapter-num", textContent: `Part ${s.chapter.number}` }), Object.assign(document.createElement("span"), { textContent: s.chapter.title }));
+          summary.append(Object.assign(document.createElement("span"), { className: "chapter-num", textContent: s.chapter.number ? `Part ${s.chapter.number}` : s.chapter.range }), Object.assign(document.createElement("span"), { textContent: s.chapter.title }));
           const list = Object.assign(document.createElement("ol"), { className: "section-list" });
           details.append(summary, list);
-          nav.append(s.chapter.number ? details : list);
-          parts.set(s.chapter.number, list);
+          nav.append(part ? details : list);
+          parts.set(part, list);
         }
         const item = document.createElement("li");
         const a = document.createElement("a");
         a.href = act.link(s.number);
         a.append(Object.assign(document.createElement("span"), { className: "sec-num", textContent: s.number }), s.title);
         item.append(a);
-        parts.get(s.chapter.number).append(item);
+        parts.get(part).append(item);
       }
       box.append(title, note, ...App.scopeNote(act), nav);
       this.contents.append(box);

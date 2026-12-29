@@ -536,8 +536,14 @@ test("the Lagos law on children stands in for the federal Act in Lagos only", ()
   first("the father does not pay for his child", ["13", "62"]);
   first("does my child have a right to go to school", ["14"]);
   first("a man slept with a 14 year old girl", ["27"]);
+  first("how do I adopt a child", ["115", "116", "118", "119", "120", "121"]);
+  first("who can foster a child", ["92", "93", "94", "95", "96", "97"]);
+  first("a child is in danger and needs protection now", ["37", "38", "39", "41"]);
+  first("can the court order a paternity test for my child", ["57", "58", "59"]);
+  assert.equal(lagos.sections.length, 263);
+  assert.deepEqual(lagos.section("207").subsections.at(-1), { label: "", text: "(2) In this section, a ‘‘fit and proper person’’ includes an appropriate authority." });
+  assert.deepEqual(lagos.section("116").chapter, { number: "", title: "Adoption", range: "115 to 135" });
   assert.match(lagos.getSection("10").note, /ordinary punishment/);
-  assert.match(lagos.getSection("210").note, /only part of this section/);
 });
 
 test("each Act's next step names sections it has", () => {

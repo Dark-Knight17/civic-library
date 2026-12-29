@@ -438,9 +438,9 @@ export class Library {
       }
       if (score > 0) {
         // Parts that match more of the visitor's words rank higher, and wording that a later
-        // change replaced ranks lower.
+        // change replaced ranks lower. So does a section that an Act marks as an aside.
         const replaced = !doc.section.version && this.newSections.has(doc.section.number);
-        scored.push({ doc, own, related, score: score * (1 + matched / groups.length) * (replaced ? 0.5 : 1) });
+        scored.push({ doc, own, related, score: score * (1 + matched / groups.length) * (replaced || doc.section.aside ? 0.5 : 1) });
       }
     }
     // For one word, every part that uses it comes before parts with only a related word. With
