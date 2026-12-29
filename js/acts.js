@@ -4,6 +4,14 @@
 import { Library } from "./library.js";
 
 /**
+ * The note on child marriage in Lagos, whose penalty stands in another section than the rule.
+ */
+const GIVEN_AWAY = {
+  text: "Giving a child away to be married, or agreeing to it, is a crime. So is receiving the child. The prison term is seven years.",
+  see: { act: "Lagos Child's Rights Law", id: "lagoschild", section: "10" },
+};
+
+/**
  * The note on children's work, and the section it points to.
  */
 const CHILDREN = {
@@ -381,11 +389,11 @@ export class Act {
     }
     const parts = schedule.subsections;
     const wanted = String(paragraph).match(/\d+/)?.[0];
-    const headings = parts.filter((p) => p.heading).map((p) => p.text);
+    const headings = parts.filter((p) => p.heading || /^\d+\. /.test(p.text)).map((p) => (p.heading ? p.text : p.text.match(/^\d+/)[0]));
     // A Schedule in two halves can number its paragraphs twice, so every one with the number is given.
     let inside = !wanted;
     const text = parts.filter((p) => {
-      inside = p.heading && wanted ? p.text.startsWith(`${wanted}.`) : inside;
+      inside = wanted && (p.heading || /^\d+\. /.test(p.text)) ? p.text.startsWith(`${wanted}.`) : inside;
       return inside;
     }).map((p) => p.text).join("\n");
     if (!text) {
@@ -441,7 +449,7 @@ export class Act {
 }
 
 // The Lagos law's section on dignity says the same as the federal Act's.
-Act.NOTES.lagoschild = [{ ...Act.NOTES.child[0], sections: [10, 10] }];
+Act.NOTES.lagoschild = [{ ...Act.NOTES.child[0], sections: [10, 10] }, { sections: [20, 21], agents: "Always say this too: ", ...GIVEN_AWAY }];
 
 // A state law on violence at home answers the same questions as the Act for Abuja.
 Act.TOPICS.home = Act.TOPICS.violence;

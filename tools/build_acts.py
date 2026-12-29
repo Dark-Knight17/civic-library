@@ -236,8 +236,11 @@ ACTS = [{
         "publisher": "Nigerian Communications Commission",
         "url": "https://ncc.gov.ng/media/801/view",
     },
-    "holds": "The parts on people's rights over their personal data, what those who hold it must do, and complaints: sections 1 to 3, 24 to 40, 46 to 53, 63 and 65. The parts on running the Commission, sending data abroad and registration are not here.",
-    "sections": 30,
+    "holds": "The whole Act, 66 sections and its Schedule, on people's rights over their personal data, what those who hold it must do, sending data abroad, complaints, penalties, and the Commission that enforces it.",
+    "schedules": {"file": "data-protection-act-2023-schedule.txt", "titles": ["Meetings of the Commission's Council"], "main": []},
+    # The sections that answer what people ask. A search puts the others, on running the Commission, lower.
+    "main": [1, 2, 3, *range(24, 42), *range(46, 54), 63, 65],
+    "sections": 66,
     "open": "VI",
     "topic": "data",
     "next": "To complain to the Nigeria Data Protection Commission, see Data Protection Act Section 46. To claim damages, see Data Protection Act Section 51.",
@@ -280,7 +283,7 @@ def read_schedules(path, facts):
         if line.startswith("@schedule "):
             number, page = [f.strip() for f in line.removeprefix("@schedule ").split("|")]
             out.append({"number": f"S{number}", "title": facts["titles"][int(number) - 1], "pdf_page": int(page), "extract": False, "subsections": [],
-                        "part": {"number": "", "title": "Schedules", "range": f"1 to {len(facts['titles'])}"}, **({} if number in facts["main"] else {"aside": True})})
+                        "part": {"number": "", "title": "Schedules", "range": f"1 to {len(facts['titles'])}" if len(facts["titles"]) > 1 else "1"}, **({} if number in facts["main"] else {"aside": True})})
         else:
             kind = {"heading": True} if line.startswith("# ") else {"form": True} if "\\n" in line else {}
             out[-1]["subsections"].append({"label": "", "text": line.removeprefix("# ").replace("\\n", "\n"), **kind})

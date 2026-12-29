@@ -26,6 +26,7 @@ Agentic Web Challenge.
 - `tools/parse_lagos_child.py`: writes the typed copy of the Lagos Child's Rights Law from its PDF, and
   stops if a word is missing. It copies the Schedules too.
 - `tools/parse_childs_rights_act.py`: does the same for the federal Child's Rights Act.
+- `tools/parse_data_protection_act.py`: does the same for the Data Protection Act.
 - `tools/parse_constitution.py`: rebuilds `data/constitution.json` from the PLAC PDF.
 - `tools/check_constitution.py`: fails if any word of the PDF's text is missing from
   `data/constitution.json`, or was added to it. Run it after every rebuild.

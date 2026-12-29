@@ -463,7 +463,9 @@ test("the Freedom of Information Act is whole, with the page the signed copy lac
 test("the Data Protection Act keeps its words, and finds the right that fits", () => {
   const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String(from + i));
   const data = library.act("Data Protection Act");
-  assert.deepEqual(data.sections.map((s) => s.number), [...range(1, 3), ...range(24, 40), ...range(46, 53), "63", "65"]);
+  assert.deepEqual(data.sections.map((s) => s.number), [...range(1, 66), "S1"]);
+  assert.match(data.getSection("Schedule 1", "3").text, /^3\. The quorum at a meeting of the Council/);
+  assert.doesNotMatch(data.getSection("Schedule 1", "3").text, /4\. The quorum/);
   assert.equal(data.section("26").subsections[2].text, "Silence or inactivity of the data subject shall not constitute consent.");
   assert.match(data.section("40").text, /within 72 hours of becoming aware of a breach/);
   assert.ok(!data.sections.some((s) => /No\. 37 A|A 7\d\d/.test(s.text)));
@@ -552,6 +554,7 @@ test("the Lagos law on children stands in for the federal Act in Lagos only", ()
   assert.deepEqual(lagos.section("207").subsections.at(-1), { label: "", text: "(2) In this section, a ‘‘fit and proper person’’ includes an appropriate authority." });
   assert.deepEqual(lagos.section("116").chapter, { number: "", title: "Adoption", range: "115 to 135" });
   assert.match(lagos.getSection("10").note, /ordinary punishment/);
+  assert.match(lagos.getSection("20").note, /is a crime.* See Lagos Child's Rights Law Section 10\./);
 });
 
 test("a quote may leave out a list's letters, and nothing else", () => {
