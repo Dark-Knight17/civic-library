@@ -93,3 +93,20 @@ test("an answer that names 112 says what to do when nobody answers, once", () =>
   assert.doesNotMatch(NextStep.backup("Make you call 112. E free.", {}, true, "other"), /767/);
   assert.equal(NextStep.backup("Section 112 covers it.", {}, false, ""), "Section 112 covers it.");
 });
+
+test("silence from the AI about an abused child still gets who to call and which law, as seen on the live site", () => {
+  const say = (asked, place) => NextStep.words(asked, place).map((p) => p.map((x) => (Array.isArray(x) ? x[1] : x)).join("")).join("\n");
+  const lagos = say("A man in Lagos keeps assaulting a small girl of 12 and we have video", "Lagos");
+  for (const words of [/112/, /767/, /0800 033 3333/, /Do not send it to anyone else/, /Lagos Child's Rights Law Section 27/]) {
+    assert.match(lagos, words);
+  }
+  const elsewhere = say("My uncle dey touch me, I be 14", "");
+  assert.match(elsewhere, /627/);
+  assert.match(elsewhere, /Child's Rights Act Section 31/);
+  assert.doesNotMatch(elsewhere, /Lagos/);
+  assert.doesNotMatch(say("How do I register a company?", ""), /112/);
+  for (const act of ["Lagos Child's Rights Law 27", "Child's Rights Act 31", "Lagos Domestic Violence Law 1", "VAPP Act 28"]) {
+    const [, name, number] = act.match(/^(.*) (\d+)$/);
+    assert.equal(library.getActSection(name, number).ok, true, act);
+  }
+});

@@ -486,7 +486,14 @@ export class AnswerNotice {
         askedPartner = false;
       }
       if (bar.dataset.turnActive === "false" && last && answer) {
-        const asked = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop()?.textContent || "";
+        const message = [...document.querySelectorAll("#ns-msgs > .ns-msg.user")].pop();
+        const asked = message?.textContent || "";
+        if (message && last.status !== "error" && (message.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_PRECEDING)) {
+          // The AI sent nothing back, so the last answer is an earlier one. Leave that alone, and never leave silence.
+          message.parentElement.append(NextStep.silent(asked, Visitor.place()));
+          last = undefined;
+          return;
+        }
         AnswerNotice.fixOpening(answer, asked);
         if (last.status !== "error" && AnswerNotice.isCut(last.finishReason, answer.textContent)) {
           AnswerNotice.add(answer, AnswerNotice.TEXT);
@@ -837,7 +844,7 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S."/"Schedule" and a number, with an optional subsection.
    */
-  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|(?:Lagos (?:State )?)?Tenancy Law|Matrimonial Causes Act|(?:Lagos (?:State )?)?Environment(?:al)? Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
+  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|(?:Lagos (?:State )?)?Tenancy Law|Matrimonial Causes Act|(?:Lagos (?:State )?)?Environment(?:al)? Law|Labour Act|Employees?['’]?s?['’]? Compensation Act|Pension Reform Act|FOI Act|Freedom of Information Act|Data Protection Act";
   static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.|Schedule)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**

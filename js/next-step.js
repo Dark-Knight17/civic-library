@@ -30,7 +30,7 @@ export class NextStep {
   /**
    * The assistant asking the visitor to confirm a place they have already named.
    */
-  static CONFIRM = /\s*\([^()]*(?:\b(?:you|don) (?:have )?mention(?:ed)?|was named)\b[^()]*\)\.?/gi;
+  static CONFIRM = /\s*\([^()]*(?:\b(?:you|don) (?:have )?mention(?:ed)?|was named|already know)\b[^()]*\)\.?/gi;
 
   /**
    * An offer left hanging when the question before it was taken out.
@@ -76,7 +76,7 @@ export class NextStep {
   /**
    * The problem on Legal Aid Finder that each subject here goes with, the first that fits.
    */
-  static PROBLEMS = [["housing", "rent"], ["work", "work"], ["arrest", "police"], ["family", "marriage"], ["family", "children"], ["consumer", "goods"], ["other", "nuisance"]];
+  static PROBLEMS = [["housing", "rent"], ["accident", "injury"], ["work", "pension"], ["work", "work"], ["arrest", "police"], ["family", "marriage"], ["family", "children"], ["consumer", "goods"], ["other", "nuisance"]];
 
   /**
    * Choose what to add to an answer.
@@ -134,6 +134,64 @@ export class NextStep {
     } else if (help) {
       answer.append(line(pidgin ? "To see who fit help you free: " : "To see who can help you for free: ", link(help, place === "Lagos" ? "free legal help in Lagos" : "choose your state on Legal Aid Finder"), "."));
     }
+  }
+
+  /**
+   * A child in the question.
+   */
+  static CHILD = /\b(?:child(?:ren)?|girls?|boys?|son|daughter|baby|minor|pupil|underage|(?:[1-9]|1[0-7])(?:[- ]?years?)?(?:[- ]old)?(?=\W|$)(?!\s*(?:million|thousand|naira|k\b|days?|weeks?|months?|am\b|pm\b)))\b/i;
+
+  /**
+   * What to say when the AI sends back nothing. Its own safety filter can stop a question about a
+   * child who is abused, and that is when silence does the most harm.
+   *
+   * :param asked: The visitor's newest message.
+   * :param place: The visitor's place.
+   * :return: The paragraphs' words, each a list of texts and [address, words] links.
+   */
+  static words(asked, place) {
+    const pidgin = Gap.PIDGIN.test(asked);
+    const lagos = place === "Lagos";
+    const abuse = NextStep.ABUSE.test(asked) || NextStep.DANGER.test(asked);
+    if (!abuse) {
+      return [[pidgin ? "The AI no fit answer this one. Try ask am another way, or use \"Search the text\"." : "The AI could not answer this question. Try asking it another way, or use \"Search the text\"."],
+        [pidgin ? "To see who fit help you free: " : "To see who can help you for free: ", [`${NextStep.FINDER}${lagos ? "#lagos" : ""}`, lagos ? "free legal help in Lagos" : "choose your state on Legal Aid Finder"], "."]];
+    }
+    const child = NextStep.CHILD.test(asked);
+    const law = child
+      ? lagos ? [["#lagoschild-27", "Lagos Child's Rights Law Section 27"], ["#lagoschild-10", "Section 10"]] : [["#child-31", "Child's Rights Act Section 31"], ["#child-11", "Section 11"]]
+      : lagos ? [["#lagos-1", "Lagos Domestic Violence Law Section 1"], ["#lagos-2", "Section 2"]] : [["#vapp-1", "VAPP Act Section 1"], ["#vapp-28", "Section 28"]];
+    const paragraphs = [
+      [pidgin ? "If person dey in danger now, call " : "If anyone is in danger now, call ", ["tel:112", "112"], `${pidgin ? ". E free." : ". It is free."}${NextStep.unanswered(place, pidgin)}`],
+      lagos
+        ? [pidgin ? "Then call " : "Then call ", "Lagos State's Domestic and Sexual Violence Agency on ", ["tel:08000333333", "0800 033 3333"], pidgin ? ". E free, day and night. You fit report for another person." : ". It is free, day and night. You can report for someone else."]
+        : [pidgin ? "Then call " : "Then call ", "NAPTIP, the government agency that takes reports of abuse, on ", ["tel:627", "627"], pidgin ? ". E free, day and night. You fit report for another person." : ". It is free, day and night. You can report for someone else."],
+    ];
+    if (/\b(?:videos?|photos?|pictures?|recording)\b/i.test(asked)) {
+      paragraphs.push([pidgin ? "Keep the video or picture safe, and show only police or the agency. No send am to anybody else, even as proof: e fit hurt the person again." : "Keep the video or picture safe, and show it only to the police or the agency. Do not send it to anyone else, even as proof: that can hurt the person again."]);
+    }
+    paragraphs.push([pidgin ? "The law: " : "To read the law: ", law[0], pidgin ? " and " : " and ", law[1], "."]);
+    paragraphs.push([pidgin ? "The AI no answer this question, so this page give you this one." : "The AI did not answer this question, so this page gave you these steps instead."]);
+    return paragraphs;
+  }
+
+  /**
+   * Show words() as an answer.
+   *
+   * :param asked: The visitor's newest message.
+   * :param place: The visitor's place.
+   * :return: The answer's element.
+   */
+  static silent(asked, place) {
+    const answer = Object.assign(document.createElement("div"), { className: "ns-msg bot" });
+    for (const parts of NextStep.words(asked, place)) {
+      const p = Object.assign(document.createElement("p"), { className: "next-step" });
+      p.append(...parts.map((part) => (Array.isArray(part)
+        ? Object.assign(document.createElement("a"), { href: part[0], textContent: part[1], className: part[0].startsWith("tel:") ? "phone-link" : part[0].startsWith("#") ? "cite-link" : "" })
+        : part)));
+      answer.append(p);
+    }
+    return answer;
   }
 
   /**
