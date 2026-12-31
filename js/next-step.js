@@ -27,6 +27,9 @@ export class NextStep {
   static ABUSE = /\b(?:rap(?:e|ed|ing)|defil\w*|molest\w*|incest|nudes?|sexual\w*|dey touch(?:ing)? me|sleep with (?:me|him|her)|marry (?:\w+ ){0,3}(?:[1-9]|1[0-7])[- ]years?[- ]old|(?:touch(?:es|ed|ing)?|abus(?:es|ed|ing)) (?:me|my (?:son|daughter|child))|(?:assault\w*|maltreat\w*|abus\w*|beat\w*|flog\w*|starv\w*) (?:\w+ ){0,3}(?:child|girl|boy|son|daughter|baby|house ?(?:help|girl|boy)|maid)|(?:husband|wife|spouse|boyfriend|girlfriend|partner|my ex|uncle|auntie|stepfather|step-?mother) (?:\w+ ){0,3}(?:beat\w*|hit\w*|slap\w*|abus\w*|stalk\w*|threat\w*|rap\w*|forc\w*))\b/i;
   static OTHERS = /\b(?:police\w*|officers?|thugs?|accused of|jungle justice)\b/i;
 
+  /** An instruction to the assistant from one of the library's notes, repeated to the visitor. */
+  static PROMPTED = /^\s*(?:Pass this on|Say (?:this )?in plain words|Always say this too)[^:]*:\s*/i;
+
   /**
    * The assistant asking the visitor to confirm a place they have already named.
    */
@@ -203,7 +206,7 @@ export class NextStep {
    * :return: The text without them.
    */
   static tidy(text, place, asks) {
-    const plain = text.replace(/: > (?=["“])/g, ": ");
+    const plain = text.replace(/: > (?=["“])/g, ": ").replace(NextStep.PROMPTED, "");
     const named = place ? plain.replace(NextStep.CONFIRM, "") : plain;
     return asks ? named : named.replace(NextStep.HANGING, "");
   }

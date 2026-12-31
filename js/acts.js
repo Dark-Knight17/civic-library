@@ -278,14 +278,15 @@ export class Act {
     pension: [
       { sections: [7, 7], text: "Someone who loses a job can take out up to 25 per cent after four months without another one: see subsection (2). The rest stays until retirement or the age of 50, whichever is later." },
     ],
+    compensation: [4, 6, 7].map((n) => ({ sections: [n, n], text: "The company does not pay this money itself. It comes from a national fund that employers pay into, run by the Nigeria Social Insurance Trust Fund (NSITF): see sections 2 and 33. You tell your employer, then apply to the NSITF." })),
     marriage: [
       { sections: [15, 15], text: "There is one ground for divorce: that the marriage has broken down and cannot be repaired. The court needs one of the facts in subsection (2) to accept that. A divorce is not final at once: see sections 56 and 58.",
         agents: "Say in plain words: " },
-      { sections: [30, 30], text: "The two years do not stop a divorce over a refusal to consummate the marriage, adultery, or rape, sodomy or bestiality: see subsection (2).",
-        agents: "Pass this on when the marriage is under two years old: " },
+      { sections: [30, 30], text: "The two years do not stop a divorce over a refusal to consummate the marriage, adultery, or rape, sodomy or bestiality: see subsection (2)." },
       { sections: [71, 71], text: "Each state's child law can also deal with custody, whatever kind of marriage the parents had. Lagos's own is in this library." },
     ],
     environment: [
+      { sections: [132, 132], text: "Subsection (7) sets five days for the notice, but its words do not make clear whether the case must wait five days or must start within five days. Ask a lawyer or a legal aid office before you go to court." },
       { sections: [124, 124], text: "Section 177 says nearly the same thing, in the part on the Lagos State Environmental Protection Agency (LASEPA)." },
       { sections: [177, 177], text: "This Section names no fine of its own. Section 195 has the fines for that part of the Law, and Section 521 the general ones.",
         agents: "Never say how much a person would be fined for noise. Say: " },

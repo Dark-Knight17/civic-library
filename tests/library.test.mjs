@@ -678,4 +678,6 @@ test("injury at work and pension questions reach the laws that cover every emplo
   assert.ok(!library.searchActs("my boss sacked me without notice").laws.some((l) => /Pension|Compensation/.test(l.law)));
   assert.match(library.getActSection("Pension Reform Act", "11", "3").text, /7 working days/);
   assert.match(library.getActSection("Employee's Compensation Act", "4", "1").text, /within 14 days/);
+  assert.match(library.getActSection("Employee's Compensation Act", "7", "2").note, /^The company does not pay this money itself/);
+  assert.match(library.getActSection("Lagos Environment Law", "132", "7").note, /five days/);
 });

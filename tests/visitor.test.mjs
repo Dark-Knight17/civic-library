@@ -77,6 +77,7 @@ test("an answer does not ask again for a place already named, or end on half an 
   assert.equal(NextStep.tidy("Which state are you in? I can then check your state's law.", "", true), "Which state are you in? I can then check your state's law.");
   assert.equal(NextStep.tidy("Section 37(1): > \"an existing tenant\"", "Lagos", false), "Section 37(1): \"an existing tenant\"");
   assert.equal(NextStep.tidy("(You must pay.)", "Lagos", false), "(You must pay.)");
+  assert.equal(NextStep.tidy("Say in plain words: There is one ground for divorce.", "Lagos", false), "There is one ground for divorce.");
 });
 
 test("a quote found in another section gets that section's number", () => {
