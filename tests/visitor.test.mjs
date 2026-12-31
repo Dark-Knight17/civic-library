@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Library } from "../js/library.js";
+import { NextStep } from "../js/next-step.js";
 import { Visitor } from "../js/visitor.js";
+import { AnswerNotice } from "../site.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 const library = new Library(read("constitution"), read("changes"), read("acts"));
@@ -53,4 +55,33 @@ test("an answer that forgot to ask for the state gets the question once", () => 
   assert.equal(add("my husband left us", "Section 14", "Which state are you in?"), "");
   assert.equal(add("my husband left us in Kano", "Section 14", "", "other"), "");
   assert.equal(add("What does Section 35 say?", "It protects liberty."), "");
+});
+
+test("an answer gives the next step when the assistant left it out, as seen in 100 real questions", () => {
+  const next = (asked, answer = "") => NextStep.of(asked, answer, Visitor.placeIn([asked]));
+  assert.deepEqual(next("My sister is stranded in Libya, the person that took her there promised her work").call, ["naptip"]);
+  assert.deepEqual(next("A man in Lagos keeps assaulting a small girl of 12 and we have video").call, ["dsva"]);
+  assert.deepEqual(next("My uncle dey touch me, I be 14").call, ["naptip"]);
+  assert.deepEqual(next("My wife beats me in Lagos", "Call DSVA on 0800 033 3333.").call, []);
+  assert.deepEqual(next("Police beat me in Lagos").call, []);
+  assert.equal(next("They want to beat a boy accused of stealing in our street").danger, true);
+  assert.equal(next("My landlord locked me out in Lagos").help, "https://legal-aid-finder.pages.dev/#lagos/housing");
+  assert.equal(next("My landlord locked me out in Lagos", "Call the Mediation Bureau: 0816 162 3237").help, "");
+  assert.equal(next("My landlord locked me out in Kano").help, "");
+  assert.equal(next("Can police arrest a youth corper?").help, "");
+});
+
+test("an answer does not ask again for a place already named, or end on half an offer", () => {
+  assert.equal(NextStep.tidy("Do this.\n(I know you mentioned Lagos, but please confirm so I can check for free help providers).", "Lagos", false), "Do this.");
+  assert.equal(NextStep.tidy("I can then check your state's law and who can help you for free.", "other", false), "");
+  assert.equal(NextStep.tidy("Which state are you in? I can then check your state's law.", "", true), "Which state are you in? I can then check your state's law.");
+  assert.equal(NextStep.tidy("Section 37(1): > \"an existing tenant\"", "Lagos", false), "Section 37(1): \"an existing tenant\"");
+  assert.equal(NextStep.tidy("(You must pay.)", "Lagos", false), "(You must pay.)");
+});
+
+test("a quote found in another section gets that section's number", () => {
+  const quote = "\"it shall be unlawful for a landlord to eject a tenant from any premises pending the determination of the action.\"";
+  assert.equal(AnswerNotice.rightSections(`Lagos Tenancy Law Section 4(1): ${quote}`, library), `Lagos Tenancy Law Section 37(4): ${quote}`);
+  const right = "Section 35(4): \"brought before a court of law within a reasonable time\"";
+  assert.equal(AnswerNotice.rightSections(right, library), right);
 });

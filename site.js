@@ -9,6 +9,7 @@ import { PhoneLinks } from "./js/phone-links.js";
 import { ChatManners } from "./js/chat-manners.js";
 import { AgentSteps } from "./js/agent-steps.js";
 import { ModelChoice } from "./js/model-choice.js";
+import { NextStep } from "./js/next-step.js";
 import { Visitor } from "./js/visitor.js";
 
 /**
@@ -416,11 +417,12 @@ export class AnswerNotice {
   static LOOSE = /\bgenerally (?:illegal|unlawful|against the law|not allowed|considered)\b/i;
 
   /**
-   * A sentence that says bail is free. No section says so, whatever the agents are told.
+   * A sentence that says bail is free. That is what the Police say, and no section here does, so
+   * the page gives each its own source: icirnigeria.org/police-warn-officers-public-against-paying-for-bail (2026).
    */
-  static FREE_BAIL = /[^.?!:\n"“”]*\b(?:bail (?:is|na|be|must be|should be) (?:\w+ )?free|free bail)\b[^.?!\n"“”]*[.!]?/gi;
-  static BAIL = "The police can release a person on a written promise to come back. The law names no fee to pay to an officer for it.";
-  static BAIL_PIDGIN = "Police fit release person if e sign paper say e go come back. The law no mention any money wey person go pay officer for am.";
+  static FREE_BAIL = /[^.?!:\n"“”]*\b(?:bail (?:is|na|be|must be|should be|suppose (?:be|dey)|dey|supposed to be) (?:\w+ )?free|free bail)\b[^.?!\n"“”]*[.!]?/gi;
+  static BAIL = "The Nigeria Police itself says that bail is free and that no officer should ask for money for it. The Police Act names no fee to pay to an officer. It speaks of a written promise to come back, which can have an amount in it.";
+  static BAIL_PIDGIN = "Nigeria Police themselves talk say bail na free, and say no officer suppose ask for money for am. The Police Act no mention any money wey person go pay officer. E talk about paper wey person go sign say e go come back, and amount fit dey inside.";
 
   /**
    * Put what the law says about bail in place of a claim that it is free, once.
@@ -501,6 +503,11 @@ export class AnswerNotice {
         const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
           walker.currentNode.data = AnswerNotice.plainBail(walker.currentNode.data, state, Gap.PIDGIN.test(asked));
+          walker.currentNode.data = NextStep.tidy(walker.currentNode.data, Visitor.place(), Visitor.ASKED.test(answer.textContent));
+          walker.currentNode.data = library ? AnswerNotice.rightSections(walker.currentNode.data, library) : walker.currentNode.data;
+        }
+        if (last.status !== "error") {
+          NextStep.add(answer, asked, Visitor.place());
         }
         const question = last.status !== "error" && Visitor.question(asked, answer.textContent, earlier, Visitor.place());
         if (question) {
@@ -675,6 +682,31 @@ export class AnswerNotice {
   }
 
   /**
+   * Correct a citation whose exact quote stands in another section of the same law.
+   *
+   * :param text: A piece of the answer.
+   * :param library: The loaded Library.
+   * :return: The text, with the section that holds the quote where only one does.
+   */
+  static rightSections(text, library) {
+    const plain = (x) => x.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    return text.replace(/Section (\d+[A-Z]*)((?:\([^)\s]+\))*)(:\s*["“])([^"“”]+)(?=["”])/g, (whole, number, parts, colon, quote, at) => {
+      const words = plain(quote.split(/\.{3}|…|\[[^\]]*\]/).sort((a, b) => b.length - a.length)[0]);
+      const act = library.acts.find((a) => text.slice(0, at).trimEnd().endsWith(a.short));
+      if (words.split(" ").length < 8 || (!act && /\b(?:Act|Law|FCCPA)\s*$/.test(text.slice(0, at)))) {
+        return whole;
+      }
+      const { sections } = act || library;
+      const holds = (p) => ` ${plain(p.text)} `.includes(` ${words} `);
+      const found = sections.filter((s) => (s.subsections || []).some(holds));
+      if (found.length !== 1 || String(found[0].number) === number) {
+        return whole;
+      }
+      return `Section ${found[0].number}${found[0].subsections.find(holds).label || ""}${colon}${quote}`;
+    });
+  }
+
+  /**
    * A text without its wrong quotes.
    *
    * :param text: The text.
@@ -777,7 +809,10 @@ export class MatchingSections {
     // Renting is a matter for the state's law, so the Constitution only adds noise there.
     const books = library.booksFor(question);
     const renting = books.filter((book) => book.topic === "rent");
-    const lists = (renting.length ? renting : books).map((book) => book.search(question, MatchingSections.COUNT)).map((found) => found.results || []);
+    // For a visitor's own trouble only the rights in Chapter IV can help: word matches elsewhere, on judges or public money, mislead.
+    const own = /\b(?:i|i'm|me|my|we|us|our|he|him|his|she|her|dem|them|they)\b/i.test(question);
+    const useful = (book, found) => (own && book === library ? found.filter((r) => r.chapter?.number === "IV" || library.section?.(r.section)?.chapter?.number === "IV") : found);
+    const lists = (renting.length ? renting : books).map((book) => useful(book, book.search(question, MatchingSections.COUNT * 2).results || []));
     const results = Array.from({ length: MatchingSections.COUNT }, (_, i) => lists.map((l) => l[i])).flat().filter(Boolean).slice(0, MatchingSections.COUNT);
     if (!results.length) {
       return [];

@@ -9,7 +9,7 @@ export class Visitor {
   /**
    * Large towns that name their state, beside the places in Act.PLACES.
    */
-  static TOWNS = /\b(?:aba|umuahia|owerri|onitsha|awka|nnewi|warri|asaba|sapele|benin city|benin|auchi|uyo|eket|ikot ekpene|calabar|ogoja|yenagoa|makurdi|gboko|otukpo|maiduguri|yola|mubi|jalingo|damaturu|dutse|birnin kebbi|gusau|zaria|kafanchan|minna|suleja|bida|lafia|keffi|karu|mararaba|lokoja|okene|ilorin|offa|osogbo|oshogbo|ile[- ]?ife|ilesa|ogbomosho|ogbomoso|iseyin|akure|ado[- ]?ekiti|abeokuta|ijebu[- ]?ode|sagamu|shagamu|ota|abakaliki|nsukka|bukuru|bonny)\b/i;
+  static TOWNS = /\b(?:aba|umuahia|owerri|onitsha|awka|nnewi|warri|asaba|sapele|benin city|benin|auchi|uyo|eket|ikot ekpene|calabar|ogoja|yenagoa|makurdi|gboko|otukpo|maiduguri|yola|mubi|jalingo|damaturu|dutse|birnin kebbi|gusau|zaria|kafanchan|minna|suleja|bida|lafia|keffi|karu|mararaba|lokoja|okene|ilorin|offa|osogbo|oshogbo|ile[- ]?ife|ilesa|ogbomosho|ogbomoso|iseyin|akure|ado[- ]?ekiti|abeokuta|ijebu[- ]?ode|sagamu|shagamu|ota|lafenwa|abakaliki|nsukka|bukuru|bonny)\b/i;
 
   /**
    * The assistant's question about the state.

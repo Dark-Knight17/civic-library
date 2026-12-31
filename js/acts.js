@@ -103,7 +103,7 @@ export class Act {
    * Places that show which state a question is from, for the laws that apply in one state only.
    */
   static PLACES = {
-    Lagos: /\b(?:lagos|ikeja|lekki|surulere|ikorodu|badagry|epe|yaba|ajah|mushin|alimosho|agege|oshodi|isolo|festac|ojota|ikoyi|victoria island|eti-?osa|kosofe|somolu|shomolu)\b/i,
+    Lagos: /\b(?:lagos|ikeja|lekki|surulere|ikorodu|badagry|epe|yaba|ajah|mushin|alimosho|agege|oshodi|isolo|festac|ojota|ikoyi|victoria island|eti-?osa|kosofe|somolu|shomolu|ojodu|ikotun|egbeda|gbagada|magodo|ogba|ilupeju|obalende|sangotedo|lastma|lascopa)\b/i,
     Abuja: /\b(?:abuja|fct|federal capital territory|gwagwalada|kubwa|nyanya|wuse|garki|bwari|kuje|abaji|kwali)\b/i,
     other: /\b(?:abia|adamawa|akwa ibom|anambra|bauchi|bayelsa|benue|borno|cross river|delta|ebonyi|edo|ekiti|enugu|gombe|imo|jigawa|kaduna|kano|katsina|kebbi|kogi|kwara|nasarawa|niger state|ogun|ondo|osun|oyo|ibadan|plateau|jos|rivers|port harcourt|sokoto|taraba|yobe|zamfara)\b/i,
   };
@@ -218,13 +218,17 @@ export class Act {
     police: [
       { sections: [7, 7], ...TENURE },
       { sections: [18, 18], ...TENURE },
+      { sections: [32, 32], text: "This is about debts and broken agreements. Taking money by a trick, or stealing it, is different: other laws, which this library does not hold, make those crimes, and the police can look into them.",
+        agents: "If someone took the visitor's money and ran or lied, do not tell them it is only a debt or not a crime. Say in plain words: " },
       { sections: [62, 62], text: "When the station cannot take a person to court within 24 hours, it should release them on bail, unless the offence is punished with death. A recognisance is a written promise to come back. This section names no fee to pay to an officer for bail.",
-        agents: "Do not write that bail is free by law, or that the police cannot ask for money: no section here says so. Say this instead, in plain words: " },
+        agents: "Do not write that a section makes bail free. The Nigeria Police itself says that bail is free and that no officer should ask for money for it: say it as the Police's own words, then this: " },
     ],
     child: [
       { sections: [11, 11], text: "This section does not name beating by a parent or teacher as punishment. Other laws, which this library does not hold, may have their own rules on that. So it cannot be said that such punishment is never allowed.",
         agents: "Only for a question about ordinary punishment. If anyone is injured (a wound, burn, blister, bleeding, bad pain), leave this note out completely: " },
     ],
+    lagos: [1, 2, 18].map((n) => ({ sections: [n, n], text: "This Law is written for people who are or were married, living together, dating, related, or sharing a home, including house helps. Section 18 gives the full meaning of a domestic relationship.",
+      agents: "If the person doing harm is none of these, such as a boss, a stranger or a neighbour, do not use this Law. Say that beating or threatening someone can be reported to the police, and give no section for it. Otherwise leave this note out: " })),
     tenancy: [
       { sections: [25, 25], text: "This copy ends paragraph (c) with \"or\" and has nothing after it. Another copy of the Law has a paragraph (d): that the premises need substantial repair." },
       { sections: [44, 44], text: "This makes it an offence to force a tenant out, or to threaten one to make them leave. A landlord who wants a home back has to ask a court for it: see sections 16, 24 and 25." },
