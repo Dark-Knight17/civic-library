@@ -810,7 +810,7 @@ export class Library {
       source_copy: this.source.copy_url,
       does_not_hold: [
         "Other Acts of the National Assembly, such as the Electoral Act or the Evidence Act",
-        "State laws and bye-laws, such as a state's own criminal procedure law, apart from the Lagos laws on domestic violence, children's rights and tenancy",
+        "State laws and bye-laws, such as a state's own criminal procedure law, apart from the Lagos laws on domestic violence, children's rights and tenancy, and part of its environment law",
         "Court judgments and how courts have read a section",
         "Bills still before the National Assembly",
       ],

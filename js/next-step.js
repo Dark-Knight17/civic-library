@@ -76,7 +76,7 @@ export class NextStep {
   /**
    * The problem on Legal Aid Finder that each subject here goes with, the first that fits.
    */
-  static PROBLEMS = [["housing", "rent"], ["work", "work"], ["arrest", "police"], ["family", "children"], ["consumer", "goods"]];
+  static PROBLEMS = [["housing", "rent"], ["work", "work"], ["arrest", "police"], ["family", "marriage"], ["family", "children"], ["consumer", "goods"], ["other", "nuisance"]];
 
   /**
    * Choose what to add to an answer.

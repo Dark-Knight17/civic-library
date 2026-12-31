@@ -33,6 +33,12 @@ export class Gap {
     held: "Lagos",
     note: "Renting a home is governed by each state's own tenancy law, and the library holds only the one for Lagos. For any other state, it cannot say whether a landlord or a tenant is right about rent, notice, a lockout or eviction.",
     pidgin: "Each state get im own tenancy law, and na only Lagos own dey this library. For any other state, e no fit talk whether na landlord or tenant dey right for rent, notice, lockout or eviction.",
+  }, {
+    about: /\b(?:nois(?:e|y)|loud(?:ly)? (?:music|speakers?)|loud ?speakers?|speakers? (?:all|at|every) \w+|uses? speakers?)\b/i,
+    law: "environment law, on noise",
+    held: "Lagos",
+    note: "Noise from a neighbour, a church, a mosque or a bar is mostly a matter for each state's own environment law, and the library holds only the one for Lagos. For any other state, it cannot say what the limit or the penalty is.",
+    pidgin: "Noise from neighbour, church, mosque or bar na matter for each state own environment law, and na only Lagos own dey this library. For any other state, e no fit talk wetin be the limit or the fine.",
   }];
 
   /**
@@ -91,8 +97,10 @@ export class Act {
     work: /\b(?:jobs?|employ\w*|workers?|workplace|at work|working (?:hours|days?)|my work|wages?|salar(?:y|ies)|unpaid|sack(?:ed|ing)?|fired|dismiss\w*|resign\w*|retrench\w*|redundan\w*|lay ?offs?|laid off|boss|oga|madam|(?:sick|maternity|annual|casual) leave|on leave|maternity|pregnan\w*|overtime|apprentic\w*|house ?(?:helps?|girls?|boys?|maids?)|maids?|nann(?:y|ies)|domestic (?:staff|servants?|workers?)|child labour|forced labour|trade unions?|labour|gratuity|notice pay|probation|recruit(?!\w* (?:\w+ ){0,3}(?:police|army))\w*|work(?:ing)? (?:abroad|overseas|outside nigeria)|labour officers?)\b/i,
     goods: /\b(?:consumers?|customers?|refunds?|refunded|return(?:ed|ing)? (?:it|the|my|goods|item)|fake|faulty|defective|damaged (?:goods|product|item)|expired|receipts?|warrant(?:y|ies)|guarantees?|overcharg\w*|sold me|(?:i|we) (?:bought|ordered|paid for)|shops?|shopkeepers?|sellers?|supermarkets?|vendors?|products?|goods|advert\w*|price tags?|displayed price|hidden charges?|bad service|deliver(?:y|ed))\b/i,
     police: /\b(?:police\w*|polis|(?<!labour )officers?|dpo|sars|constables?|arrest\w*|detain\w*|detention|custody(?!.*(?:divorce|child))|cell|handcuff\w*|bail|bailed|warrants?|checkpoints?|road ?blocks?|stop and search|search(?:ed|ing)? (?:me|my|us|our|him|his|her|the house)|bribes?|extort\w*|statement|missing person|protest\w*|rally|procession|fingerprints?|torture\w*|beat(?:en|ing)?)\b/i,
-    children: /^(?!.*citizen).*(?:\b(?:child(?:ren|hood)?|kids?|minors?|juveniles?|under-?age|teen\w*|toddlers?|my (?:son|daughter|baby)|schools?|pupils?|custody (?:after|of)|divorc\w*|hawk(?:ing|ers?)|betroth\w*|immuni[sz]\w*|guardians?|borstal|adopt(?:s|ed|ing|ion|ive)?|foster\w*|orphan\w*|cr[eè]che|day ?care|paternity|dna test)\b|\b(?:[1-9]|1[0-7])[- ]?years?[- ]olds?\b)/i,
+    children: /^(?!.*citizen).*(?:\b(?:child(?:ren|hood)?|kids?|minors?|juveniles?|under-?age|teen\w*|toddlers?|my (?:son|daughter|baby)|schools?|pupils?|custody (?:after|of)|gets? custody|hawk(?:ing|ers?)|betroth\w*|immuni[sz]\w*|guardians?|borstal|adopt(?:s|ed|ing|ion|ive)?|foster\w*|orphan\w*|cr[eè]che|day ?care|paternity|dna test)\b|\b(?:[1-9]|1[0-7])[- ]?years?[- ]olds?\b)/i,
     violence: /^(?!.*landlord).*\b(?:threw me out|throws? me out|locked me out|(?:maid|house ?help|house ?girl|house ?boy) (?:\w+ ){0,3}(?:beaten|beat|slapped|abused|burnt|starved)|(?:beats?|beating|slaps?|burnt|starves?) (?:\w+ ){0,3}(?:maid|house ?help|house ?girl|house ?boy)|domestic (?:violence|abuse)|violen(?:ce|t)|vapp|rap(?:e|ed|ist|ing)|defil\w*|assault\w*|molest\w*|(?:sexual|sexually) \w+|sex for (?:grades|marks)|harass\w*|stalk\w*|threat\w*|intimidat\w*|blackmail\w*|acid|batter(?:ed|y|ing|s)?|(?:husband|wife|spouse|boyfriend|girlfriend|partner|in-?laws?) (?:\w+ ){0,3}(?:beats?|beating|slaps?|slapped|hits?|kicks?|abus\w+|threw|throws?|lock\w*|abandon\w*|refuses?)|(?:beaten|beats?|slapped|hit|abused|thrown out|chased out) (?:\w+ ){0,3}(?:husband|wife|spouse|boyfriend|girlfriend|partner)|protection orders?|restraining orders?|circumcis\w*|genital|fgm|widow\w*|harmful tradition\w*|abandon\w* (?:\w+ ){0,3}(?:family|wife|husband|children)|incest|indecent|drugged|spiked|my ex|(?:keeps?|kept) (?:following|calling))\b/i,
+    marriage: /\b(?:divorc\w*|annul\w*|adulter\w*|cheat(?:s|ed|ing)? on (?:me|him|her)|matrimonial|bigam\w*|alimony|judicial separation|separated? from my|end (?:my|our|the) marriage|(?:leave|left) my (?:husband|wife|marriage)|(?:husband|wife) (?:\w+ ){0,3}(?:left me|cheat\w*|abandon\w*|disappeared)|(?:maintenance|upkeep|support) (?:from|for) (?:my|me|the|a|his|her)|(?:share|split) (?:our|the) (?:property|house)|(?:get|have|lose|child|full) custody|custody (?:of|after)|(?:court|registry|church|white) (?:wedding|marriage)|marriage (?:certificate|is (?:not )?valid)|second wife|already married|married (?:twice|another|someone else)|marry (?:again|another|my cousin))\b/i,
+    nuisance: /\b(?:nois\w+|loud\w*|speakers? (?:all|at|every|in the) \w+|uses? speakers?|megaphones?|public address|generators?|nuisance|smok(?:e|y|ing)|fumes|smell(?:s|ing|y)?|stink\w*|stench|blocked (?:drains?|gutters?)|drainages?|gutters?|sewage|soak ?away|rubbish|waste (?:bin|disposal|dump\w*)|dump(?:s|ed|ing)? (?:\w+ ){0,3}(?:refuse|waste|dirt|rubbish)|refuse (?:dump|heap|bin|disposal)|heap of refuse|litter\w*|lawma|lasepa|lagesc|environmental (?:health|sanitation|law)|sanitation|pollut\w*|(?:goats?|cattle|cows?|dogs?) (?:\w+ ){0,4}(?:compound|road|street|roam\w*)|block(?:s|ed|ing)? (?:the|our) (?:road|street)|burn(?:s|ing)? (?:refuse|waste|tyres?|rubbish))\b/i,
     rent: /\b(?:landlords?|landlady|landladies|tenan(?:ts?|cy|cies)|rent(?:s|ed|ing|al)?|evict\w*|quit notice|notice to quit|house agents?|caretakers?|agency fees?|agreement fees?|caution fees?|service charges?|sub-?let\w*)\b/i,
     records: /\b(?:freedom of information|foia?|official secrets?|classified|whistle ?blow\w*|transparency|public (?:records?|information|documents?|funds?)|access (?:to )?(?:information|records)|(?:request|ask|apply|application|want)\w* (?:\w+ ){0,3}(?:information|records?|documents?)|(?:information|records?|documents?) (?:from|held by) (?:\w+ ){0,3}(?:government|ministry|agency|council|office|institution)|(?:government|ministry|council|agency|state|public|project) (?:records?|documents?|contracts?|spending|information|expenditure)|how (?:much )?(?:\w+ ){1,5}(?:spent|spends?)|refuse\w* (?:\w+ ){0,3}(?:information|records?|documents?))\b/i,
     data: /\b(?:personal (?:data|information|details)|data (?:protection|privacy|breach\w*|subjects?|controllers?)|my (?:personal )?(?:data|bvn|nin|photos?|pictures?|phone number|number|contacts|details|information|medical records?)|bvn|privacy|leak(?:ed|ing|s)?|hacked|loan apps?|spam|unsubscribe|(?:promotional|marketing|unwanted) (?:messages?|texts?|sms|calls?|emails?)|track(?:ing|s|ed)? (?:me|my)|cookies|ndpc|facial recognition)\b/i,
@@ -123,7 +131,7 @@ export class Act {
       complain: ["enforce", "seek"], report: ["enforce", "seek", "complaint"], receipt: ["receipt", "sales", "record"], merge: ["merger"], cartel: ["conspire", "undertakings"], monopoly: ["monopoly", "dominant"],
     },
     work: {
-      worker: [], work: [], person: [], people: [], job: ["employment"], employ: ["employment"], company: ["employer"], boss: [], oga: [], madam: ["employer", "domestic"],
+      worker: [], work: [], person: [], people: [], job: ["employment"], refuse: ["payable", "due"], employ: ["employment"], company: ["employer"], boss: [], oga: [], madam: ["employer", "domestic"],
       sack: ["terminate", "notice", "week"], fired: ["terminate", "notice", "week"], fire: ["terminate", "notice", "week"], dismiss: ["terminate", "notice", "week", "dismissal"], resign: ["terminate", "notice"], quit: ["terminate", "notice"], terminate: ["terminate", "notice"], notice: ["notice", "week"], retrench: ["redundancy"], redundant: ["redundancy"], laid: ["redundancy"], layoff: ["redundancy"],
       salary: ["wages", "payable", "due"], pay: ["wages"], paid: ["payable", "due", "interval"], unpaid: ["wages", "payable"], money: ["wages"], owe: ["payable", "due"], late: ["payable", "due"], delay: ["payable", "due"], month: [], three: [], two: [], fine: ["fines", "deduction"], cut: ["deduction"], deduct: ["deduction", "deductions"], damage: ["loss", "injury"],
       leave: ["holiday", "holidays"], holiday: ["holiday", "holidays"], vacation: ["holiday", "holidays"], annual: ["holiday", "holidays"], sick: ["sick", "illness"], ill: ["sick", "illness"], hospital: ["illness", "medical"],
@@ -174,6 +182,28 @@ export class Act {
       home: ["residence", "entering"], house: ["residence", "entering"], throw: ["residence", "preventing"], thrown: ["residence", "preventing"], threw: ["residence", "preventing"], lock: ["residence", "preventing"], rent: ["rent"], money: ["economic", "monetary"], child: ["child", "custody"], children: ["child", "custody"], custody: ["custody", "child"],
       follow: ["stalking", "following"], stalk: ["stalking", "following"], keep: ["repeatedly"], calling: ["telephone", "calls"], call: ["telephone", "calls"], insult: ["insults", "emotional"], threat: ["threat", "intimidation"], threaten: ["threat", "intimidation"], acid: ["acid"], maid: ["maids", "servants"], gun: ["arm", "weapon"], knife: ["weapon", "dangerous"], weapon: ["weapon", "dangerous"],
       court: ["jurisdiction"], long: ["hours", "days"], punishment: ["offence", "imprisonment"], jail: ["offence", "imprisonment"], disobey: ["contravenes", "offence"], disobeys: ["contravenes", "offence"], broke: ["contravenes", "offence"], broken: ["contravenes", "offence"], break: ["contravenes", "offence"], breaks: ["contravenes", "offence"], address: ["address"], secret: ["address", "identity"],
+    },
+    marriage: {
+      person: [], people: [], law: [], my: [], act: [], marriage: [], married: ["marriage"], husband: [], wife: [], want: [], get: [], year: ["years"], church: [], registry: [], court: ["court"], lawyer: ["legal"],
+      divorce: ["dissolution", "irretrievably"], divorc: ["dissolution", "irretrievably"], end: ["dissolution", "irretrievably"], leave: ["dissolution", "deserted"], ground: ["irretrievably", "grounds"], reason: ["irretrievably", "grounds"],
+      cheat: ["adultery"], adultery: ["adultery"], affair: ["adultery"], unfaithful: ["adultery"], pregnant: ["pregnant"],
+      beat: ["behaved", "grievous"], beats: ["behaved", "grievous"], abuse: ["behaved", "grievous"], drink: ["drunkard"], drunk: ["drunkard"], prison: ["prison", "convicted"],
+      abandon: ["deserted", "desertion"], left: ["deserted", "desertion"], disappear: ["absent", "presumption"], disappeared: ["absent", "presumption"], missing: ["absent", "presumption"], apart: ["apart", "lived"], separate: ["separation", "apart"], separation: ["separation", "judicial"],
+      soon: ["within", "years"], long: ["years", "months"], new: ["within"], month: ["months"], again: ["marry", "absolute"], remarry: ["marry", "absolute"], final: ["absolute"],
+      custody: ["custody", "interests"], child: ["children", "custody"], children: ["children", "custody"], kid: ["children", "custody"], son: ["children", "custody"], daughter: ["children", "custody"],
+      maintenance: ["maintenance"], upkeep: ["maintenance"], support: ["maintenance"], alimony: ["maintenance"], money: ["maintenance"], pay: ["maintenance"], feed: ["maintenance"], refuse: ["enforced", "refused"], salary: ["earnings", "maintenance"],
+      property: ["settlement", "property"], house: ["settlement", "property"], land: ["settlement", "property"], share: ["settlement", "property"], split: ["settlement", "property"],
+      annul: ["nullity", "void", "voidable"], annulment: ["nullity", "void", "voidable"], invalid: ["void", "nullity"], valid: ["void", "nullity"], bigamy: ["lawfully", "void"], second: ["lawfully", "void"], another: ["lawfully", "void"], twice: ["lawfully", "void"], cousin: ["prohibited", "consanguinity"], relative: ["prohibited", "consanguinity"], force: ["duress"], forced: ["duress"], forc: ["duress"], trick: ["fraud"], lie: ["fraud"],
+      settle: ["reconciliation"], reconcile: ["reconciliation"], cost: ["costs"], fee: ["costs", "fees"], publish: ["publish"], newspaper: ["publish"],
+    },
+    nuisance: {
+      person: [], people: [], law: [], my: [], lago: [], state: [], neighbour: ["nuisance", "premises"], near: [], area: [], night: [], day: [],
+      noise: ["noise", "address", "nuisance"], noisy: ["noise", "address", "nuisance"], loud: ["noise", "address", "loud"], music: ["musical", "songs"], church: ["beliefs", "address", "residential"], mosque: ["beliefs", "address", "residential"], preach: ["beliefs", "address"], speaker: ["speakers", "address"], megaphone: ["speakers", "address"], party: ["parties", "social"], generator: ["noise", "smoke", "fumes"], gen: ["noise", "smoke", "fumes"], bar: ["songs", "address"], club: ["songs", "address"],
+      smoke: ["smoke", "fumes"], fume: ["fumes", "gases"], smell: ["smell", "effluvia"], stink: ["smell", "effluvia"], stench: ["smell", "effluvia"], animal: ["animal", "animals"], goat: ["goats", "animals"], dog: ["animal"], cow: ["cattle"], cattle: ["cattle"],
+      drain: ["drain", "drainage"], gutter: ["drain", "gutters"], block: ["drain", "obstruct"], sewage: ["sewage", "effluent"], soakaway: ["sewage", "tanks"], toilet: ["toilets", "sewage"], water: ["effluent", "liquid"],
+      dump: ["dump", "refuse", "waste"], refuse: ["refuse"], rubbish: ["refuse", "rubbish"], waste: ["waste", "refuse"], dirt: ["refuse", "rubbish"], dirty: ["cleanliness"], litter: ["litter"], burn: ["burn", "burnt"], tyre: ["tyres"], road: ["road", "highway"],
+      report: ["complaint", "aggrieved"], complain: ["complaint", "aggrieved"], sue: ["complaint", "aggrieved"], stop: ["abate", "abatement"], sleep: ["nuisance", "discomfort"], court: ["court", "aggrieved"],
+      fine: ["fine"], punishment: ["fine", "imprisonment"], penalty: ["fine", "penalty"], seal: ["premises", "sale"],
     },
     records: {
       government: [], public: [], institution: [], information: [], record: ["records"], document: ["records"], request: ["application", "applied"], want: ["interest", "demonstrate"], need: ["interest", "demonstrate"], ask: ["request", "application"], apply: ["application"], get: ["access"], see: ["access"], act: [], freedom: [], foi: [], foia: [], right: ["right"],
@@ -229,6 +259,18 @@ export class Act {
     ],
     lagos: [1, 2, 18].map((n) => ({ sections: [n, n], text: "This Law is written for people who are or were married, living together, dating, related, or sharing a home, including house helps. Section 18 gives the full meaning of a domestic relationship.",
       agents: "If the person doing harm is none of these, such as a boss, a stranger or a neighbour, do not use this Law. Say that beating or threatening someone can be reported to the police, and give no section for it. Otherwise leave this note out: " })),
+    marriage: [
+      { sections: [15, 15], text: "There is one ground for divorce: that the marriage has broken down and cannot be repaired. The court needs one of the facts in subsection (2) to accept that. A divorce is not final at once: see sections 56 and 58.",
+        agents: "Say in plain words: " },
+      { sections: [30, 30], text: "The two years do not stop a divorce over a refusal to consummate the marriage, adultery, or rape, sodomy or bestiality: see subsection (2).",
+        agents: "Pass this on when the marriage is under two years old: " },
+      { sections: [71, 71], text: "Each state's child law can also deal with custody, whatever kind of marriage the parents had. Lagos's own is in this library." },
+    ],
+    environment: [
+      { sections: [124, 124], text: "Section 177 says nearly the same thing, in the part on the Lagos State Environmental Protection Agency (LASEPA)." },
+      { sections: [177, 177], text: "This Section names no fine of its own. Section 195 has the fines for that part of the Law, and Section 521 the general ones.",
+        agents: "Never say how much a person would be fined for noise. Say: " },
+    ],
     tenancy: [
       { sections: [25, 25], text: "This copy ends paragraph (c) with \"or\" and has nothing after it. Another copy of the Law has a paragraph (d): that the premises need substantial repair." },
       { sections: [44, 44], text: "This makes it an offence to force a tenant out, or to threaten one to make them leave. A landlord who wants a home back has to ask a court for it: see sections 16, 24 and 25." },
@@ -261,6 +303,10 @@ export class Act {
    */
   covers(query) {
     if (["police", "torture"].includes(this.topic) && Act.HOME.test(query) && !Act.OFFICERS.test(query)) {
+      return false;
+    }
+    if (this.topic === "police" && Act.TOPICS.marriage.test(query) && !/\b(?:police\w*|arrest\w*|detain\w*|cell|bail)\b/i.test(query)) {
+      // Custody of children, not of a suspect.
       return false;
     }
     return Act.TOPICS[this.topic].test(query);
@@ -302,7 +348,7 @@ export class Act {
    * jobs, children, violence, public records and personal data. The Constitution comes first on the police, where its own rights are the main rule.
    */
   get leads() {
-    return ["goods", "work", "children", "violence", "home", "records", "data"].includes(this.topic);
+    return ["marriage", "nuisance", "goods", "work", "children", "violence", "home", "records", "data"].includes(this.topic);
   }
 
   /**

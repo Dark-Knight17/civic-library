@@ -837,7 +837,7 @@ export class CitationLinks {
   /**
    * A citation: "Section"/"Sections"/"s."/"S."/"Schedule" and a number, with an optional subsection.
    */
-  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|(?:Lagos (?:State )?)?Tenancy Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
+  static NAMES = "FCCPA|Police Act|Anti-Torture Act|(?:Lagos (?:State )?)?Child['’]?s Rights? Law|Child['’]?s Rights? Act|VAPP Act|Violence Against Persons (?:\\(Prohibition\\) )?Act|Lagos Domestic Violence Law|(?:Lagos State )?Protection Against Domestic Violence Law|(?:Lagos (?:State )?)?Tenancy Law|Matrimonial Causes Act|(?:Lagos (?:State )?)?Environment(?:al)? Law|Labour Act|FOI Act|Freedom of Information Act|Data Protection Act";
   static PATTERN = new RegExp(String.raw`\b(?:(${CitationLinks.NAMES})(?:, \d{4},?)?\s+)?(?:[Ss]ections?|[Ss]\.|Schedule)\s*(\d{1,3}[A-Z]?)((?:\(\d+[A-Z]?\))?(?:\s*\([a-z]{1,4}\))?)`, "g");
 
   /**

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { App } from "../js/app.js";
+import { Visitor } from "../js/visitor.js";
 import { Library } from "../js/library.js";
 import { Gap } from "../js/acts.js";
 import { CitationLinks, AnswerNotice, PartnerNumbers } from "../site.js";
@@ -400,7 +401,9 @@ test("a citation links to the law it names", () => {
   assert.deepEqual(link("Section 36 of the Nigeria Police Act, 2020 and Section 35(4) of the Constitution"), ["#police-36", "#s35-4"]);
   assert.deepEqual(link("The Police Act says so in Section 35(2). The Anti-Torture Act adds Section 7(1)."), ["#police-35-2", "#torture-7-1"]);
   for (const act of library.acts) {
-    assert.deepEqual(link(`${act.short} Section 2`), [`#${act.id}-2`]);
+    // Not every law starts at Section 1: the library holds only part of one.
+    const { number } = act.sections[1];
+    assert.deepEqual(link(`${act.short} Section ${number}`), [`#${act.id}-${number}`]);
   }
   assert.deepEqual(link("Child’s Rights Act Section 28(1) and Section 21 of the Child's Right Act"), ["#child-28-1", "#child-21"]);
   assert.deepEqual(link("Lagos Domestic Violence Law Section 2(1) and Section 15 of the Lagos State Protection Against Domestic Violence Law"), ["#lagos-2-1", "#lagos-15"]);
@@ -638,4 +641,30 @@ test("the Lagos Tenancy Law keeps its words, says where it applies, and finds th
     assert.ok(first(query).slice(0, 3).includes(section), `${query}: ${first(query)}`);
   }
   assert.ok(!library.searchActs("landlord locked me out in Kano").laws.some((l) => l.law.startsWith("Tenancy")));
+});
+
+test("marriage and divorce questions reach the Matrimonial Causes Act, which leaves out customary and Muslim marriages", () => {
+  const act = library.act("Matrimonial Causes Act");
+  assert.equal(act.sections.length, 115 + 3);
+  const sections = (query) => library.searchActs(query).laws.find((l) => l.law === "Matrimonial Causes Act")?.results.map((r) => r.section) || [];
+  assert.equal(sections("I want to divorce my husband")[0], "15");
+  assert.equal(sections("who gets custody of the children after divorce")[0], "71");
+  assert.equal(sections("who keeps the house after divorce")[0], "72");
+  assert.equal(sections("my husband married another woman after our court wedding")[0], "3");
+  assert.deepEqual(sections("my husband beats me"), []);
+  assert.match(library.getActSection("Matrimonial Causes Act", "114", "6").text, /Muslim rites or with any customary law/);
+  assert.match(library.getActSection("Matrimonial Causes Act", "15").who_it_covers, /does not apply to a Muslim or customary marriage/);
+  assert.match(library.getActSection("Matrimonial Causes Act", "15", "2").text, /at least three years immediately preceding/);
+});
+
+test("noise in Lagos is answered from its own law, and elsewhere the library says it does not hold one", () => {
+  const laws = (query, place) => Visitor.search(library, { query }, place, false).laws;
+  const lagos = laws("church uses speakers all night in Lagos", "Lagos");
+  assert.match(lagos[0].law, /^Environmental Management/);
+  assert.equal(lagos[0].results[0].section, "177");
+  assert.ok(!laws("church uses speakers all night in Kano", "other").some((l) => l.law.startsWith("Environmental")));
+  assert.equal(Gap.of("noise from a church in Kano").law, "environment law, on noise");
+  assert.equal(Gap.of("noise from a church in Lagos"), null);
+  assert.match(library.getActSection("Lagos Environment Law", "132", "1").text, /complaint made by any person/);
+  assert.equal(library.searchActs("my boss refused to pay me").laws.some((l) => l.law.startsWith("Environmental")), false);
 });
