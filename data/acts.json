@@ -33172,6 +33172,1816 @@
    ]
   },
   {
+   "id": "compensation",
+   "short": "Employee's Compensation Act",
+   "name": "Employee's Compensation Act, 2010",
+   "shelf": "Injury at work law",
+   "source": {
+    "edition": "The copy of the Act signed by the Clerk to the National Assembly, 2010",
+    "publisher": "Policy and Legal Advocacy Centre (PLAC)",
+    "url": "https://placng.org/i/wp-content/uploads/2019/12/Employees-Compensation-Act-2010.pdf"
+   },
+   "holds": "35 of its 74 sections: all of Parts I to IV, on who is covered, how to claim and what is paid, with the sections on employers' contributions, appeals, penalties and meanings. The sections on how the Fund is run, and the Schedules, are not here. We read the scan by computer twice and compared the two.",
+   "scope": {
+    "text": "This Act covers nearly everyone with a job, in government or a private company, including managers, professionals, part-time and casual staff, and domestic staff. It leaves out members of the armed forces, unless they are civilians.",
+    "link": "Read who counts as an employee",
+    "section": "73",
+    "term": "employee"
+   },
+   "open": "III",
+   "topic": "injury",
+   "next": "Tell the employer within 14 days: Employee's Compensation Act Section 4. Apply to the Nigeria Social Insurance Trust Fund (NSITF) within one year: Section 6.",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Objectives of the Act",
+     "part": {
+      "number": "I",
+      "title": "Preliminary provisions"
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The objectives of the Act are to— (a) provide for an open and fair system of guaranteed and adequate compensation for all employees or their dependants for any death, injury, disease or disability arising out of or in the course of employment; (b) provide rehabilitation to employees with work-related disabilities as provided in this Act; (c) establish and maintain a solvent compensation fund managed in the interest of employees and employers; (d) provide for fair and adequate assessments for employers; (e) provide an appeal procedure that is simple, fair and accessible, with minimal delays; and (f) combine efforts and resources of relevant stakeholders for the prevention of workplace disabilities, including the enforcement of occupational safety and health standards."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "2",
+     "title": "Scope and application, etc",
+     "part": {
+      "number": "I",
+      "title": "Preliminary provisions"
+     },
+     "pdf_page": 5,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to the provisions of sections 3 and 70 of this Act, this Act shall apply to all employers and employees in the public and private sectors in the Federal Republic of Nigeria."
+      },
+      {
+       "label": "(2)",
+       "text": "The Nigeria Social Insurance Trust Fund Management Board (in this Act referred to as “the Board”) shall have power to implement this Act and the Fund established under section 56 of this Act."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Exemptions",
+     "part": {
+      "number": "I",
+      "title": "Preliminary provisions"
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Without prejudice to the generality of the provisions of section 2 of this Act, this Act shall not apply to any member of the armed forces of the Federal Republic of Nigeria other than a person employed in a civilian capacity."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "4",
+     "title": "Employee’s notification of injury",
+     "part": {
+      "number": "II",
+      "title": "Procedures for making claims"
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "In every case of an injury or disabling occupational disease to an employee in a workplace within the scope of this Act, the employee, or in case of death the dependant, shall within 14 days of the occurrence or receipt of the information of the occurrence, inform the employer by giving information of the disease or injury to a manager, supervisor, first-aid attendant, agent in charge of the work where the injury occurred or other appropriate representative of the employer, and the information shall include— (a) the name of the employee; (b) the time and place of the occurrence; and (c) in ordinary language, the nature and cause of the disease or injury if known."
+      },
+      {
+       "label": "(2)",
+       "text": "In the case of a disabling occupational disease, the employer to be informed of the death or disability is the employer who last employed the employee in the employment to the nature of which the disease was due."
+      },
+      {
+       "label": "(3)",
+       "text": "The employee shall, if he or she is fit to do so and on request of the employer, provide to the employer particulars of the injury or occupational disease on a form prescribed by the Board, and supplied to the employee or the dependant by the employer."
+      },
+      {
+       "label": "(4)",
+       "text": "Failure to provide the information required under sub-section (1) of this section is a bar to a claim for compensation under this Act, unless the Board is satisfied that the— (a) information, although imperfect in some respects, is sufficient to describe the disease or injury suffered; (b) employer or the employer’s representative had knowledge of it; or (c) employer has not been prejudiced, and the Board considers that the interests of justice requires that the claim be allowed."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Employer’s obligation to report death, injury or disease of an employee",
+     "part": {
+      "number": "II",
+      "title": "Procedures for making claims"
+     },
+     "pdf_page": 6,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to sub-section (6) of this section, employer shall report to the Board and the nearest office of the National Council for Occupational Safety and Health in the State within 7 days of its occurrence every injury to an employee that is or is claimed to be one arising out of and in the course of employment."
+      },
+      {
+       "label": "(2)",
+       "text": "Subject to sub-section (6) of this section, an employer shall report to the Board, within 7 days of receiving information under section 4 of this Act, every disabling occupational disease or claim for or allegation of an occupational disease."
+      },
+      {
+       "label": "(3)",
+       "text": "An employer shall, immediately, report the death of an employee arising out of and in the course of employment to the Board and to the local representative of the Board."
+      },
+      {
+       "label": "(4)",
+       "text": "A report under this section shall be in such form and manner as prescribed by the Board and shall state— (a) the name and address of the employee; (b) the time and place of the disease, injury or death; (c) the nature of the injury or alleged injury; (d) the name and address of any specialist or accredited medical practitioner who attend to the employee; and (e) any other particular required by the Board under this Act or any regulation made thereunder, and such report may be made by mailing the copies of the form addressed to the Board at the address the Board prescribes."
+      },
+      {
+       "label": "(5)",
+       "text": "The failure to make a report required under this section, unless allowed by the Board on the ground that the report for some sufficient reason could not have been made, constitutes an offence under this Act."
+      },
+      {
+       "label": "(6)",
+       "text": "Without prejudice to the generality of the provisions of this section, the Board may, by regulation, define and prescribe a category of minor injuries not required to be reported under this section."
+      },
+      {
+       "label": "(7)",
+       "text": "The Board shall verify if the injury or disease for which a claim for compensation is raised has been reported to the National Council for Occupational Safety and Health Office in the State where the accident or disease occurred as required under section 30 of the Occupational Safety and Health Act, 2005 prior to the settlement of such claim."
+      },
+      {
+       "label": "(8)",
+       "text": "The Board may make rules of procedures for making claims for compensation under this Act."
+      }
+     ]
+    },
+    {
+     "number": "6",
+     "title": "Application for compensation",
+     "part": {
+      "number": "II",
+      "title": "Procedures for making claims"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An application for compensation shall be made on the form prescribed by the Board and shall be signed by the employee or the deceased employee’s dependant."
+      },
+      {
+       "label": "(2)",
+       "text": "Unless an application is filed or a determination is made within one year after the date of death, injury or disability arising from an occupational accident or disease, no compensation shall be payable, except as otherwise provided in sub-section (3) of this section."
+      },
+      {
+       "label": "(3)",
+       "text": "If the Board is satisfied that there existed special circumstances which precluded the filing of an application within one year after the date of the occurrence, the Board may pay the compensation provided by this Act if the application is filed within 3 years after that date."
+      },
+      {
+       "label": "(4)",
+       "text": "The Board may pay the compensation provided under this Act for the period commencing on the date the Board received the application for compensation if— (a) the Board is satisfied that special circumstances existed which precluded the filing of an application within one year after the date referred to in sub-section (2) of this section; and (b) the application is filed not more than 3 years after the date referred to in sub-section (2) of this section."
+      },
+      {
+       "label": "(5)",
+       "text": "Notwithstanding the time limits set in sub-sections (2) and (3), the Board may pay the compensation for an occupational disease provided under this Act if— (a) sufficient medical or scientific evidence was not available on those dates for the Board to recognize the disease as an occupational disease and this evidence became available at a later date; and (b) the application is re-filed."
+      }
+     ]
+    },
+    {
+     "number": "7",
+     "title": "Compensation for injury",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 8,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Any employee, whether or not in a workplace, who suffers any disabling injury arising out of or in the course of employment shall be entitled to payment of compensation in accordance with Part IV of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "An employee is entitled to payment of compensation with respect to any accident sustained while on the way between the place of work and— (a) the employee’s principal or secondary residence; (b) the place where the employee usually takes meals; or (c) the place where he usually receives remuneration, provided that the employer has prior notification of such place."
+      },
+      {
+       "label": "(3)",
+       "text": "Where an injury disables an employee from earning full remuneration at the workplace, compensation shall be payable pursuant to this Act from the first working day following the day of the injury, except that only a health care benefit shall be payable in respect of the day of the injury."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the injury or disease is caused by accident and the accident arose out of the employment, unless the contrary is shown, it shall be presumed that the injury occurred in the course of the employment."
+      },
+      {
+       "label": "(5)",
+       "text": "Where an injury or disease is superimposed on an already existing disability, compensation shall be allowed only for the proportion of the disability following the personal injury or disease that may reasonably be attributed to the personal injury or disease, the measure of the disability attributable to the personal injury or disease shall, unless the contrary is shown, be the amount of the difference between the employee’s disability before and disability after the occurrence of the personal injury or disease."
+      }
+     ]
+    },
+    {
+     "number": "8",
+     "title": "Compensation for mental stress",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to sub-section (2) of this section, an employee shall be entitled to compensation for mental stress not resulting from an injury for which the employee is otherwise entitled to compensation, only if the mental stress is— (a) an acute reaction to a sudden and unexpected traumatic event arising out of or in the course of the employee’s employment; or (b) diagnosed by an accredited medical practitioner as a mental or physical condition amounting to mental stress arising out of the nature of work or the occurrence of any event in the course of the employee’s employment."
+      },
+      {
+       "label": "(2)",
+       "text": "Where the mental stress is caused as a result of the decision of the employer to change the work, the working conditions of work organization in such a way as to unfairly exceed the work ability and capacity of the employee thereby leading to mental stress, such situation shall be liable to compensation to the degree as may be determined under any regulation made by the Board."
+      },
+      {
+       "label": "(3)",
+       "text": "For the purposes of ascertaining the conditions under sub-sections (1) and (2) of this section, the Board may appoint a Medical Board of Inquiry consisting of relevant specialists to review the situation to determine whether or not the employee is entitled to compensation for mental stress."
+      }
+     ]
+    },
+    {
+     "number": "9",
+     "title": "Compensation for occupational disease",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where— (a) an employee suffers from an occupational disease and is disabled from earning full remuneration at the workplace; (b) the death of an employee is caused by an occupational disease; (c) the disease is shown to be due to the nature of any employment in which the employee was employed, whether under one or more employments; or (d) an employee suffers from any occupational disease listed in the First Schedule to this Act, compensation and health care benefits shall be payable under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "For the purposes of this section, the date of disability shall be treated as the date of occurrence of the disability."
+      },
+      {
+       "label": "(3)",
+       "text": "Any employee in any workplace who becomes disabled from any uncomplicated disease or from any disease complicated by any other disease, condition or factor shall be entitled to compensation for total or partial disability or as shall be determined under this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "Where death results from any disability under sub-section (3) of this section, the dependants of the employee shall be entitled to compensation under this Act, except that neither the employee nor a dependant shall be entitled to compensation for the disability or death unless the employee— (a) has been in the employment in a workplace associated with exposure to an agent or agents leading to that condition; and (b) was free from the disease and complicating disease before being first exposed to the agent causing the disease in the workplace."
+      },
+      {
+       "label": "(5)",
+       "text": "Where an employee has been exposed to the agent causing the disease in two or more classes or sub-classes of industry in the workplace, the Board may apportion the cost of compensation among the funds provided by those classes or sub-classes on the basis of the duration and severity of the exposure in each."
+      },
+      {
+       "label": "(6)",
+       "text": "Where a deceased employee was, at the date of death, under the age of 70 years and suffering from an occupational disease of a type that impairs the capacity of the vital organs of non-traumatic origin, it shall be presumed that the death resulted from the occupational disease."
+      },
+      {
+       "label": "(7)",
+       "text": "The compensation payable for occupational disease may, in addition to the provisions of this section of this Act, be determined by regulations made by the Board."
+      },
+      {
+       "label": "(8)",
+       "text": "For the purposes of ascertaining occupational disease under this section, the Board may appoint a Medical Board of Inquiry consisting of relevant specialists to review the situation to determine whether or not the employee is entitled to compensation."
+      }
+     ]
+    },
+    {
+     "number": "10",
+     "title": "Compensation for hearing impairment",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 11,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where an employee suffers from hearing impairment of non-traumatic origin, but arising out of or in the course of employment under this Act, the employee shall be entitled to compensation under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Where the hearing impairment referred to in sub-section (1) of this section amounts to total deafness, but with no loss of earnings resulting from the hearing impairment, compensation shall be calculated as may be provided by regulations made by the Board under this Act in consultation with the National Council for Occupational Safety and Health in respect of— (a) the ranges of hearing impairment; (b) the percentages of disability; (c) the methods or frequencies to be used to measure hearing impairment; and (d) any other matter relating to hearing impairment."
+      },
+      {
+       "label": "(3)",
+       "text": "If a loss or reduction or earnings results from the hearing impairment, the employee shall be entitled to compensation for a total or partial disability as established under this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "Any compensation paid for the hearing impairment of an employee under sub-section (3) of this section shall not be less than the amount determined under sub-section (2) of this section."
+      },
+      {
+       "label": "(5)",
+       "text": "Where a hearing impairment under this section is superimposed on an already existing hearing impairment, compensation shall be allowed only for the proportion of the impairment following the hearing impairment that may reasonably be attributed to the exposure in two or more classes or sub-classes of industry in a workplace, unless the contrary is shown, and the amount of compensation shall be the difference between the employee’s impairment before and impairment after the occurrence of the last exposure."
+      },
+      {
+       "label": "(6)",
+       "text": "Where an employee suffers from hearing impairment caused by exposure to causes of hearing impairment in two or more classes or sub-classes of industry in a workplace, the Board may apportion the cost of compensation among the funds provided by those classes or sub-classes on the basis of the duration or severity of the exposure in each."
+      },
+      {
+       "label": "(7)",
+       "text": "An application for compensation under this section shall be accompanied or supported by— (a) a report of a medical practitioner who specializes in ailments of ear or hearing accredited by the Board; (b) an audiogram and a report by the employer of the working environment where the employee has been in employment; or (c) other evidence of hearing impairment, as the Board may, from time to time, determine."
+      },
+      {
+       "label": "(8)",
+       "text": "For the purposes of sub-section (7) of this section, the Board may, in consultation with the Nigerian Medical and Dental Practitioners Council and other relevant professional bodies, make rules, regulations and guidelines for accreditation of medical practitioners and other specialists."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "11",
+     "title": "Compensation for injuries occurring outside the normal workplace",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 12,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where the injury to an employee occurs while the employee is working outside the normal workplace which would otherwise entitle the employee to compensation under this Act if the injury occurred in the workplace, compensation shall be paid to the employee under this Act if— (a) the nature of the business of the employer extends beyond the usual workplace; (b) the nature of the employment is such that the employee is required to work both in and out of the workplace; or (c) the employee has the authority or permission of the employer to work outside normal work place."
+      }
+     ]
+    },
+    {
+     "number": "12",
+     "title": "Limitation of actions, subrogation, etc",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 12,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The provisions of this Act are in lieu of any right of action, statutory or otherwise, founded on a breach of duty of care or any other cause of action, whether that duty or cause of action is imposed by or arises by reason of law or contract, express or implied, to which an employee, dependant or member of the family of the employee is or may be entitled against the employer of the employee, or against any employer within the scope of this Act, or against any employee, in respect of any death, injury or disability arising out of and in the course of employment and where no action in respect of it lies."
+      },
+      {
+       "label": "(2)",
+       "text": "The provisions of sub-section (1) of this section shall apply only when the action or conduct of the employer, the servant or agent of the employer or the employee, which caused the breach of duty, arose out of and in the course of employment within the scope of this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the cause of death, injury or disability of an employee is such that an action lies against some person, other than an employer or employee, the injured employee or deceased employee’s dependant may claim compensation or may bring an action and if the employee or dependant elects to claim compensation, the employee or dependant shall do so within 6 months of the occurrence of the injury or death or any longer period, as the Board may, from time to time, determine and an election by the employee or dependant to bring an action in court shall be a bar to claim compensation from the Fund in respect of such injury, disability or death."
+      },
+      {
+       "label": "(4)",
+       "text": "Where the Board is satisfied that, due to physical or mental disability, an employee is unable to exercise his or her right of election under sub-section (3) of this section, and an undue hardship results, the Board may pay the compensation under this Act until the employee is able to make an election and if the employee then elects not to claim compensation, no further compensation may be paid, but the compensation so paid shall be a first charge against any sum recovered."
+      },
+      {
+       "label": "(5)",
+       "text": "An application for compensation filed by a parent or guardian on behalf of any dependant of a deceased employee, who is under 18 years of age, shall be a valid election under this section."
+      },
+      {
+       "label": "(6)",
+       "text": "If the employee or dependant applies to the Board claiming compensation under this Act, neither the making of the application nor the payment of compensation under it restricts or impairs any right of action against the party liable, but as to every such claim, the Board is subrogated to the rights of the employee or dependant and may maintain an action in the name of the employee or dependant or in the name of the Board, and if more is recovered and collected than the amount of the compensation to which the employee or dependant would be entitled under this Act, the amount of the excess, less costs and administration charges shall be paid to the employee or dependant."
+      },
+      {
+       "label": "(7)",
+       "text": "The Board shall, with respect to the provisions of sub-section (6) of this section, have exclusive competence to determine whether to maintain an action or compromise the right of action and its decision shall be final."
+      },
+      {
+       "label": "(8)",
+       "text": "Nothing in this Act shall prevent an employer of the injured or deceased from maintaining an action upon contract or indemnity agreement against another employer or independent contractor in respect of the personal injury or death of an employee."
+      },
+      {
+       "label": "(9)",
+       "text": "Where the Board is of the opinion that another employer or an independent contractor caused the injury or death of the employee referred to in sub-section (8) of this section, it may order that the compensation be charged in whole or in part to the other employer or independent contractor."
+      },
+      {
+       "label": "(10)",
+       "text": "In any action brought under this section, an award for damages shall include— (a) health care provided under section 26 of this Act; and (b) remuneration paid by an employer during the period of disability for which regard has been had by the Board, or would have been had if the employee had elected to claim compensation, in fixing the amount of a periodical payment of compensation."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "13",
+     "title": "Compensation cannot be waived",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 14,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No employee shall agree with his employer to waive or to forego any benefit or right to compensation to which the employee or the dependants are or may become entitled under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Any agreement in whatever form between the employer and the employee in contravention of sub-section (1) of this section shall be void and unenforceable."
+      }
+     ]
+    },
+    {
+     "number": "14",
+     "title": "Contribution by employees for compensation prohibited",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 14,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "No employer shall, either directly or indirectly, deduct from the remuneration of an employee any part of a sum which the employer is or may become liable to pay into the Fund established under section 56 of this Act, or to require or permit the employee to contribute in any manner towards indemnifying the employer against a liability which the employer has incurred or may incur under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Any person who contravenes the provisions of sub-section (1) of this section, commits an offence and shall— (a) be liable on conviction to imprisonment for a term not exceeding 1 year or to a fine of not less than N100,000.00 or to both such imprisonment and fine; and (b) in addition to the penalty in paragraph (a) of this sub-section, repay to the employee any sum which has been so deducted or otherwise contributed from the remuneration of the employee."
+      },
+      {
+       "label": "(3)",
+       "text": "Where the offence in sub-section (2) was committed by a body corporate, it shall— (a) be liable on conviction to a fine of not less than N1,000,000; and (b) in addition to the penalty in paragraph (a) of this sub-section, repay to the employee, any sum which has been so deducted or contributed from the remuneration of the employee."
+      }
+     ]
+    },
+    {
+     "number": "15",
+     "title": "Compensation not assignable or liable to attachment",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 14,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A sum payable as compensation or by way of computation of a periodic payment in respect of it shall not be assigned, charged or attached, nor shall it pass by operation of the law except to a personal representative, and a claim shall not be set off against it except for money advanced by way of financial or other social welfare assistance owing to the Federal, State or Local Government, or for money owing to the Board."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "16",
+     "title": "Vocational rehabilitation, etc",
+     "part": {
+      "number": "III",
+      "title": "Compensation for death, injury or disease"
+     },
+     "pdf_page": 14,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The Board may, in getting an injured employee back to work or in assisting to lessen or remove a resulting disability, take any measure and make the expenditures from the Fund that it considers necessary or expedient, regardless of the date on which the employee first became entitled to compensation."
+      },
+      {
+       "label": "(2)",
+       "text": "The Board may, where it considers it necessary, provide counseling services to dependants."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "17",
+     "title": "Compensation in fatal cases",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 15,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where death results from the injury of an employee, compensation shall be paid to the dependants of the deceased— (a) where the deceased employee leaves dependants wholly dependent on his earnings a widow or widower— (i) and two or more children, a monthly payment of a sum equal to 90 per cent of the total monthly remuneration of the employee as at the date of death, (ii) and one child, a monthly payment of a sum equal to 85 per cent of the total monthly remuneration of the deceased employee as at the date of death, (iii) without a child who, at the date of death of the employee, is 50 years of age or above, or is an invalid spouse, a monthly payment of a sum equal to 60 per cent of the total monthly remuneration of the deceased employee, and (iv) who, at the date of the death of the employee is not an invalid spouse, is under the age of 50 years and has no dependent children; a monthly payment of a sum that is equal to the product of the percentage determined by subtracting 1 per cent from 60 per cent for each year for which the age of the dependant, at the date of death of the employee, is under the age of 50 years, and provided that the total percentage shall not be less than 30 per cent; (b) where there is no surviving spouse eligible for monthly payments under this section, and the— (i) dependant is a child, a monthly payment of a sum equal to 40 per cent of the total monthly rate of compensation under this Act that would have been payable if the deceased employee had, at the date of death, sustained a permanent total disability, (ii) dependants are 2 children, a monthly payment of a sum equal to 60 per cent of the monthly rate of compensation under this Act that would have been payable if the deceased employee had, at the date of death, sustained a permanent total disability, or (iii) dependants are 3 or more children, a monthly payment of a sum equal to 80 per cent of the total monthly rate of compensation under this Act that would have been payable if the deceased had, at the date of death, sustained a permanent total disability, (c) monthly payments to eligible children under this Act shall be made to children up to the age of 21 or until they complete undergraduate studies, whichever comes first; (d) where the surviving child is disabled, the Board shall determine the period of the monthly payment for such time as the Board believes that the disabled child would not have been dependent on the deceased employee; (e) where the deceased employee does not leave a dependent spouse or child entitled to compensation under this section, but leaves other dependants or next of kins who were wholly dependent on him or her, the Board shall determine a sum reasonable and proportionate to the pecuniary loss suffered by such dependants or next of kins by reason of death of the employee; (f) where— (i) no compensation is payable under subsection (1) (a)-(e) of this section; or (ii) the compensation is payable only to a spouse, a child or children or a parent or parents; but the employee leaves a spouse, child or parent who, though not dependent on the remuneration of the employee at the time of the death of the employee, had a reasonable expectation of pecuniary benefit from the continuation of the life of the employee, the Board shall make monthly payment of an amount to be determined by the Board to such spouse, child or children, parent or parents; and (g) where the employee leaves no dependent widow or widower, or the widow or widower subsequently dies, and the Board considers it desirable to continue the existing household, and when a suitable person acts as a foster parent or an administrator of the estate of the deceased employee in keeping up the household and taking care of and maintaining the children entitled to compensation, in a manner satisfactory to the Board, the same allowance shall be payable to the foster parent or administrator and on behalf of the children as would have been payable to a widow or widower and children, and shall be continued as long as those conditions continue."
+      },
+      {
+       "label": "(2)",
+       "text": "Where a disabled spouse ceases to be disabled, or a widow or widower with dependent children no longer has dependent children or there is a reduction in the number of dependent children, the spouse, widow, widower or children shall be entitled to the same category of benefits as would have been payable if the death of the employee had occurred on the date the disabled spouse ceases to be disabled or the widow or widower no longer has dependent children or the number of dependent children is reduced, as the case may be."
+      },
+      {
+       "label": "(3)",
+       "text": "Where there is a widow or widower and a child or children, and the widow or widower subsequently dies, the allowances to the children shall, if they are in other respects eligible, continue and be calculated in the same manner as if the employee had died leaving no dependent spouse."
+      },
+      {
+       "label": "(4)",
+       "text": "Where at the date of death a spouse is not disabled, but is suffering from a disability that results in a substantial impairment of work ability and earning capacity, the Board may, having regard to the degree of disability or the extent of impairment of work ability or earning capacity, pay the spouse a proportion of the compensation that would have been payable if the spouse had been disabled."
+      },
+      {
+       "label": "(5)",
+       "text": "For the purpose of this Act, where 2 employees in a workplace are married to each other and both are contributing to the support of a common household, each is deemed to be a dependant of the other."
+      },
+      {
+       "label": "(6)",
+       "text": "Where 2 parents contribute to the support of a common household in which their children also reside, the children are deemed to be dependants of the parent whose death is compensable under this Act."
+      },
+      {
+       "label": "(7)",
+       "text": "Where compensation is payable as the result of the death of an employee, or of injury resulting in death, and where at the date of death the employee and dependant spouse were living separate and apart and there was— (a) in force at the date of death a court order or separation agreement providing periodic payments for support of the dependent spouse or children living with that spouse, no compensation under sub-section (1) of this section shall be payable to the spouse or children living with the spouse, but monthly payments shall be made in respect of that spouse and those children equal to the periodic payments due under the order or agreement; or (b) no court order or separation agreement in force at the date of death providing periodic payments for support of the dependent spouse, or children living with that spouse, and the employee and dependent spouse were— (i) living separate and apart for a period of less than 3 months preceding the date of death of the employee, compensation shall be payable in accordance with the provisions of sub-section (1) of this section, or (ii) separated with the intention of living separate and apart for a period of 3 months or longer preceding the death of the employee, monthly payments shall be made up to the level of support which the Board believes the spouse and those children would have been likely to receive from the employee if the death had not occurred."
+      },
+      {
+       "label": "(8)",
+       "text": "The compensation payable under sub-section (7) of this section shall not exceed the compensation that would have been payable under sub-section (1) of this section had there been no separation."
+      },
+      {
+       "label": "(9)",
+       "text": "Where an employee has lived with and contributed to the support and maintenance of a wife or husband and the employee and the wife or husband have— (a) no children, for a period of 3 years; or (b) children, for a period of one year, immediately preceding the death of the employee, and where the employee does not leave a dependent widow or widower, the Board may pay the compensation to which a dependent widow or widower would have been entitled under this Act to the wife or husband."
+      },
+      {
+       "label": "(10)",
+       "text": "Where— (a) an employee has lived with and contributed to the support and maintenance of a wife or husband for the period set out in sub-section (9) of this section; (b) an employee also left, surviving, a dependent widow or widower from whom, at the date of death, the employee was living separate and apart; and (c) there is a difference in the amount of compensation payable to the widow or widower by reason of the separation and the amount of compensation that would have been payable to that spouse if that spouse and the employee had not been living separate and apart, the Board may pay compensation to the wife or husband up to the amount of the difference."
+      },
+      {
+       "label": "(11)",
+       "text": "Where in any situation there is a need to apportion allowances payable to dependants among those dependants, the formula for apportionment shall be determined by the Board, unless the Board has grounds for a different apportionment, the sharing formula shall be where there— (a) is a dependent spouse and one child, two-thirds to the dependent spouse and one-third to the child; (b) is a dependent spouse and more than one child, half to the dependent spouse and half among the children in equal shares; and (c) are children but no dependent spouse, among the children in equal shares."
+      },
+      {
+       "label": "(12)",
+       "text": "If a dependant is entitled to receive compensation as a result of the— (a) death of an employee; and (b) subsequent death of another employee, the total compensation payable for the dependant as a result of those deaths shall be an amount that the Board has reasonable grounds to believe is appropriate, provided that the compensation payable to a dependant shall not be— (a) less than the highest of the amounts that would otherwise be payable in respect of the death of any of the employees; and (b) more than 90 per cent of the average remuneration of an employee."
+      },
+      {
+       "label": "(13)",
+       "text": "Where a situation arises that is not expressly covered by this section, or where some special additional facts are present that would, in the opinion of the Board, make the strict application of this section inappropriate, the Board may make rules and take decisions it considers fair in the circumstances."
+      }
+     ]
+    },
+    {
+     "number": "18",
+     "title": "Compensation relating to enemy warlike actions",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 19,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where death, injury, disability or disease of an employee occurs in the course of the employment as a direct result of enemy warlike action or counteraction and provision has been made for compensation in respect of such action for the employee or the deceased employee’s dependants by the Government, the employee, or his or her dependants are entitled to compensation under this Act only when the compensation provided by the Government is less than that provided by the Act, and shall be only to the extent of the difference."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "19",
+     "title": "Period for making payments",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Board shall make monthly payments under this Act for the life of the person to whom the payment is to be made, unless a shorter period applies under the provisions of this Act, or as the Board may, from time to time by regulations, specify."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "20",
+     "title": "Proof of existence of dependants",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Board may, from time to time, require the proof of the existence and condition of dependants in receipt of compensation payments that is deemed necessary by the Board, and pending the receipt of that proof, the Board may withhold further payments."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "21",
+     "title": "Permanent total disability",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to this Act, if a permanent total disability results from the injury of an employee, the Board shall pay to the employee compensation that is a periodic payment equal to 90 per cent of the remuneration of the employee."
+      },
+      {
+       "label": "(2)",
+       "text": "The compensation awarded under this section shall be payable monthly."
+      }
+     ]
+    },
+    {
+     "number": "22",
+     "title": "Permanent partial disability or disfigurement",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 20,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to this Act, if a permanent partial disability results from the injury of the employee, the Board shall— (a) estimate the impairment of earning capacity from the nature and degree of the injury; and (b) pay the employee’s compensation that is a periodic payment equal to 90 per cent of an estimate of the loss of remuneration resulting from the impairment."
+      },
+      {
+       "label": "(2)",
+       "text": "The compensation referred to in sub-section (1) of this section shall be determined and calculated in accordance with the Second Schedule to this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "The Board may, by regulations published in the Federal Gazette, revise or amend the Second Schedule to this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "Subject to this Act, if— (a) a permanent partial disability results from the injury of an employee; and (b) the Board makes a determination under sub-section (5) of this section with respect to the employee, the Board may pay the employee compensation with a periodic payment that is equal to 90 per cent of the difference between the remuneration of the worker before the injury and whichever of the following amounts the Board considers better represents the loss of earnings of the employee the remuneration that— (i) the employee is earning after the injury; or (ii) the Board estimates the employee is capable of earning in a suitable occupation after the injury."
+      },
+      {
+       "label": "(5)",
+       "text": "A payment may be made under sub-section (4) of this section only if the Board determines that the combined effect of the occupation of the employee at the time of the injury and the disability resulting from the injury is so exceptional that an amount determined under sub-section (1) does not appropriately compensate the employee for the injury."
+      },
+      {
+       "label": "(6)",
+       "text": "In making a determination under sub-section (5) of this section, the Board shall consider the ability of the employee to continue in his or her occupation at the time of the injury or to adapt to another suitable occupation."
+      },
+      {
+       "label": "(7)",
+       "text": "Where permanent partial disability results from the injury, the minimum compensation awarded under this section shall be calculated in the same manner as provided by section 24 of this Act for temporary total disability but to the extent only of the partial disability."
+      },
+      {
+       "label": "(8)",
+       "text": "Where the employee has suffered a serious and permanent disfigurement which the Board considers is capable of impairing the employee’s earning capacity, a lump sum in compensation may be paid, although the amount the employee was earning before the injury has not been diminished."
+      }
+     ]
+    },
+    {
+     "number": "23",
+     "title": "Period of payment for permanent total or partial disability",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 21,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The compensation payable under section 21, 22, 24 or 25 of this Act may be paid to an employee, only if the employee is— (a) less than 55 years of age on the date of the injury, until— (i) the date the employee reaches 55 years of age, or (ii) the Board is satisfied that the employee would retire after reaching 55 years of age, or (iii) the date the employee would retire, as may be determined by the Board; and (b) 55 years of age or older on the date of the injury, until— (i) 2 years after the date of the injury, (ii) the Board is satisfied that the employee would retire after the date referred to in sub-paragraph (i) of this paragraph, or (iii) the date the employee would retire, as may be determined by the Board."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "24",
+     "title": "Temporary total disability",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to section 28(4) of this Act, if a temporary total disability results from an employee’s injury, the Board may pay the employee compensation of a lump sum in accordance with Second Schedule to this Act or any regulation made pursuant to section 22(3) of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "The payment referred to in sub-section (1) of this section shall not be in respect of any disability that lasts for a period of more than 12 months."
+      }
+     ]
+    },
+    {
+     "number": "25",
+     "title": "Temporary partial disability",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Subject to section 28(4) of this Act, if a temporary partial disability results from an employee’s injury, the Board may pay the employee of a lump sum in accordance with the Second Schedule to this Act or regulations made under section 22(3) of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "The payment referred to in sub-section (1) of this section shall not be in respect of any disability that lasts for a period of more than 12 months."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "26",
+     "title": "Health care and disability support",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 22,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "In addition to the other compensation provided by this Act, the Board may provide for the injured employee any medical, surgical, hospital, nursing and other care or treatment, transport, medicines, crutches and apparatus, including artificial members, that it may consider reasonably necessary at the time of the injury, and thereafter during the disability, to cure and relieve from the effects of the injury or alleviate those effects, the Board may adopt rules and regulations with respect to furnishing health care to injured employees entitled to it and for the payment of it."
+      },
+      {
+       "label": "(2)",
+       "text": "The Board may make a daily allowance for the subsistence of an injured employee when, under its direction, the employee is undergoing treatment at a place other than the place where the employee resides, and the power of the Board to make a daily allowance for subsistence under this section extends to an injured employee who receives compensation, regardless of the date the employee first became entitled to compensation."
+      },
+      {
+       "label": "(3)",
+       "text": "Where in a case of emergency, or for other justifiable cause, a physician or accredited medical practitioner other than the one provided by the Board is called in to treat the injured employee, and if the Board finds there was a justifiable cause and that the charge for the services is reasonable, the cost of the services shall be paid by the Board."
+      },
+      {
+       "label": "(4)",
+       "text": "The Board may authorize employers to provide health care at the expense of the Board on terms fixed by the Board and the employer shall provide to an injured employee, when necessary, immediate conveyance and transport to a hospital or accredited medical practitioner for initial treatment."
+      },
+      {
+       "label": "(5)",
+       "text": "Health care furnished or provided under sub-section (3) or (4) of this section shall at all times be subject to the direction, supervision and control of the Board and the Board may enter into contract with any medical practitioner, nurse or other person, accredited by the Board, authorized to treat human ailments, hospitals and other institutions for any health care required, and to agree on a scale of fees or remuneration for that health care; and all questions as to the necessity, character and sufficiency of health care to be provided shall be determined by the Board."
+      },
+      {
+       "label": "(6)",
+       "text": "The fees or remuneration for health care provided under this section shall not be more than the fees that would be properly and reasonably charged if the employee were paying, and the Board may, from time to time, fix and determine the amount, on the advice of the Minister charged with responsibility for health."
+      },
+      {
+       "label": "(7)",
+       "text": "Without limiting the powers of the Board under this section to supervise and provide health care in every case where it considers the exercise of such powers expedient, the Board shall permit health care to be administered by the physician or medical practitioner who may be selected or employed by the injured employee."
+      },
+      {
+       "label": "(8)",
+       "text": "The Board may assume the responsibility of replacement and repair of— (a) artificial appliances, including artificial limbs or members damaged or broken as the result of an accident arising out of and in the course of the employment of an employee; and (b) eye glasses, dentures and hearing aids broken as a result of an accident arising out of and in the course of employment if such breakage is accompanied by objective signs of personal injury, or, where there is no personal injury, if the accident is otherwise corroborated."
+      },
+      {
+       "label": "(9)",
+       "text": "Where an injury to an employee results in serious impairment of the sight of the employee, the Board may, to protect the remaining vision of the employee, provide the employee with protective eye glasses."
+      }
+     ]
+    },
+    {
+     "number": "27",
+     "title": "Duty of accredited medical practitioner and other specialists",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 23,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every medical practitioner or accredited medical practitioner attending or consulted on a case of injury or alleged case of injury to an employee in a workplace within the scope of this Act shall— (a) provide the reports in respect of the injury in the form required by the Board or regulations made by the Board, but the first report containing all information requested in it shall be supplied to the Board within 7 days after the date of his or her first attendance on the employee; (b) provide a report within 7 days after the employee is, in the opinion of the medical practitioner or accredited medical practitioner, able to resume work and, if treatment is being continued after resumption of work, to furnish further adequate reports; (c) if a specialist whose opinion is requested by the attending accredited medical practitioner or the Board, or if the specialist continues to treat the employee after being consulted as a specialist, the specialist shall be required to provide his or her first report to the Board within 7 days after completion of consultation, but if the specialist is regularly treating the employee, the specialist shall submit reports as required in paragraphs (a) and (b) of this sub-section; and (d) give all reasonable and necessary information, advice and assistance to the injured employee and a deceased employee’s dependants in making application for compensation, to provide the required certificates and proofs, without charge to the employee."
+      },
+      {
+       "label": "(2)",
+       "text": "Every specialist or accredited medical practitioner who is authorized by this Act to attend to an injured employee is subject to the same duties and responsibilities, and any health care furnished by the specialist or accredited medical practitioner is subject to the direction, supervision and control of the Board."
+      },
+      {
+       "label": "(3)",
+       "text": "Unless the Board otherwise directs, a claim for medical services or health care shall not be paid if it is submitted later than 90 days from the date that the— (a) last treatment was given; or (b) accredited medical practitioner or person providing the medical service was first aware that the Board may be liable for his services, whichever first occurs."
+      },
+      {
+       "label": "(4)",
+       "text": "An accredited medical practitioner or other person authorized to render health care under this Act shall confine his or her treatment to injuries to the parts of the body he or she is authorized to treat under the Medical and Dental Practitioners Act under which he or she is permitted to practises, and any unauthorized treatment shall not be paid for by the Board."
+      },
+      {
+       "label": "(5)",
+       "text": "An accredited medical practitioner or other person who fails to submit prompt, adequate and accurate reports and accounts as required by this Act or the Board, commits an offence under this Act, and the accreditation to render health care pursuant to this Act may be cancelled by the Board or suspended for a period to be determined by the Board."
+      },
+      {
+       "label": "(6)",
+       "text": "Where the right of accreditation of a medical practitioner or other person is cancelled or suspended under sub-section (5) of this section, the Board shall notify— (a) the medical practitioner or other person; (b) inform the Nigerian Medical and Dental Council established under the Medical and Dental Practitioners Act or the relevant professional body to which the person is authorized to treat human ailment; and (c) the injured employee who seeks treatment from him or her of the cancellation or supervision."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "28",
+     "title": "Retirement benefits",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 25,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "This section applies to an employee who is receiving periodic payments under section 21 or 22 of this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "A periodic payment under this Act shall not prejudice the beneficiary receiving any entitlement under the Pension Reform Act."
+      },
+      {
+       "label": "(3)",
+       "text": "The Board shall set aside, at the time a periodic payment is made to an employee, an amount that— (a) is equal to 7.5 per cent of the periodic payment, or an amount set by the Pension Reform Act; and (b) is in addition to the periodic payment."
+      },
+      {
+       "label": "(4)",
+       "text": "Subject to the Pension Reform Act, an employee may apply to the Board to contribute to the amount set aside or to be set aside under sub-section (3) of this section an amount that is not less than 1 per cent and not greater than 7.5 per cent of each subsequent periodic payment made to the employee."
+      },
+      {
+       "label": "(5)",
+       "text": "Subject to sub-section (6) of this section, if the employee makes an application under sub-section (4) of this section, the Board shall, deduct the amount of contribution of the employee from each subsequent periodic payment made to the employee and remit this contribution along with the amount set aside under sub-section (2) of this section to the retirement savings account of the employee pursuant to the Pension Reform Act."
+      },
+      {
+       "label": "(6)",
+       "text": "The deductions made by the Board under sub-section (5) of this section may not be varied, except in response to an application by the employee to stop the deductions or transfer the deductions into his or her retirement savings account."
+      },
+      {
+       "label": "(7)",
+       "text": "An employee may make the respective applications under sub-section (4) or sub-section (6) of this section only once."
+      },
+      {
+       "label": "(8)",
+       "text": "An application made under sub-section (4) or (6) of this section shall be made in a form prescribed by the Board."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "29",
+     "title": "Payment of retirement benefits",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Any amount set aside as retirement benefit under section 28 of this Act shall be paid to the employee as part of his or her accrued retirement benefits in accordance with the provisions of the Pension Reform Act 2004."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "30",
+     "title": "Reconsidering benefits",
+     "part": {
+      "number": "IV",
+      "title": "Scale of compensation"
+     },
+     "pdf_page": 26,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The Board may make rules for the reconsideration of benefits payable under this Act."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "33",
+     "title": "Employers’ contribution to the Fund",
+     "part": {
+      "number": "VI",
+      "title": "Employers’ assessment and contributions"
+     },
+     "pdf_page": 27,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every employer shall, within the first 2 years of the commencement of this Act, make a minimum monthly contribution of 1.0 per cent of the total monthly payroll into the Fund."
+      },
+      {
+       "label": "(2)",
+       "text": "Without prejudice to the provisions of sub-section (1) of this section, the Board shall, from time to time, make regulations prescribing— (a) the categorization of risk factors of each class or sub-class of industry, sector or workplace and the amount of contributions to be made into the Fund; and (b) for different assessment rates applicable to each class and sub-class of industry, sector or workplace mentioned under paragraph (a) of this sub-section."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "55",
+     "title": "Right of appeal",
+     "part": {
+      "number": "VI",
+      "title": "Employers’ assessment and contributions"
+     },
+     "pdf_page": 35,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person aggrieved by any decision of the Board may appeal to the Board for a review of such decision."
+      },
+      {
+       "label": "(2)",
+       "text": "An appeal under sub-section (1) of this section shall be made in writing to the Board within 180 days of the date of the decision otherwise the person shall lose his or her right to appeal the decision."
+      },
+      {
+       "label": "(3)",
+       "text": "The appeal shall be disposed of in the manner determined by the Board within a period of 180 days."
+      },
+      {
+       "label": "(4)",
+       "text": "An appeal shall lie from any decision of the Board under sub-section (1) of this section to the National Industrial Court."
+      }
+     ]
+    },
+    {
+     "number": "71",
+     "title": "General penalty",
+     "part": {
+      "number": "IX",
+      "title": "Miscellaneous provisions"
+     },
+     "pdf_page": 40,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Any person who contravenes any provision of this Act for which no specific penalty is provided, commits an offence and shall be liable on conviction to a fine of N20,000 for the first case of non-compliance or imprisonment for a term not exceeding 1 year or N100,000 for every subsequent case of non-compliance or to both such imprisonment and fine."
+      },
+      {
+       "label": "(2)",
+       "text": "Where an offence under this Act is committed by a body corporate, every— (a) director, manager, secretary or other officers of the body corporate; (b) partner or officer of the firm; or (c) person who was purporting to act in such capacity mentioned in paragraphs (a) and (b) of this sub-section, shall be deemed to have committed the offence unless he proves that the act or omission constituting the offence took place without his knowledge, consent, connivance or neglect or he took reasonable steps to prevent the commission of the offence."
+      }
+     ]
+    },
+    {
+     "number": "73",
+     "title": "Interpretation",
+     "part": {
+      "number": "IX",
+      "title": "Miscellaneous provisions"
+     },
+     "pdf_page": 40,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act—"
+      },
+      {
+       "label": "",
+       "text": "“accident” means an occurrence arising out of or in the course of work which results in fatal or non-fatal occupational injury that may lead to compensation under this Act;"
+      },
+      {
+       "label": "",
+       "text": "“accredited medical practitioner” means a registered medical practitioner or a specialist accredited by the Board for the purposes of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“Board” means the Nigeria Social Insurance Trust Fund Management Board established under the Nigeria Social Insurance Trust Fund Act, 1993;"
+      },
+      {
+       "label": "",
+       "text": "“child” means any person not more than 21 years old and who is receiving full time education or any training and is not paid wages; and includes any step-child and child adopted in a manner recognized as lawful in Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“compensation” means any amount payable or service provided under this Act in respect of a disabled employee and includes rehabilitation;"
+      },
+      {
+       "label": "",
+       "text": "“dependant” includes those members of the family, including adoptive and foster family, of the deceased or disabled employee who were wholly dependent upon his earnings at the time of his death, or would, but for the disability due to the occupational accident or diseases, have been so dependent;"
+      },
+      {
+       "label": "",
+       "text": "“employee” means a person employed by an employer under oral or written contract of employment whether on a continuous, part-time, temporary, apprenticeship or casual basis and includes a domestic servant who is not a member of the family of the employer including any person employed in the Federal, State and Local Governments, and any of the government agencies and in the formal and informal sectors of the economy;"
+      },
+      {
+       "label": "",
+       "text": "“employer” includes any individual, body corporate, Federal, State or Local Government or any of the government agencies who has entered into a contract of employment to employ any other person as an employee or apprentice;"
+      },
+      {
+       "label": "",
+       "text": "“enemy war-like action” includes civil insurrection, riots, commotion, conflicts, terrorist act, hostilities;"
+      },
+      {
+       "label": "",
+       "text": "“Fund” means the Employees’ Compensation Fund established under section 56 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“industry” includes establishment, undertaking, work, trade, business and any other workplace;"
+      },
+      {
+       "label": "",
+       "text": "“injury” includes bodily injury or disease resulting from an accident or exposure to critical agents and conditions in a workplace;"
+      },
+      {
+       "label": "",
+       "text": "“invalid” means incapable of earning income in any occupation by reasons of some specific disease or bodily or mental disablement;"
+      },
+      {
+       "label": "",
+       "text": "“interest” means monetary interest calculated at a rate and in a manner set by the Board for the purposes of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“invalid spouse” means a spouse incapable of earning income in any occupation by reason of some specific disease or bodily or mental disablement;"
+      },
+      {
+       "label": "",
+       "text": "“member” means a member of the Board and includes the Chairperson;"
+      },
+      {
+       "label": "",
+       "text": "“Minister” means the Minister charged with responsibilities for matters relating to employment, labour and productivity;"
+      },
+      {
+       "label": "",
+       "text": "“monthly payments” means monthly payments under this Act to a widow, widower, former common law wife or former common law husband of a deceased worker or to other eligible persons under this Act;"
+      },
+      {
+       "label": "",
+       "text": "“National Council on Occupational Safety and Health” means the Council established under the Occupational Safety and Health Act, 2005;"
+      },
+      {
+       "label": "",
+       "text": "“occupational disease” means a disease contracted arising out of or in the course of exposure to risk factors at work;"
+      },
+      {
+       "label": "",
+       "text": "“permanent partial disability” means the physical functions or conditions, mental capacity or physiological health arising from and in the course of employment that cause a deviation for more than 12 months from the condition typical for the respective age which restricts participation in the life of society and includes disfigurement;"
+      },
+      {
+       "label": "",
+       "text": "“permanent total disability” means the physical functions or conditions, mental capacity or physiological health arising from and in the course of employment that cause a deviation for more than 12 months from the condition typical for the respective age which restrict participation in the life of society and includes disfigurement;"
+      },
+      {
+       "label": "",
+       "text": "“reasonable hour” means from 6am-6pm;"
+      },
+      {
+       "label": "",
+       "text": "“remuneration” means basic wages, salaries or earnings designated or calculated, capable of being expressed in terms of money and fixed by mutual agreement or by law which are payable by an employer to an employee for work done or to be done or services rendered or to be rendered; and allowances which include rental, transport, meals and utility or other allowances as may be determined by the Board, from time to time;"
+      },
+      {
+       "label": "",
+       "text": "“spouse” means the person who, at the date of the employee’s death, cohabited with the employee, and to whom the employee is legally married, or with whom the employee cohabited as a couple for at least 12 months immediately before the death of the employee;"
+      },
+      {
+       "label": "",
+       "text": "“workplace” includes any premises or place where a person performs work or needs to be or is required to be in the course of employment;"
+      },
+      {
+       "label": "",
+       "text": "“work-related” in reference to a disability of an employee means a disability arising out of and in the course of employment of an employee."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "74",
+     "title": "Citation",
+     "part": {
+      "number": "IX",
+      "title": "Miscellaneous provisions"
+     },
+     "pdf_page": 43,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act may be cited as the Employees’ Compensation Act, 2010."
+      }
+     ],
+     "aside": 0.4
+    }
+   ]
+  },
+  {
+   "id": "pension",
+   "short": "Pension Reform Act",
+   "name": "Pension Reform Act, 2014",
+   "shelf": "Pension law",
+   "source": {
+    "edition": "The copy of the Act signed by the Clerk to the National Assembly, 2014",
+    "publisher": "National Pension Commission (PenCom)",
+    "url": "https://www.pencom.gov.ng/wp-content/uploads/2018/01/PRA_2014.pdf"
+   },
+   "holds": "23 of its 121 sections: all of Parts I to IV, on who is covered, what is paid in and how to take it out, with the sections on complaints, penalties and meanings. The sections on how pension companies and the Commission are run are not here. A Pension Reform Bill, 2026, would change much of this Act, if it becomes law. We read the scan by computer twice and compared the two.",
+   "scope": {
+    "text": "This Act covers people who work for government, and for private employers with 15 or more staff, managers and professionals included. People in very small businesses and the self-employed may choose to join.",
+    "link": "Read who is covered",
+    "section": "2"
+   },
+   "open": "IV",
+   "topic": "pension",
+   "next": "To complain about an employer or a pension company, write to the National Pension Commission (PenCom): Pension Reform Act Section 106. After that, the National Industrial Court can hear it: Section 107.",
+   "sections": [
+    {
+     "number": "1",
+     "title": "Objectives",
+     "part": {
+      "number": "I",
+      "title": "Objectives and application"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "The objectives of this Act are to— (a) establish a uniform set of rules, regulations and standards for the administration and payments of retirement benefits for the Public Service of the Federation, the Public Service of the Federal Capital Territory, the Public Service of the State Governments, the Public Service of the Local Government Councils and the Private Sector; (b) make provision for the smooth operations of the Contributory Pension Scheme; (c) ensure that every person who worked in either the Public Service of the Federation, Federal Capital Territory, States and Local Governments or the Private Sector receives his retirement benefits as and when due; and (d) assist improvident individuals by ensuring that they save in order to cater for their livelihood during old age."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "2",
+     "title": "Application",
+     "part": {
+      "number": "I",
+      "title": "Objectives and application"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The provisions of this Act shall apply to any employment in the Public Service of the Federation, the Public Service of the Federal Capital Territory, the Public Service of the States, the Public Service of the Local Governments and the Private Sector."
+      },
+      {
+       "label": "(2)",
+       "text": "In the case of the Private Sector, the Scheme shall apply to employees who are in the employment of an organization in which there are 15 or more employees."
+      },
+      {
+       "label": "(3)",
+       "text": "Notwithstanding the provisions of subsection (2) of this section, employees of organisations with less than three employees as well as self-employed persons shall be entitled to participate under the scheme in accordance with guidelines issued by the Commission."
+      }
+     ]
+    },
+    {
+     "number": "3",
+     "title": "Establishment of Contributory Pension Scheme",
+     "part": {
+      "number": "II",
+      "title": "Establishment of a contributory pension scheme"
+     },
+     "pdf_page": 7,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "There is established for any employment in the Federal Republic of Nigeria, a Contributory Pension Scheme (in this Act referred to as “the Scheme”) for payment of retirement benefits of employees to whom the Scheme applies under this Act."
+      },
+      {
+       "label": "(2)",
+       "text": "The Scheme established under subsection (1) of this section shall apply to all employees in the Public Service of the Federation, the Federal Capital Territory, States, Local Governments and the Private Sector subject to the provisions of section 5 of this Act."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "4",
+     "title": "Rate of contribution to the Scheme",
+     "part": {
+      "number": "II",
+      "title": "Establishment of a contributory pension scheme"
+     },
+     "pdf_page": 8,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The contribution for any employee to which this Act applies shall be made in the following rates relating to his monthly emoluments— (a) a minimum of ten per cent by the employer; and (b) a minimum of eight per cent by the employee."
+      },
+      {
+       "label": "(2)",
+       "text": "The rates of contribution mentioned in subsection (1) of this section may, upon agreement between any employer and employee, be revised upwards, from time to time, and the Commission shall be notified of such revision."
+      },
+      {
+       "label": "(3)",
+       "text": "Any employee to whom this Act applies may, in addition to the total contributions being made by him and his employer, make voluntary contributions to his retirement savings account."
+      },
+      {
+       "label": "(4)",
+       "text": "Notwithstanding any of the provisions of this Act, an employer may agree— (a) on the payment of additional benefits to the employee upon retirement; or (b) elect to bear the full responsibility of the Scheme provided that in such a case, the employer’s contribution shall not be less than 20 percent of the monthly emoluments of the employee."
+      },
+      {
+       "label": "(5)",
+       "text": "In addition to the rates specified in subsection (1) of this section, every employer shall maintain a Group Life Insurance Policy in favour of each employee for a minimum of three times the annual total emolument of the employee and premium shall be paid not later than the date of commencement of the cover."
+      },
+      {
+       "label": "(6)",
+       "text": "Where the employer failed, refused or omitted to make payment as and when due, the employer shall make arrangement to effect the payment of claims arising from the death of any staff in its employment during such period."
+      },
+      {
+       "label": "(7)",
+       "text": "Subject to such guidelines as may be issued, from time to time by the Commission, the categories of persons covered under section 2(3) of this Act or persons exempted under section 5 of this Act shall be entitled to make voluntary contributions under the Scheme."
+      }
+     ]
+    },
+    {
+     "number": "5",
+     "title": "Exemption from the Scheme",
+     "part": {
+      "number": "II",
+      "title": "Establishment of a contributory pension scheme"
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The categories of persons exempted from the Contributory Pension Scheme are— (a) the categories of persons mentioned in section 291 of the Constitution of the Federal Republic of Nigeria, 1999 (as amended) including members of the Armed Forces, the intelligence and secret services of the Federation; (b) any employee who is entitled to retirement benefits under any pension scheme existing before the 25th day of June 2004, being the commencement of the Pension Reform Act, 2004, but as at that date had 3 or less years to retire."
+      },
+      {
+       "label": "(2)",
+       "text": "Any person who falls within the provisions of subsection (1) of this section shall continue to derive benefit under existing pension scheme in accordance with the formula provided for in the Second Schedule to this Act or under the provisions of enabling laws."
+      },
+      {
+       "label": "(3)",
+       "text": "Nothing in this Act shall preclude the right of any person mentioned in subsections (1) and (2) of this section to be paid his pension as and when due."
+      },
+      {
+       "label": "(4)",
+       "text": "Where an officer exempted under section 5(1)(b) of this section dies in service or in the course of duty, the Federal Government Pension Transitional Arrangements Directorate and the Federal Capital Territory Pension Transitional Arrangements Directorate shall cause to be paid, en bloc, his next-of-kin or designated survivors a gratuity and pension to which the officer would have been entitled at the date of his death calculated in accordance with section 46 of this Act."
+      },
+      {
+       "label": "(5)",
+       "text": "Where an officer exempted under this section is retired by his employer as a result of mental or physical incapacity, the officer shall be paid gratuity and pension in accordance with section 46 of this Act."
+      },
+      {
+       "label": "(6)",
+       "text": "For the purpose of subsection (5) of this section, a properly constituted medical board shall advise the employer on the officer’s state of incapacity."
+      }
+     ]
+    },
+    {
+     "number": "6",
+     "title": "Supervision of retirement benefits of employees exempted from the Scheme",
+     "part": {
+      "number": "II",
+      "title": "Establishment of a contributory pension scheme"
+     },
+     "pdf_page": 9,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The administration of the retirement benefits of the categories of employees exempted from the Scheme under section 5(1)(b) of this Act shall be subject to the supervision and regulation of the Commission."
+      },
+      {
+       "label": "(2)",
+       "text": "In the case of professors covered by the Universities (Miscellaneous Provisions) (Amendment) Act, 2012 and category of political appointees entitled, by virtue of their terms and conditions of employment, to retire with full benefits, the Commission shall issue guidelines to regulate the administration of their retirement benefits provided that any shortfall shall be funded from budgetary allocations by the employer."
+      },
+      {
+       "label": "(3)",
+       "text": "The Accountant-General of the Federation and the FCT Treasury, as the case may be, subject to the framework developed jointly with the Commission, shall make payments of retirement benefits directly into individual bank accounts of retired persons covered under section 5 (1)(b) of this Act and details of such payment shall be submitted to the Commission and the Pension Transitional Arrangements Directorate of the Federation and Federal Capital Territory established under sections 42 and 44 of this Act respectively."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "7",
+     "title": "Retirement benefits",
+     "part": {
+      "number": "III",
+      "title": "Retirement benefits"
+     },
+     "pdf_page": 10,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A holder of a retirement savings account shall, upon retirement or attaining the age of 50 years, whichever is later, utilize the amount credited to his retirement savings account for the following benefits— (a) withdrawal of a lump sum from the total amount credited to his retirement savings account provided that the amount left after the lump sum withdrawal shall be sufficient to procure a programmed fund withdrawals or annuity for life in accordance with extant guidelines issued by the Commission, from time to time; (b) ) programmed monthly or quarterly withdrawals calculated on the basis of an expected life span; (c) annuity for life purchased from a life insurance company licensed by the National Insurance Commission with monthly or quarterly payments in line with guidelines jointly issued by the Commission and National Insurance Commission; (d) professors covered by the Universities (Miscellaneous Provisions) (Amendment) Act, 2012 shall be according to the University Act; or (e) other categories of employees entitled, by virtue of their terms and conditions of employment, to retire with full retirement benefits shall still apply."
+      },
+      {
+       "label": "(2)",
+       "text": "Where an employee voluntarily retires, disengages or is disengaged from employment as provided for under section 16 (2) and (5) of this Act, the employee may with the approval of the Commission, withdraw an amount of money not exceeding 25 per cent of the total amount credited to his retirement savings account, provided that such withdrawals shall only be made after four months of such retirement or cessation of employment and the employee does not secure another employment."
+      },
+      {
+       "label": "(3)",
+       "text": "Where an employee has accessed the amount standing in his retirement savings account pursuant to subsection (2) of this section, such employee shall subsequently access the balance in the retirement savings account in accordance with subsection (1) of this section."
+      }
+     ]
+    },
+    {
+     "number": "8",
+     "title": "Death of an employee",
+     "part": {
+      "number": "III",
+      "title": "Retirement benefits"
+     },
+     "pdf_page": 10,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where an employee dies, his entitlements under the life insurance policy maintained under section 4 (5) of this Act shall be paid by an underwriter to the named beneficiary in line with section 57 of the Insurance Act."
+      },
+      {
+       "label": "(2)",
+       "text": "Upon receipt of a valid Will admitted to Probate or a letter of administration confirming the beneficiaries under the estate of the deceased employee, the pension fund administrator shall, with the approval of the Commission, release the amount standing in the retirement savings account of the deceased to the personal representative of the deceased or to any other person as may be directed by a court of competent jurisdiction, in accordance with the terms of the Will or the personal law of the deceased employee, as the case may be."
+      }
+     ]
+    },
+    {
+     "number": "9",
+     "title": "Missing employees",
+     "part": {
+      "number": "III",
+      "title": "Retirement benefits"
+     },
+     "pdf_page": 11,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where an employee is missing and is not found within a period of one year from the date he was declared missing, and a board of inquiry set up by the Commission makes a determination that having regards to available information and all relevant circumstances, it is reasonable to presume that the employee is dead, the provisions of section 8 of this Act shall apply."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "10",
+     "title": "Exemption from taxes",
+     "part": {
+      "number": "III",
+      "title": "Retirement benefits"
+     },
+     "pdf_page": 11,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Notwithstanding the provisions of any other law, contributions to the Scheme under this Bill shall form part of tax deductible expenses in the computation of tax payable by an employer or employee under the relevant income tax law."
+      },
+      {
+       "label": "(2)",
+       "text": "All interests, dividends, profits, investment and other income accruable to pension funds and assets under this Act shall not be taxable."
+      },
+      {
+       "label": "(3)",
+       "text": "Any amount payable as a retirement benefit under this Act shall not be taxable."
+      },
+      {
+       "label": "(4)",
+       "text": "Without prejudice to the provisions of subsection (2) of this section, any income earned on any voluntary contribution made under section 4 (3) of this Act shall be subject to tax at the point of withdrawal where the withdrawal is made before the end of 5 years from the date the voluntary contribution was made."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "11",
+     "title": "Retirement savings account and remittance of contributions",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 11,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Every employee to whom this Act applies shall maintain an account, (in this Act referred to as “Retirement Savings Account”) in his name with any Pension Fund Administrator of his choice."
+      },
+      {
+       "label": "(2)",
+       "text": "The employee shall notify his employer of the Pension Fund Administrator chosen and the identity of the retirement savings account opened under subsection (1) of this section."
+      },
+      {
+       "label": "(3)",
+       "text": "The employer shall— (a) deduct at source the monthly contribution of the employee; and (b) not later than 7 working days from the day the employee is paid his salary, remit an amount comprising the employee’s contribution under paragraph (a) of this subsection and the employer’s contribution to the Pension Fund Custodian specified by the Pension Fund Administrator of the employee."
+      },
+      {
+       "label": "(4)",
+       "text": "Upon receipt of the contributions remitted under subsection (3) (b) of this section, the Pension Fund Custodian shall notify the Pension Fund Administrator who shall cause to be credited the retirement savings account of the employee for whom the employer had made the payment."
+      },
+      {
+       "label": "(5)",
+       "text": "Where an employee fails to open such Retirement Savings Account within a period of six months after assumption of duty, his employer shall, subject to guidelines issued by the Commission, request a Pension Fund Administrator to open a nominal retirement savings account for such employee for the remittance of his pension contributions."
+      },
+      {
+       "label": "(6)",
+       "text": "An employer who fails to deduct or remit the contributions within the time stipulated in subsection (3) (b) of this section shall, in addition to making the remittance already due, be liable to a penalty to be stipulated by the Commission."
+      },
+      {
+       "label": "(7)",
+       "text": "The penalty referred to in subsection (6) of this section shall not be less than 2 percent of the total contribution that remains unpaid for each month or part of each month the default continues and the amount of the penalty shall be recoverable as a debt owed to the employee’s retirement savings account, as the case may be."
+      },
+      {
+       "label": "(8)",
+       "text": "An employee shall not have access to his retirement savings account or have any dealing with the Pension Fund Custodian with respect to the retirement savings account except through the Pension Fund Administrator."
+      },
+      {
+       "label": "(9)",
+       "text": "The Commission shall determine the cost of recovery of unremitted contributions and the sources to defray the cost, which may include the amount recovered as penalty pursuant to subsection (6) of this section."
+      }
+     ]
+    },
+    {
+     "number": "12",
+     "title": "Contributions of the Federal Government and Federal Capital Territory Administration",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 12,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "The contributions of the Federal Government to the retirement benefits of employees of the Public Service of the Federation under section 11(3) of this Act shall be a charge on the Consolidated Revenue Fund of the Federation."
+      },
+      {
+       "label": "(2)",
+       "text": "The contributions of the Federal Capital Territory Administration to the retirement benefits of employees of the Federal Capital Territory under section 11(3) of this Act shall be a charge on the Revenue Fund of the Federal Capital Territory."
+      },
+      {
+       "label": "(3)",
+       "text": "The Accountant-General of the Federation shall make the deductions of the contributions mentioned in subsection (1) of this section."
+      },
+      {
+       "label": "(4)",
+       "text": "The Federal Capital Territory Treasury shall make the deductions of the contributions mentioned in subsection (2) of this section."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "13",
+     "title": "Transfer of account from one Pension Fund Administrator to another",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 12,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Subject to guidelines issued by the Commission, a holder of a retirement savings account maintained under this Act may not, more than once in a year, transfer his account from one Pension Fund Administrator to another."
+      }
+     ]
+    },
+    {
+     "number": "14",
+     "title": "Transfer from one employment to another",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 12,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "Where an employee transfers his employment from one employer or organization to another, the same retirement savings account shall continue to be maintained by the employee or be transferred subject to section 13 of this Act."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "15",
+     "title": "Transfer of entitlement from defined benefits scheme into the Scheme",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 13,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "As from 25 June, 2004, being the commencement of the Pension Reform Act 2004, the accrued pension right to retirement benefits of any employee who is already under any pension scheme existing before the commencement of that Act and has over 3 years to retire shall— (a) in the case of employees of the Public Service of the Federation where the scheme is unfunded, be recognized in the form of an amount acknowledged through the issuance of Federal Government Retirement Benefits Bonds by the Debt Management Office in favour of the employees and the bond issued under this subsection shall be redeemed upon the retirement of the employee in accordance with section 39 of this Act and the amount so redeemed shall be added to the balance of the retirement savings account of the employee and applied in accordance with the provisions of section 7 of this Act; (b) in the case of employees of the Federal Capital Territory where the scheme is unfunded, be recognised in the form of an amount acknowledged through the issuance of a bond to be known as Federal Capital Territory Retirement Benefits Bonds, in favour of the employees and the bond issued under this subsection shall be redeemed upon retirement of the employee in accordance with section 39 of this Act and the amount so redeemed shall be added to the balance in the retirement savings account of the employee and applied in accordance with the provisions of section 7 of this Act; and (c) in the case of the employees of the Public Service of the Federation, Federal Capital Territory or in the Private Sector, where the scheme is funded, credit the Retirement Savings Accounts of the employees with any fund to which each employee is entitled and in the event of an insufficiency of funds to meet this liability the shortfall shall immediately become a debt of the relevant employer and shall have priority over any other claim."
+      },
+      {
+       "label": "(2)",
+       "text": "Where there is such a debt the employer shall immediately issue a written acknowledgement of the debt to the relevant employee and take steps to meet the shortfall and such debt shall not be affected by the provisions of any limitation law in force for the time being."
+      },
+      {
+       "label": "(3)",
+       "text": "The employer shall notify the Commission of any written acknowledgment that arises under subsection (1)(c) of this section and any step taken or planned to meet the shortfall."
+      },
+      {
+       "label": "(4)",
+       "text": "The accrued pension rights and entitlements of employees of the Public Service of the Federation as provided for under subsection (1) of this section shall be reviewed by the Federal Government of Nigeria from time to time in line with the provisions of section 173(3) of the Constitution of the Federal Republic of Nigeria 1999 (as amended), provided that the variation so derived from the salary reviews shall be provided by the Federal Government and credited directly into retirement savings account of individual retiree."
+      },
+      {
+       "label": "(5)",
+       "text": "The accrued pension rights and entitlements of employees of the Federal Capital Territory as provided for under subsection (1) of this section shall be reviewed by the Federal Capital Territory from time to time in line with the provisions of section 173(3) of the Constitution of the Federal Republic of Nigeria 1999 (as amended), provided that the variation so derived from respective salary reviews shall be provided by the Federal Capital Territory and credited directly into retirement savings account of individual retiree."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "16",
+     "title": "Withdrawal from retirement savings account",
+     "part": {
+      "number": "IV",
+      "title": "Retirement savings account"
+     },
+     "pdf_page": 14,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An employee shall not be entitled to make any withdrawal from his retirement savings account opened under section 11(1) of this Act, before attaining the age of 50 years."
+      },
+      {
+       "label": "(2)",
+       "text": "Notwithstanding the provisions of subsection (1) of this section, any employee who retires, disengages or is disengaged from employment— (a) on the advice of a suitably qualified physician or a properly constituted medical board certifying that the employee is no longer mentally or physically capable of carrying out the functions of his office; (b) due to total or permanent disability either of the mind or body; or (c) before the age of 50 years in accordance with the terms and conditions of his employment, shall be entitled to make withdrawals in accordance with section 7 of this Act."
+      },
+      {
+       "label": "(3)",
+       "text": "Persons who retire under subsection (2) of this section shall be reintegrated into the Scheme upon securing another employment, subject to guidelines to be issued by the Commission from time to time."
+      },
+      {
+       "label": "(4)",
+       "text": "For the purpose of subsection (1) of this section, the authentic age of an employee entering the public service or any other employment shall be that submitted by him on entering the service or taking up the employment."
+      },
+      {
+       "label": "(5)",
+       "text": "Without prejudice to subsection (1) of this section, any employee who disengages or is disengaged from employment before the age of 50 years and is unable to secure another employment within four months of such disengagement may make withdrawal from his retirement savings account in accordance with the provisions of section 7(2) and (3) of this Act."
+      }
+     ]
+    },
+    {
+     "number": "55",
+     "title": "Functions of Pension Fund Administrators",
+     "part": {
+      "number": "XI",
+      "title": "Pension Fund Administrators and Pension Fund Custodians"
+     },
+     "pdf_page": 30,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "A Pension Fund Administrator licensed under this Act shall— (a) open Retirement Savings Account for all employees with a Personal Identity Number (PIN) attached; (b) invest and manage pension funds and assets in accordance with the provisions of this Act; (c) maintain books of account on all transactions relating to pension funds managed by it; (d) provide regular information on investment strategy, market returns and other performance indicators to the Commission and employees or beneficiaries of the retirement savings accounts; (e) provide customer service support to employees including access to employees account balances and statements on demand; (f) cause to be paid retirement benefits to holders of retirement savings account in accordance with the provisions of this Act; (g) be responsible for all calculations in relation to retirement benefits; and (h) carry out other functions as may be directed, from time to time, by the Commission."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "84",
+     "title": "Minimum pension guarantee",
+     "part": {
+      "number": "XI",
+      "title": "Pension Fund Administrators and Pension Fund Custodians"
+     },
+     "pdf_page": 41,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "All Retirement Savings Account holders who have contributed to a licensed Pension Fund Administrator for a number of years to be specified by the Commission shall be entitled to a guaranteed minimum pension as may be specified from time to time by the Commission."
+      },
+      {
+       "label": "(2)",
+       "text": "The Nigeria Social Insurance Trust Fund shall continue to provide every eligible citizen of Nigeria and legal resident social security insurance services other than pension in accordance with the Nigeria Social Insurance Trust Fund Act."
+      },
+      {
+       "label": "(3)",
+       "text": "The Nigeria Social Insurance Trust Fund Act shall be deemed amended in all particulars to bring it in full compliance with this Act."
+      }
+     ]
+    },
+    {
+     "number": "99",
+     "title": "Offences and penalties",
+     "part": {
+      "number": "XIV",
+      "title": "Offences, penalties and enforcement powers"
+     },
+     "pdf_page": 47,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "A person who contravenes any of the provisions of this Act commits an offence and where no penalty is prescribed, shall be liable on conviction to a fine of not less than N250,000 or to a term of not less than one year imprisonment or to both fine and imprisonment."
+      },
+      {
+       "label": "(2)",
+       "text": "Any person or body who attempts to commit any offence specified in this Act commits an offence and is liable, on conviction, to the same punishment as is prescribed for the full offence in the Act."
+      },
+      {
+       "label": "(3)",
+       "text": "Without prejudice to section 174 of the Constitution of the Federal Republic of Nigeria 1999 (as amended), the Commission may compound any offence provided for under this Act by accepting an amount less than the fine provided for the offence under this Act."
+      },
+      {
+       "label": "(4)",
+       "text": "A Pension Fund Administrator, Pension Fund Custodian that reimburses or pays for a staff, officer or director directly or indirectly a fine imposed under this Act commits an offence and is liable on conviction to a fine of not less than N5,000,000 and also forfeits the amount repaid or reimbursed to the staff, officer or director."
+      }
+     ]
+    },
+    {
+     "number": "106",
+     "title": "Disputes resolution",
+     "part": {
+      "number": "XV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "An employee or beneficiary of a Retirement Savings Account who is dissatisfied with a decision of the Pension Fund Administrator or employer in respect of pension matters under this Act, may request, in writing, that such decisions be reviewed by the Commission with a view to ensuring that such decision is made in accordance with the provisions of this Act or any regulation made there under."
+      },
+      {
+       "label": "(2)",
+       "text": "A copy of any request under subsection (1) of this section shall be served on the relevant Pension Fund Administrator or employer."
+      },
+      {
+       "label": "(3)",
+       "text": "The Commission shall in review a request of a Pension Fund Administrator or employer under subsection (1) of this section, conduct its proceedings in such a manner as to avoid delay."
+      },
+      {
+       "label": "(4)",
+       "text": "Notwithstanding sections 19 (2)(a) and 26 (2) and (4) of this Act, where the Board of the Commission is not yet reconstituted after six months of the dissolution of the last Board, the President of the Federal Republic may appoint fit and proper persons with pension cognate experience to constitute the Board at the first instance, subject to the confirmation by the Senate."
+      }
+     ]
+    },
+    {
+     "number": "107",
+     "title": "Arbitration and arbitral awards",
+     "part": {
+      "number": "XV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 50,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "(1)",
+       "text": "Where either party is dissatisfied with the decision of the Commission on any matter referred to it under section 106 of this Act, such party may refer the matter to arbitration in accordance with the Arbitration and Conciliation Act or to the National Industrial Court."
+      },
+      {
+       "label": "(2)",
+       "text": "Where a person or body corporate is aggrieved or dissatisfied with any action or decision of the Commission under this Act, the aggrieved person or body corporate may refer the matter to arbitration under the Arbitration and Conciliation Act or to the National Industrial Court."
+      },
+      {
+       "label": "(3)",
+       "text": "Any arbitration award made under subsections (1) and (2) of this section shall be binding on the parties and shall be enforceable by a court of competent jurisdiction."
+      },
+      {
+       "label": "(4)",
+       "text": "Notwithstanding the provision of any law, no limitation of time shall apply to actions for the recovery of contributions, penalties and other benefits under this Act."
+      }
+     ]
+    },
+    {
+     "number": "120",
+     "title": "Interpretation",
+     "part": {
+      "number": "XV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 55,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "In this Act—"
+      },
+      {
+       "label": "",
+       "text": "“annuity” means a right to receive periodic payments, usually fixed in size, for life or a term of years;"
+      },
+      {
+       "label": "",
+       "text": "“As from the commencement of this Act” means the commencement of the Pension Reform Act 2013 and shall, where the context so admits, includes the effective date of the repeal of the Pension Reform Act 2004 (as amended) under section 117 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“annual total emolument” in relation to the Group Life Insurance Policy to be maintained by an employer means the gross emoluments of an employee or deceased person;"
+      },
+      {
+       "label": "",
+       "text": "“Board” is the Board of the Commission established under section 19(1) of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“closed Pension Fund Administrator” means any employer or its subsidiary licensed by the Commission as closed Pension Fund Administrator under section 51 of this Act whose business includes taking responsibility for safe custody of the funds, securities, financial instruments and documents of title of pension fund assets to exclusively manage only pension fund of its employees;"
+      },
+      {
+       "label": "",
+       "text": "“Commission” means the National Pension Commission established under section 17(1) of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“court of competent jurisdiction” includes the Federal High Court, High Court of the Federal Capital Territory, High Court of a State and the National Industrial Court;"
+      },
+      {
+       "label": "",
+       "text": "“distributable income” means all income earned by the contribution less reasonable charges and costs on investment transactions and other reasonably allowable fees and charges;"
+      },
+      {
+       "label": "",
+       "text": "“employee” means any person employed in the Service of the Federation, the Federal Capital Territory, a Government of a State of Nigeria, Local Government Council or private company or organization or firm;"
+      },
+      {
+       "label": "",
+       "text": "“employer” includes the Federal Government of Nigeria, Government of a State of Nigeria, Local Government Council or any organization or business that employs three persons or more;"
+      },
+      {
+       "label": "",
+       "text": "“Federal Government Transitional Arrangements Directorate” means the Federal Transitional Pension Office established under section 42 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“Federal Capital Territory Transitional Arrangements Directorate” means the Federal Capital Territory Transitional Pension Office established under section 44 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“local government council” means a Local Government Council of the Federal Republic of Nigeria, including the Area Councils of the Federal Capital Territory Administration, listed in the First Schedule to the Constitution of the Federal Republic of Nigeria 1999 (as amended);"
+      },
+      {
+       "label": "",
+       "text": "“member” means a member of the Board of the National Pension Commission and includes the Chairman;"
+      },
+      {
+       "label": "",
+       "text": "“Minister” means Minister in charge of Finance;"
+      },
+      {
+       "label": "",
+       "text": "“monthly emoluments” means total emoluments as may be defined in the employee’s contract of employment but shall not be less than a total sum of basic salary, housing allowance and transport allowance;"
+      },
+      {
+       "label": "",
+       "text": "“National Data Bank” means National Pensions Data Bank;"
+      },
+      {
+       "label": "",
+       "text": "“pension fund” means an investment fund within the Pension Scheme which is intended to accumulate during an individual working life from contributions and investment income, with the intention of providing income in retirement from the purchase of an annuity or in the form of a programmed withdrawal, with the possible option of an additional tax free cash lump sum being paid to the individual;"
+      },
+      {
+       "label": "",
+       "text": "“pension assets” means all assets set aside as retirement benefits;"
+      },
+      {
+       "label": "",
+       "text": "“Pension Fund Administrator” means any body corporate licensed by the Commission as a Pension Fund Administrator;"
+      },
+      {
+       "label": "",
+       "text": "“Pension Fund Custodian” means a company incorporated under the Companies and Allied Matters Act that has been licensed by the Commission under this Bill;"
+      },
+      {
+       "label": "",
+       "text": "“PIN” means Personal Identification Number issued to an individual upon opening a Retirement Savings Account;"
+      },
+      {
+       "label": "",
+       "text": "“President” means the President of the Federal Republic of Nigeria;"
+      },
+      {
+       "label": "",
+       "text": "“programmed withdrawal” means a product offered by a Pension Fund Administrator for periodic payments to a beneficiary of a retirement savings account as specified in section 7 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“Public Service of the Federation” is as defined in section 318 of the Constitution of Federal Republic of Nigeria 1999, including the Federal Capital Territory;"
+      },
+      {
+       "label": "",
+       "text": "“Retirement savings account” means an account opened with a Pension Fund Administrator as specified in section 11 of this Act;"
+      },
+      {
+       "label": "",
+       "text": "“Scheme” means the Contributory Pension Scheme established under section 3 of this Act; and"
+      },
+      {
+       "label": "",
+       "text": "“State” means a State of the Federal Republic of Nigeria, including the Federal Capital Territory Administration, listed in the First Schedule to the Constitution of the Federal Republic of Nigeria 1999 (as amended)."
+      }
+     ],
+     "aside": 0.4
+    },
+    {
+     "number": "121",
+     "title": "Citation",
+     "part": {
+      "number": "XV",
+      "title": "Miscellaneous"
+     },
+     "pdf_page": 57,
+     "extract": false,
+     "subsections": [
+      {
+       "label": "",
+       "text": "This Act may be cited as the Pension Reform Act, 2014."
+      }
+     ],
+     "aside": 0.4
+    }
+   ]
+  },
+  {
    "id": "labour",
    "short": "Labour Act",
    "name": "Labour Act",
