@@ -85,3 +85,11 @@ test("a quote found in another section gets that section's number", () => {
   const right = "Section 35(4): \"brought before a court of law within a reasonable time\"";
   assert.equal(AnswerNotice.rightSections(right, library), right);
 });
+
+test("an answer that names 112 says what to do when nobody answers, once", () => {
+  const state = {};
+  assert.equal(NextStep.backup("If you are in danger now, call 112. It is free. Then rest.", state, false, "Lagos"), "If you are in danger now, call 112. It is free. If nobody answers, call 767, Lagos's own free line, or go to the nearest hospital or police station. Then rest.");
+  assert.equal(NextStep.backup("Call 112. It is free.", state, false, "Lagos"), "Call 112. It is free.");
+  assert.doesNotMatch(NextStep.backup("Make you call 112. E free.", {}, true, "other"), /767/);
+  assert.equal(NextStep.backup("Section 112 covers it.", {}, false, ""), "Section 112 covers it.");
+});

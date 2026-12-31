@@ -504,6 +504,7 @@ export class AnswerNotice {
         while (walker.nextNode()) {
           walker.currentNode.data = AnswerNotice.plainBail(walker.currentNode.data, state, Gap.PIDGIN.test(asked));
           walker.currentNode.data = NextStep.tidy(walker.currentNode.data, Visitor.place(), Visitor.ASKED.test(answer.textContent));
+          walker.currentNode.data = NextStep.backup(walker.currentNode.data, state, Gap.PIDGIN.test(asked), Visitor.place());
           walker.currentNode.data = library ? AnswerNotice.rightSections(walker.currentNode.data, library) : walker.currentNode.data;
         }
         if (last.status !== "error") {

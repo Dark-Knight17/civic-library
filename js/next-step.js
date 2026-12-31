@@ -38,6 +38,42 @@ export class NextStep {
   static HANGING = /\s*(?:What next: )?I can then (?:check|ask|find|look)[^.?!\n]*[.?!]/gi;
 
   /**
+   * The line to call 112, which does not always answer, and what to do then.
+   */
+  static EMERGENCY = /\b(call (?:am for )?112[^.\n]*\.(?: (?:It is|It's|E|Na) free\.)?)(?! If nobody)/i;
+
+  /**
+   * What to do when 112 does not answer. Lagos has a second free line of its own, 767.
+   *
+   * :param place: The visitor's place.
+   * :param pidgin: Whether the visitor wrote in Pidgin.
+   * :return: The words, starting with a space.
+   */
+  static unanswered(place, pidgin) {
+    const lagos = place === "Lagos";
+    return pidgin
+      ? ` If nobody pick, ${lagos ? "call 767, Lagos own free line, or " : ""}go the nearest hospital or police station.`
+      : ` If nobody answers, ${lagos ? "call 767, Lagos's own free line, or " : ""}go to the nearest hospital or police station.`;
+  }
+
+  /**
+   * Say what to do when 112 does not answer, once.
+   *
+   * :param text: A piece of the answer.
+   * :param state: Remembers across pieces whether it has been said, in state.emergency.
+   * :param pidgin: Whether the visitor wrote in Pidgin.
+   * :param place: The visitor's place.
+   * :return: The text, with the next thing to do.
+   */
+  static backup(text, state, pidgin, place) {
+    if (state.emergency || !NextStep.EMERGENCY.test(text)) {
+      return text;
+    }
+    state.emergency = true;
+    return text.replace(NextStep.EMERGENCY, `$1${NextStep.unanswered(place, pidgin)}`);
+  }
+
+  /**
    * The problem on Legal Aid Finder that each subject here goes with, the first that fits.
    */
   static PROBLEMS = [["housing", "rent"], ["work", "work"], ["arrest", "police"], ["family", "children"], ["consumer", "goods"]];
@@ -87,7 +123,7 @@ export class NextStep {
     // PhoneLinks leaves its own links alone. These numbers are fixed here, from the same directory.
     const link = (href, textContent) => Object.assign(document.createElement("a"), { href, textContent, className: href.startsWith("tel:") ? "phone-link" : "" });
     if (danger) {
-      answer.prepend(line(pidgin ? "If e dey happen now, call " : "If this is happening now, call ", link("tel:112", "112"), pidgin ? ". E free." : ". It is free."));
+      answer.prepend(line(pidgin ? "If e dey happen now, call " : "If this is happening now, call ", link("tel:112", "112"), `${pidgin ? ". E free." : ". It is free."}${NextStep.unanswered(place, pidgin)}`));
     }
     if (call.length) {
       const [lead, end] = pidgin ? ["To talk to person wey fit help now, call ", ". E free, day and night."] : ["To talk to someone who can help now, call ", ". It is free, day and night."];
