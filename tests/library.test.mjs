@@ -668,3 +668,14 @@ test("noise in Lagos is answered from its own law, and elsewhere the library say
   assert.match(library.getActSection("Lagos Environment Law", "132", "1").text, /complaint made by any person/);
   assert.equal(library.searchActs("my boss refused to pay me").laws.some((l) => l.law.startsWith("Environmental")), false);
 });
+
+test("injury at work and pension questions reach the laws that cover every employee, managers too", () => {
+  const first = (query) => library.searchActs(query).laws[0];
+  assert.match(first("I fell at work and broke my leg will they pay me").law, /^Employee's Compensation/);
+  assert.equal(first("I had an accident on my way to work").results[0].cite, "Employee's Compensation Act Section 7(2)");
+  assert.equal(first("my company deducts pension but does not pay it into my PFA").results[0].section, "11");
+  assert.equal(first("can I withdraw my pension I lost my job").results[0].cite, "Pension Reform Act Section 7(2)");
+  assert.ok(!library.searchActs("my boss sacked me without notice").laws.some((l) => /Pension|Compensation/.test(l.law)));
+  assert.match(library.getActSection("Pension Reform Act", "11", "3").text, /7 working days/);
+  assert.match(library.getActSection("Employee's Compensation Act", "4", "1").text, /within 14 days/);
+});
